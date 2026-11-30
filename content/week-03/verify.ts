@@ -1,6 +1,6 @@
 /**
  * Independent computation of every numeric answer in week-03/questions.json.
- * Keys: "<qid>", "<qid>#<part>", "<key>@<i>". Book ex. 7.6–7.8 are self-derived (no official answers).
+ * Keys: "<qid>", "<qid>#<part>", "<key>@<i>". Book ex. 7.6–7.8: official answers (answer book 7.6–7.8) agree.
  */
 import { KB, NM, Q, UM } from '@/physics/constants';
 import { alphaFromKappa, reflectanceNormal } from '@/physics/optics';
@@ -21,7 +21,7 @@ const phi50 = phi0in * Math.exp(-a75 * 50 * UM);
 const G50 = generationRate(f75, a75, 50 * UM, R75);
 const tau75 = lifetimeFromLength(60e-4, 29);
 
-/* ex. 7.6 (self-derived): N_C,V ≈ 6.2e15 / 3.5e15 × T^1.5, E_G = 1.1 eV */
+/* ex. 7.6 (official): N_C,V ≈ 6.2e15 / 3.5e15 × T^1.5, E_G = 1.1 eV */
 const ND76 = 1.5e19 / 1000;
 const ni76 = (T: number) => Math.sqrt(6.2e15 * 3.5e15 * T ** 3) * Math.exp(-1.1 / (2 * kTeV(T)));
 const d300 = equilibriumDensities(ND76, 0, ni76(300));
@@ -70,7 +70,7 @@ const v: Record<string, () => number> = {
   'w3-exam-75#e': () => G50,
   'w3-exam-75#f': () => G50 * tau75,
 
-  // M2: book ex. 7.6 (self-derived)
+  // M2: book ex. 7.6 (official)
   'w3-exam-76#a': () => ND76,
   'w3-exam-76#a@0': () => 1.5e19,
   'w3-exam-76#b': () => (ND76 / 5e22) * 1e6,
@@ -91,7 +91,7 @@ const v: Record<string, () => number> = {
   'w3-exam-L#d@0': () => 12.5,
   'w3-exam-L#e': () => diffusionLength(D3, combinedLifetime(20e-6, 5e-6)) * 1e4,
 
-  // M4: ex. 7.8 with numbers (self-derived)
+  // M4: ex. 7.8 with numbers (official)
   'w3-exam-78#a': () => ex78Profile(W4, G4, W4, D4, 0),
   'w3-exam-78#a@0': () => (G4 * W4 * W4) / D4,
   'w3-exam-78#b': () => ex78Profile(W4, G4, W4, D4, S4),

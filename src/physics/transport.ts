@@ -112,7 +112,7 @@ export function solveSteadyState(opts: { W: number; D: number; tau: number; G: (
   return { x: xs, delta: y };
 }
 
-/** Book ex. 7.7 (self-derived): Δp(x) for generation G0 in |x| < L, τ = ∞, Δp(±3L) = 0. */
+/** Book ex. 7.7 (matches official answer): Δp(x) for generation G0 in |x| < L, τ = ∞, Δp(±3L) = 0. */
 export function ex77Profile(x: number, G0: number, L: number, Dp: number) {
   const ax = Math.abs(x);
   if (ax >= 3 * L) return 0;
@@ -121,7 +121,7 @@ export function ex77Profile(x: number, G0: number, L: number, Dp: number) {
 }
 
 /**
- * Book ex. 7.8 (self-derived): Δn(x) in a bar 0..W, uniform G, τ = ∞, Δn(0) = Δ0 (−n0 if n(0) = 0),
+ * Book ex. 7.8 (matches official answer): Δn(x) in a bar 0..W, uniform G, τ = ∞, Δn(0) = Δ0 (−n0 if n(0) = 0),
  * surface recombination velocity S at x = W (S = 0: reflecting).
  */
 export function ex78Profile(x: number, G: number, W: number, Dn: number, S: number, delta0 = 0) {

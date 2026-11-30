@@ -1,0 +1,77 @@
+[
+ {
+  "id": "m4-scr-carriers",
+  "wrong": "The depletion region is full of electrons and holes that diffused across.",
+  "right": "The depletion region is **empty** of mobile carriers; its charge is the fixed, ionised dopants that were left uncovered. The carriers that diffused across recombined on the other side.",
+  "concept": "junction-formation"
+ },
+ {
+  "id": "m4-no-current",
+  "wrong": "In equilibrium no carriers cross the junction.",
+  "right": "Large drift and diffusion currents flow all the time; for each carrier type they cancel exactly, so the **net** current is zero.",
+  "concept": "junction-formation"
+ },
+ {
+  "id": "m4-vbi-measure",
+  "wrong": "A voltmeter across a p-n junction in the dark shows V_bi.",
+  "right": "It shows 0 V: in equilibrium the Fermi level is flat. A voltage appears only when the quasi-Fermi levels split (bias or light).",
+  "concept": "band-diagram"
+ },
+ {
+  "id": "m4-ef-bends",
+  "wrong": "The Fermi level bends across the junction together with the bands.",
+  "right": "In equilibrium $E_F$ is **flat**; the bands bend around it. Only out of equilibrium does it split into two quasi-Fermi levels.",
+  "concept": "band-diagram"
+ },
+ {
+  "id": "m4-vbi-linear",
+  "wrong": "Ten times more doping gives ten times more V_bi.",
+  "right": "$V_{bi}$ depends on the **logarithm** of $N_AN_D$: ten times more doping adds only $k_BT\\ln 10/q \\approx 60$ mV.",
+  "concept": "band-diagram"
+ },
+ {
+  "id": "m4-heavy-side",
+  "wrong": "The depletion region extends mostly into the heavily doped side, which has more charge.",
+  "right": "Both sides hold the **same** charge ($N_Al_p = N_Dl_n$). The heavily doped side needs only a thin layer; the depletion region lies mostly in the **lightly** doped side.",
+  "concept": "depletion-region"
+ },
+ {
+  "id": "m4-uniform-field",
+  "wrong": "The field in the depletion region is uniform: ξ = V_bi/W.",
+  "right": "The field is **triangular**, zero at the edges and maximal at the junction: $\\xi_{\\max} = 2V_{bi}/W$, twice the average.",
+  "concept": "depletion-region"
+ },
+ {
+  "id": "m4-eps-units",
+  "wrong": "ε₀ = 8.854 × 10⁻¹² can be used directly with densities in cm⁻³.",
+  "right": "That is F/**m**. With cm⁻³ use $8.854 \\times 10^{-14}$ F/cm, otherwise W comes out a factor 10 too large.",
+  "tip": "Write the unit next to every number in the W formula.",
+  "concept": "depletion-region",
+  "foundation": "units"
+ },
+ {
+  "id": "m4-forward-wider",
+  "wrong": "Forward bias widens the depletion region.",
+  "right": "Forward bias lowers the junction voltage to $V_{bi} - V_a$, so W **shrinks**; reverse bias widens it.",
+  "concept": "biased-junction"
+ },
+ {
+  "id": "m4-reverse-majority",
+  "wrong": "The reverse current is carried by majority carriers.",
+  "right": "The raised barrier blocks majority carriers. The reverse current is the **drift of minority carriers**, which is why it is so small.",
+  "concept": "biased-junction"
+ },
+ {
+  "id": "m4-j0-majority",
+  "wrong": "J₀ is mainly determined by the heavily doped side.",
+  "right": "$J_0 \\propto n_i^2/N$: the **lightly** doped side, with the most minority carriers, dominates.",
+  "concept": "shockley-diode"
+ },
+ {
+  "id": "m4-linear-diode",
+  "wrong": "A diode is like a resistor: double the voltage, double the current.",
+  "right": "The current grows **exponentially**: ×10 per 60 mV at 300 K. From 0.5 to 0.6 V the current rises 48 times.",
+  "concept": "shockley-diode",
+  "foundation": "exp-log"
+ }
+]

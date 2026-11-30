@@ -1249,7 +1249,8 @@
         "semiconductor",
         "transport",
         "junction",
-        "math"
+        "math",
+        "general"
       ],
       "name": "electron concentration (density of free electrons)",
       "unit": "cm⁻³",
@@ -1977,7 +1978,8 @@
       "latex": "L",
       "contexts": [
         "transport",
-        "general"
+        "general",
+        "junction"
       ],
       "name": "length: diffusion length, or a given length (ex. 7.7)",
       "unit": "cm or µm",
@@ -2284,6 +2286,423 @@
       "name": "open-circuit voltage",
       "unit": "V",
       "glossary": "open-circuit-voltage"
+    },
+    {
+      "id": "sym-Vbi",
+      "latex": "V_{bi}",
+      "contexts": [
+        "*"
+      ],
+      "name": "built-in voltage",
+      "unit": "V",
+      "typical": "c-Si junction: 0.8–0.9 V",
+      "glossary": "built-in-voltage"
+    },
+    {
+      "id": "sym-Va",
+      "latex": "V_a",
+      "contexts": [
+        "*"
+      ],
+      "name": "applied voltage (+ on the p side = forward bias)",
+      "unit": "V",
+      "glossary": "forward-bias"
+    },
+    {
+      "id": "sym-Vd",
+      "latex": "V_d",
+      "contexts": [
+        "*"
+      ],
+      "name": "voltage across the depletion region, V_bi − V_a (lecture 4 slide 73)",
+      "unit": "V",
+      "glossary": "built-in-voltage"
+    },
+    {
+      "id": "sym-W-dep",
+      "latex": "W",
+      "contexts": [
+        "junction",
+        "cell"
+      ],
+      "name": "depletion width (l_p + l_n)",
+      "unit": "cm or µm",
+      "typical": "≈ 0.3 µm in a c-Si cell",
+      "glossary": "depletion-width"
+    },
+    {
+      "id": "sym-W-bar",
+      "latex": "W",
+      "contexts": [
+        "transport"
+      ],
+      "name": "width of the bar or wafer",
+      "unit": "cm or µm"
+    },
+    {
+      "id": "sym-lp",
+      "latex": "l_p",
+      "contexts": [
+        "*"
+      ],
+      "name": "depletion width on the p side (lecture notation; book ℓ_p)",
+      "unit": "cm or µm",
+      "glossary": "depletion-width"
+    },
+    {
+      "id": "sym-ln",
+      "latex": "l_n",
+      "contexts": [
+        "*"
+      ],
+      "name": "depletion width on the n side (lecture notation; book ℓ_n)",
+      "unit": "cm or µm",
+      "glossary": "depletion-width"
+    },
+    {
+      "id": "sym-ellp",
+      "latex": "\\ell_p",
+      "contexts": [
+        "*"
+      ],
+      "name": "depletion width on the p side (book notation)",
+      "unit": "cm or µm",
+      "glossary": "depletion-width"
+    },
+    {
+      "id": "sym-elln",
+      "latex": "\\ell_n",
+      "contexts": [
+        "*"
+      ],
+      "name": "depletion width on the n side (book notation)",
+      "unit": "cm or µm",
+      "glossary": "depletion-width"
+    },
+    {
+      "id": "sym-eps0",
+      "latex": "\\epsilon_0",
+      "contexts": [
+        "*"
+      ],
+      "name": "vacuum permittivity",
+      "unit": "F/cm (8.854 × 10⁻¹⁴) or F/m (8.854 × 10⁻¹²)",
+      "typical": "8.854 × 10⁻¹⁴ F/cm",
+      "note": "Use F/cm when densities are in cm⁻³."
+    },
+    {
+      "id": "sym-epsr",
+      "latex": "\\epsilon_r",
+      "contexts": [
+        "*"
+      ],
+      "name": "relative permittivity (dielectric constant)",
+      "unit": "–",
+      "typical": "c-Si: 11.7",
+      "glossary": "relative-permittivity"
+    },
+    {
+      "id": "sym-eps",
+      "latex": "\\epsilon",
+      "contexts": [
+        "junction",
+        "cell"
+      ],
+      "name": "permittivity ε_rε_0 (lecture 4 slide 43)",
+      "unit": "F/cm",
+      "glossary": "relative-permittivity"
+    },
+    {
+      "id": "sym-epss2",
+      "latex": "\\epsilon_s",
+      "contexts": [
+        "*"
+      ],
+      "name": "permittivity (dielectric constant) of the semiconductor",
+      "unit": "–",
+      "glossary": "relative-permittivity"
+    },
+    {
+      "id": "sym-epsnP",
+      "latex": "\\epsilon_n",
+      "contexts": [
+        "*"
+      ],
+      "name": "dielectric constant of the n-type material (heterojunction, eq. 8.42)",
+      "unit": "–",
+      "glossary": "relative-permittivity"
+    },
+    {
+      "id": "sym-epsP",
+      "latex": "\\epsilon_P",
+      "contexts": [
+        "*"
+      ],
+      "name": "dielectric constant of the P-type material (heterojunction, eq. 8.42)",
+      "unit": "–",
+      "glossary": "relative-permittivity"
+    },
+    {
+      "id": "sym-np0",
+      "latex": "n_{p0}",
+      "contexts": [
+        "*"
+      ],
+      "name": "equilibrium electron (minority) density in the p region, n_i²/N_A",
+      "unit": "cm⁻³",
+      "glossary": "minority-carrier"
+    },
+    {
+      "id": "sym-pn0",
+      "latex": "p_{n0}",
+      "contexts": [
+        "*"
+      ],
+      "name": "equilibrium hole (minority) density in the n region, n_i²/N_D",
+      "unit": "cm⁻³",
+      "glossary": "minority-carrier"
+    },
+    {
+      "id": "sym-nn0",
+      "latex": "n_{n0}",
+      "contexts": [
+        "*"
+      ],
+      "name": "equilibrium electron (majority) density in the n region, ≈ N_D",
+      "unit": "cm⁻³",
+      "glossary": "majority-carrier"
+    },
+    {
+      "id": "sym-pp0",
+      "latex": "p_{p0}",
+      "contexts": [
+        "*"
+      ],
+      "name": "equilibrium hole (majority) density in the p region, ≈ N_A",
+      "unit": "cm⁻³",
+      "glossary": "majority-carrier"
+    },
+    {
+      "id": "sym-np",
+      "latex": "n_p",
+      "contexts": [
+        "*"
+      ],
+      "name": "electron (minority) density in the p region, under bias",
+      "unit": "cm⁻³",
+      "glossary": "minority-carrier-injection"
+    },
+    {
+      "id": "sym-pn",
+      "latex": "p_n",
+      "contexts": [
+        "*"
+      ],
+      "name": "hole (minority) density in the n region, under bias",
+      "unit": "cm⁻³",
+      "glossary": "minority-carrier-injection"
+    },
+    {
+      "id": "sym-ximax",
+      "latex": "\\xi_{\\max}",
+      "contexts": [
+        "*"
+      ],
+      "name": "maximum electric field (at the metallurgical junction)",
+      "unit": "V/cm",
+      "typical": "≈ 5 × 10⁴ V/cm (lecture example)",
+      "glossary": "electric-field"
+    },
+    {
+      "id": "sym-ximax2",
+      "latex": "\\xi_{\\mathrm{max}}",
+      "contexts": [
+        "*"
+      ],
+      "name": "maximum electric field (at the metallurgical junction)",
+      "unit": "V/cm",
+      "glossary": "electric-field"
+    },
+    {
+      "id": "sym-J0",
+      "latex": "J_0",
+      "contexts": [
+        "*"
+      ],
+      "name": "saturation (dark) current density",
+      "unit": "A/cm²",
+      "typical": "c-Si: 10⁻¹³–10⁻¹² A/cm²",
+      "glossary": "saturation-current-density"
+    },
+    {
+      "id": "sym-Jrec",
+      "latex": "J_{\\mathrm{rec}}",
+      "contexts": [
+        "*"
+      ],
+      "name": "recombination current density",
+      "unit": "A/cm²",
+      "glossary": "shockley-equation"
+    },
+    {
+      "id": "sym-Jgen",
+      "latex": "J_{\\mathrm{gen}}",
+      "contexts": [
+        "*"
+      ],
+      "name": "(thermal) generation current density",
+      "unit": "A/cm²",
+      "glossary": "shockley-equation"
+    },
+    {
+      "id": "sym-Js",
+      "latex": "J_s",
+      "contexts": [
+        "*"
+      ],
+      "name": "saturation current density of a Schottky barrier (eq. 8.52)",
+      "unit": "A/cm²",
+      "glossary": "schottky-barrier"
+    },
+    {
+      "id": "sym-Evac",
+      "latex": "E_{\\mathrm{vac}}",
+      "contexts": [
+        "*"
+      ],
+      "name": "vacuum level: energy just outside the material",
+      "unit": "eV",
+      "glossary": "electron-affinity"
+    },
+    {
+      "id": "sym-chi",
+      "latex": "\\chi",
+      "contexts": [
+        "*"
+      ],
+      "name": "electron affinity",
+      "unit": "eV (or V)",
+      "typical": "Si: 4.01 eV (book ex. 8.9)",
+      "glossary": "electron-affinity"
+    },
+    {
+      "id": "sym-chie",
+      "latex": "\\chi_e",
+      "contexts": [
+        "*"
+      ],
+      "name": "electron affinity",
+      "unit": "eV (or V)",
+      "glossary": "electron-affinity"
+    },
+    {
+      "id": "sym-varphi",
+      "latex": "\\varphi",
+      "contexts": [
+        "*"
+      ],
+      "name": "work function",
+      "unit": "V",
+      "glossary": "work-function"
+    },
+    {
+      "id": "sym-phiBn",
+      "latex": "\\varphi_{Bn}",
+      "contexts": [
+        "*"
+      ],
+      "name": "barrier height of a metal–n-semiconductor junction, φ_m − χ",
+      "unit": "V",
+      "glossary": "schottky-barrier"
+    },
+    {
+      "id": "sym-phin",
+      "latex": "\\varphi_n",
+      "contexts": [
+        "junction"
+      ],
+      "name": "distance between E_C and E_F in the n-type semiconductor (eq. 8.45)",
+      "unit": "V",
+      "glossary": "schottky-barrier"
+    },
+    {
+      "id": "sym-d-junc",
+      "latex": "d",
+      "contexts": [
+        "junction"
+      ],
+      "name": "distance from the edge of the depletion region",
+      "unit": "cm or µm"
+    },
+    {
+      "id": "sym-phisP",
+      "latex": "\\varphi_{sP}",
+      "contexts": [
+        "*"
+      ],
+      "name": "work function of the P-type semiconductor (heterojunction)",
+      "unit": "V",
+      "glossary": "work-function"
+    },
+    {
+      "id": "sym-phisn",
+      "latex": "\\varphi_{sn}",
+      "contexts": [
+        "*"
+      ],
+      "name": "work function of the n-type semiconductor (heterojunction)",
+      "unit": "V",
+      "glossary": "work-function"
+    },
+    {
+      "id": "sym-phim",
+      "latex": "\\varphi_m",
+      "contexts": [
+        "*"
+      ],
+      "name": "work function of the metal",
+      "unit": "V",
+      "glossary": "work-function"
+    },
+    {
+      "id": "sym-chin",
+      "latex": "\\chi_n",
+      "contexts": [
+        "*"
+      ],
+      "name": "electron affinity of the n-type material (heterojunction)",
+      "unit": "eV",
+      "glossary": "electron-affinity"
+    },
+    {
+      "id": "sym-phis",
+      "latex": "\\varphi_s",
+      "contexts": [
+        "*"
+      ],
+      "name": "work function of the semiconductor",
+      "unit": "V",
+      "glossary": "work-function"
+    },
+    {
+      "id": "sym-Ndn",
+      "latex": "N_{dn}",
+      "contexts": [
+        "*"
+      ],
+      "name": "donor density in the n-type material (heterojunction)",
+      "unit": "cm⁻³",
+      "glossary": "donor"
+    },
+    {
+      "id": "sym-NaP",
+      "latex": "N_{aP}",
+      "contexts": [
+        "*"
+      ],
+      "name": "acceptor density in the P-type material (heterojunction)",
+      "unit": "cm⁻³",
+      "glossary": "acceptor"
     }
   ]
 }

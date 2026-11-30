@@ -69,7 +69,7 @@ export default function SteadyStateProfiles({ meta }: { meta: DiagramMeta }) {
           <Legend
             items={[
               { label: <>numerical solution, S = {S === 0 ? '0' : `${sci(S, 1)} cm/s`}</>, color: C.accent },
-              { label: 'self-derived formula (dots)', color: C.ink },
+              { label: 'analytic solution (dots)', color: C.ink },
               { label: '(a) S = 0 for reference', color: C.ink2, dash: true },
             ]}
           />
@@ -77,7 +77,7 @@ export default function SteadyStateProfiles({ meta }: { meta: DiagramMeta }) {
           <Legend
             items={[
               { label: 'numerical solution', color: C.accent },
-              { label: 'self-derived formula (dots)', color: C.ink },
+              { label: 'analytic solution (dots)', color: C.ink },
               { label: 'illuminated region', color: C.washPhoton, kind: 'area' },
             ]}
           />
@@ -147,7 +147,7 @@ export default function SteadyStateProfiles({ meta }: { meta: DiagramMeta }) {
       caption={
         mode === 'light'
           ? 'Wafer 300 µm, D = 30 cm²/s, generation G ∝ e^(−αx) from the front, excess removed at the rear (x = 300 µm, like a junction/contact). Numerical finite-difference solution.'
-          : 'Self-derived, not official: the dots are the analytic solutions on this page, the line a numerical finite-difference solution of the same equation. Δn(0) = 0 (n₀ neglected).'
+          : 'The dots are the analytic solutions on this page (they match the official answers), the line a numerical finite-difference solution of the same equation. Δn(0) = 0 (n₀ neglected).'
       }
       notice={
         mode === 'light' ? (

@@ -7,7 +7,7 @@
   "status": "complete",
   "files": {
     "lecture": "Material/Week 3/2026_11_23_L3_Rudi_Charge transport.pdf",
-    "instruction": "Material/Week 3/instructions 3.pdf"
+    "instruction": "Material/Week 3/instructions 3 (with answers).pdf"
   },
   "prerequisites": {
     "terms": [
@@ -222,7 +222,7 @@
         },
         {
           "kind": "instruction",
-          "ref": "Instruction 3, book ex. 7.7 and 7.8 (self-derived)"
+          "ref": "Instruction 3, book ex. 7.7 and 7.8 (official answers)"
         },
         {
           "kind": "book",
@@ -289,7 +289,7 @@
   "notes": [
     {
       "type": "flag",
-      "text": "**Instruction 3 has no official answers yet.** All solutions to book ex. 7.6, 7.7 and 7.8 on this page are **self-derived, not official**. They are checked by independent computations (and the profiles of 7.7 and 7.8 by a numerical solver), but compare with the official answers when they appear."
+      "text": "**Instruction 3 answers are now official** (answer book ex. 7.6–7.8). The earlier self-derived solutions on this page all agree with them. One shortcut differs: for 7.6(e) the answer book sets $n = p = n_i = 2.48 \\times 10^{17}$ cm⁻³ because $n_i > N_D$; exact neutrality gives $n = 2.57 \\times 10^{17}$, $p = 2.42 \\times 10^{17}$ cm⁻³. Both are accepted."
     },
     {
       "type": "difference",
@@ -305,7 +305,7 @@
     },
     {
       "type": "flag",
-      "text": "**Book ex. 7.8: boundary condition at x = 0.** The text says the minority carrier *concentration* is zero, n(0) = 0, so Δn(0) = −n₀. Many textbook versions say the *excess* concentration is zero, Δn(0) = 0. Because n₀ is tiny in p-type silicon (≈ 10⁴ cm⁻³), the two give practically the same profile. The self-derived solution keeps −n₀ in and shows both."
+      "text": "**Book ex. 7.8: boundary condition at x = 0.** The text says the minority carrier *concentration* is zero, n(0) = 0, so Δn(0) = −n₀; the official answer uses exactly this. Many textbook versions say the *excess* concentration is zero, Δn(0) = 0. Because n₀ is tiny in p-type silicon (≈ 10⁴ cm⁻³), the two give practically the same profile."
     },
     {
       "type": "difference",
@@ -322,6 +322,10 @@
     {
       "type": "flag",
       "text": "**Mobility is kept constant** at the sheet values (1360 and 450 cm²/Vs) in all diagrams. In reality it drops at high doping and high temperature (book p. 59); exercises give their own values (e.g. 1350 in ex. 6.15, 470 in ex. 7.6h, 1250 in the book example on p. 72)."
+    },
+    {
+      "type": "erratum",
+      "text": "**Answer book ex. 7.8(b)** writes the surface condition as $D_n\\,\\mathrm{d}\\delta n/\\mathrm{d}x|_W = S\\,\\delta n(W)$, but the next line uses $-D_n\\,\\mathrm{d}\\delta n/\\mathrm{d}x|_W = S\\,\\delta n(W)$ (carriers flow *into* the surface at x = W). The second form is the right one and gives their (correct) $C_1$."
     }
   ]
 }

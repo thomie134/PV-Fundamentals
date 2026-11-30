@@ -1,0 +1,113 @@
+[
+ {
+  "id": "ex-8-1",
+  "title": "A silicon p-n junction in equilibrium",
+  "source": "Instruction 4 · Book exercise 8.1 (official numbers: lecture 4 slide 43, book p. 93–94)",
+  "concept": "depletion-region",
+  "context": "junction",
+  "prompt": "p side: $10^{16}$ boron atoms per cm³; n side: $10^{18}$ phosphorus atoms per cm³. Step junction, all dopants ionised, $n_i = 1.5 \\times 10^{10}$ cm⁻³ at 300 K. (a) Electron and hole densities in both regions; (b) $V_{bi}$ at 300 K; (c) depletion width ($\\epsilon_r = 11.7$).",
+  "steps": [
+   {
+    "title": "(a) Majority carriers",
+    "body": "$p_{p0} = N_A = 10^{16}$ cm⁻³ (p side), $n_{n0} = N_D = 10^{18}$ cm⁻³ (n side).",
+    "why": "Full ionisation, and $N \\gg n_i$: each dopant gives one majority carrier."
+   },
+   {
+    "title": "(a) Minority carriers",
+    "body": "$n_{p0} = n_i^2/N_A = (1.5 \\times 10^{10})^2/10^{16} = 2.25 \\times 10^4$ cm⁻³; $p_{n0} = n_i^2/N_D = 225$ cm⁻³.",
+    "why": "Law of mass action $np = n_i^2$ holds in each quasi-neutral region in equilibrium."
+   },
+   {
+    "title": "(b) Built-in voltage",
+    "body": "$V_{bi} = \\frac{k_BT}{q}\\ln\\frac{N_AN_D}{n_i^2} = 0.02585 \\times \\ln\\frac{10^{34}}{2.25 \\times 10^{20}} = 0.02585 \\times 31.4 = 0.81$ V.",
+    "why": "Equivalent to $qV_{bi} = E_G - (E_C - E_F)_n - (E_F - E_V)_p$: the band bending needed to make $E_F$ flat."
+   },
+   {
+    "title": "(c) Depletion width",
+    "body": "$W = \\sqrt{\\frac{2\\epsilon_r\\epsilon_0}{q}V_{bi}\\left(\\frac{1}{N_A} + \\frac{1}{N_D}\\right)} = \\sqrt{\\frac{2 \\times 11.7 \\times 8.854 \\times 10^{-14}}{1.602 \\times 10^{-19}} \\times 0.81 \\times 1.01 \\times 10^{-16}} = 3.25 \\times 10^{-5}$ cm = 0.325 µm.",
+    "why": "All in cm: $\\epsilon_0$ in F/cm because the densities are in cm⁻³. The $1/N_A$ term dominates: the lightly doped side sets W."
+   },
+   {
+    "title": "Extra: split and field",
+    "body": "$l_p = W\\frac{N_D}{N_A+N_D} = 0.322$ µm, $l_n = 3.2$ nm; $\\xi_{\\max} = 2V_{bi}/W = 4.99 \\times 10^4$ V/cm (slide 43).",
+    "why": "Charge balance $N_Al_p = N_Dl_n$; the triangle area ½ξ_max W equals $V_{bi}$."
+   }
+  ],
+  "answer": "(a) p side: $p = 10^{16}$, $n = 2.25 \\times 10^4$ cm⁻³; n side: $n = 10^{18}$, $p = 225$ cm⁻³. (b) $V_{bi} = 0.81$ V. (c) $W = 0.325$ µm.",
+  "note": "Official numbers: this is the worked example on lecture 4 slide 43 (W ≈ 0.33 µm, ξ_max = 4.99 × 10⁴ V/cm) and book p. 93–94 (W = 0.325 µm). The book example has small typos (N_C = 3.32 × 10¹⁹, “n ≈ N_A”), see the notes."
+ },
+ {
+  "id": "ex-8-7",
+  "title": "Weeks 2–3 review in a p-type wafer",
+  "source": "Instruction 4 · Book exercise 8.7 (self-derived)",
+  "concept": "review-transport",
+  "context": "transport",
+  "prompt": "p-type c-Si, $n_i = 1.1 \\times 10^{10}$, $N_A = 3 \\times 10^{16}$ cm⁻³. (a) n, p and $E_F - E_C$; (b) n and p under light with $\\Delta n = \\Delta p = 10^{14}$ cm⁻³; (c) diffusion current for $D = 36$ cm²/s and n falling linearly from $2.7 \\times 10^{16}$ to $10^{15}$ cm⁻³ over 2 µm, and its direction; (d) the voltage over the 2 µm that compensates it by drift ($\\mu_n = 1350$); (e) $L_n$ for $\\mu_n = 1250$, $\\tau_n = 1$ µs; (f) doping for $J_{drift} = 120$ A/cm² with $\\mu_p = 480$ and ξ = 20 V/cm; (g) Δn(t) and (h) R(t) for $\\Delta n_0 = 10^{15}$ cm⁻³, τ = 10 µs at 0, 1 and 4 µs.",
+  "steps": [
+   {
+    "title": "(a) Densities and Fermi level",
+    "body": "$p = 3 \\times 10^{16}$, $n = (1.1 \\times 10^{10})^2/3 \\times 10^{16} = 4.0 \\times 10^3$ cm⁻³. With the sheet $N_C$: $E_F - E_C = -0.02585\\ln(3.22 \\times 10^{19}/4.03 \\times 10^3) = -0.95$ eV.",
+    "why": "$N_C$ is not given; the sheet value is the natural choice. Via $E_G - (E_F - E_V)$ you get −0.954 eV: the given $n_i$ is not consistent with the sheet constants."
+   },
+   {
+    "title": "(b) Under illumination",
+    "body": "Minority: $n = 4.0 \\times 10^3 + 10^{14} \\approx 1.0 \\times 10^{14}$ cm⁻³. Majority: $p = 3 \\times 10^{16} + 10^{14} = 3.01 \\times 10^{16}$ cm⁻³.",
+    "why": "Low injection: the light changes the minority density by ten orders of magnitude, the majority density by 0.3 %."
+   },
+   {
+    "title": "(c) Diffusion current",
+    "body": "$|J| = qD\\,|\\mathrm{d}n/\\mathrm{d}x| = 1.602 \\times 10^{-19} \\times 36 \\times \\frac{2.6 \\times 10^{16}}{2 \\times 10^{-4}} = 750$ A/cm². Electrons diffuse to the low-density side; the current points the opposite way.",
+    "why": "Identical to book ex. 6.14 (official 749 A/cm²)."
+   },
+   {
+    "title": "(d) Compensating voltage: two readings",
+    "body": "Official method of ex. 6.15: $\\xi = J/(qn\\mu_n)$ with $n = 10^{15}$ gives 3468 V/cm, so $V = 3468 \\times 2 \\times 10^{-4} = 0.69$ V. Local balance everywhere: $\\xi = (D/\\mu)(1/n)\\,\\mathrm{d}n/\\mathrm{d}x$, so $V = (D/\\mu)\\ln(n_1/n_2) = (36/1350)\\ln 27 = 0.088$ V.",
+    "why": "The density varies over the zone, so one field cannot balance diffusion everywhere. The second answer is physically consistent and is the same relation as $V_{bi} = (k_BT/q)\\ln(n_{n0}/n_{p0})$."
+   },
+   {
+    "title": "(e) Diffusion length",
+    "body": "$D_n = \\mu_nk_BT/q = 1250 \\times 0.02585 = 32.3$ cm²/s; $L_n = \\sqrt{32.3 \\times 10^{-6}} = 56.8$ µm.",
+    "why": "Einstein relation first; the mobility is not a diffusion coefficient."
+   },
+   {
+    "title": "(f) Doping for a drift current",
+    "body": "$N_A \\approx p = \\frac{J}{q\\mu_p\\xi} = \\frac{120}{1.602 \\times 10^{-19} \\times 480 \\times 20} = 7.8 \\times 10^{16}$ cm⁻³.",
+    "why": "In p-type material only the holes contribute noticeably."
+   },
+   {
+    "title": "(g), (h) Decay and recombination",
+    "body": "$\\Delta n = 10^{15}e^{-t/10\\,\\mu\\mathrm{s}}$: $10^{15}$, $9.05 \\times 10^{14}$, $6.70 \\times 10^{14}$ cm⁻³. $R = \\Delta n/\\tau$: $1.0 \\times 10^{20}$, $9.05 \\times 10^{19}$, $6.70 \\times 10^{19}$ cm⁻³s⁻¹.",
+    "why": "Without generation $\\mathrm{d}\\Delta n/\\mathrm{d}t = -\\Delta n/\\tau$: exponential decay, and the rate falls with the density."
+   }
+  ],
+  "answer": "(a) $n = 4.0 \\times 10^3$, $p = 3 \\times 10^{16}$ cm⁻³, $E_F - E_C \\approx -0.95$ eV; (b) $n \\approx 10^{14}$, $p = 3.01 \\times 10^{16}$ cm⁻³; (c) 750 A/cm²; (d) 0.69 V (uniform field from n = 10¹⁵) or 0.088 V (local balance); (e) 56.8 µm; (f) $7.8 \\times 10^{16}$ cm⁻³; (g) $10^{15}$, $9.05 \\times 10^{14}$, $6.70 \\times 10^{14}$ cm⁻³; (h) $10^{20}$, $9.05 \\times 10^{19}$, $6.70 \\times 10^{19}$ cm⁻³s⁻¹.",
+  "note": "Self-derived, not official: instruction 4 has no official answers yet. Every number was computed with scripts (content/week-04/verify.ts). Parts (c) and (d) reuse the data of book ex. 6.14/6.15, whose official answers are 749 A/cm² and 3468 V/cm. Part (d) is ambiguous; see the flag on this page."
+ },
+ {
+  "id": "ex-8-9a",
+  "title": "A copper–silicon Schottky barrier",
+  "source": "Book exercise 8.9(a) (self-derived; book §8.3, not in lecture 4)",
+  "concept": "other-junctions",
+  "context": "junction",
+  "prompt": "Cu (work function 4.65 V) on n-type Si (electron affinity 4.01 eV, $N_D = 10^{16}$ cm⁻³). Sketch the band diagram under a forward bias of 0.25 V and give the potential barrier for electrons in the conduction band.",
+  "steps": [
+   {
+    "title": "Barrier height",
+    "body": "$\\varphi_{Bn} = \\varphi_m - \\chi = 4.65 - 4.01 = 0.64$ V (eq. 8.43a).",
+    "why": "Vacuum level continuous, $E_F$ flat: the step from the metal $E_F$ to the semiconductor $E_C$ at the interface."
+   },
+   {
+    "title": "Position of E_F in the silicon",
+    "body": "$\\varphi_n = (k_BT/q)\\ln(N_C/N_D) = 0.02585\\ln(3.22 \\times 10^{19}/10^{16}) = 0.21$ V.",
+    "why": "Week 2: $E_C - E_F = k_BT\\ln(N_C/N_D)$."
+   },
+   {
+    "title": "Built-in voltage and forward bias",
+    "body": "$V_{bi} = \\varphi_{Bn} - \\varphi_n = 0.43$ V (eq. 8.45). With 0.25 V forward bias the barrier for electrons from the semiconductor drops to $0.43 - 0.25 = 0.18$ V; from the metal side it stays 0.64 V.",
+    "why": "Forward bias (metal positive) raises the semiconductor bands by $qV_F$ (book Fig. 8.13b)."
+   }
+  ],
+  "answer": "Barrier from the metal: 0.64 V; from the semiconductor: $V_{bi} = 0.43$ V at 0 V, 0.18 V at 0.25 V forward bias.",
+  "note": "Self-derived, not official. Uses the sheet $N_C$ (not given in the exercise). Book §8.3 was not covered in lecture 4."
+ }
+]

@@ -730,8 +730,8 @@
   "concept": "drift",
   "difficulty": 2,
   "prerequisites": [],
-  "source": "Book exercise 7.6(h) (instruction 3; self-derived)",
-  "prompt": "A drift current density of 110 A/cm² is needed in p-type c-Si (hole mobility $\\mu_p \\approx 470$ cm²/Vs) with an applied field of 25 V/cm. What acceptor concentration is required? **Self-derived, not official** (instruction 3 has no official answers yet).",
+  "source": "Book exercise 7.6(h) (instruction 3; official answer 5.85 × 10¹⁶ cm⁻³)",
+  "prompt": "A drift current density of 110 A/cm² is needed in p-type c-Si (hole mobility $\\mu_p \\approx 470$ cm²/Vs) with an applied field of 25 V/cm. What acceptor concentration is required?",
   "answer": {
    "value": 5.843e+16,
    "unit": "cm⁻³",
@@ -744,7 +744,7 @@
   ],
   "solution": [
    "$N_A \\approx p = \\dfrac{J}{q\\mu_p\\xi} = \\dfrac{110}{1.602 \\times 10^{-19} \\times 470 \\times 25} = 5.8 \\times 10^{16}$ cm⁻³.",
-   "(Electron contribution negligible.) Self-derived, not official."
+   "(Electron contribution negligible.) Official answer: 5.85 × 10¹⁶ cm⁻³."
   ]
  },
  {
@@ -1073,8 +1073,8 @@
    "exp-log"
   ],
   "points": 16,
-  "source": "Book exercise 7.6 (a)–(g) (instruction 3; self-derived, not official)",
-  "prompt": "A 10 cm × 10 cm × 10 cm slab of c-Si contains exactly $1.5 \\times 10^{19}$ phosphorus atoms, all ionised. $N_C \\approx 6.2 \\times 10^{15}\\,T^{3/2}$ cm⁻³, $N_V \\approx 3.5 \\times 10^{15}\\,T^{3/2}$ cm⁻³, $E_G = 1.1$ eV, $5 \\times 10^{22}$ Si atoms/cm³. **Self-derived, not official** (instruction 3 has no official answers yet).",
+  "source": "Book exercise 7.6 (a)–(g) (instruction 3; official answers)",
+  "prompt": "A 10 cm × 10 cm × 10 cm slab of c-Si contains exactly $1.5 \\times 10^{19}$ phosphorus atoms, all ionised. $N_C \\approx 6.2 \\times 10^{15}\\,T^{3/2}$ cm⁻³, $N_V \\approx 3.5 \\times 10^{15}\\,T^{3/2}$ cm⁻³, $E_G = 1.1$ eV, $5 \\times 10^{22}$ Si atoms/cm³.",
   "hints": [
    "Density = number / volume.",
    "$n_i$ with $N_C(T)$, $N_V(T)$ and $k_BT$ at each temperature.",
@@ -1197,7 +1197,7 @@
     "answer": {
      "value": 2.567e+17,
      "unit": "cm⁻³",
-     "tolerance": 0.04,
+     "tolerance": 0.05,
      "errors": [
       {
        "value": 1.5e+16,
@@ -1206,7 +1206,8 @@
      ]
     },
     "solution": [
-     "$n = \\frac{N_D}{2} + \\sqrt{(N_D/2)^2 + n_i^2} = 2.57 \\times 10^{17}$ cm⁻³ and $p = n_i^2/n = 2.42 \\times 10^{17}$ cm⁻³: almost equal."
+     "$n = \\frac{N_D}{2} + \\sqrt{(N_D/2)^2 + n_i^2} = 2.57 \\times 10^{17}$ cm⁻³ and $p = n_i^2/n = 2.42 \\times 10^{17}$ cm⁻³: almost equal.",
+     "The official answer book takes the shortcut $n \\approx p \\approx n_i = 2.48 \\times 10^{17}$ cm⁻³ because $n_i > N_D$. That is accepted too (within 5 %); the exact neutrality value is a bit higher because the donors still add $N_D$ electrons."
     ]
    },
    {
@@ -1365,8 +1366,8 @@
    "derivatives-odes"
   ],
   "points": 12,
-  "source": "Modelled on book exercise 7.8 (instruction 3; self-derived, with numbers)",
-  "prompt": "A p-type c-Si bar of width $W = 200$ µm is uniformly illuminated: $G_L = 10^{19}$ cm⁻³s⁻¹. $D_n = 30$ cm²/s, infinite lifetime, no electric field, steady state. At $x = 0$ the excess electron density is zero; at $x = W$ the surface recombination velocity is $S$. **Self-derived, not official** (instruction 3 has no official answers yet).",
+  "source": "Modelled on book exercise 7.8 (instruction 3; official symbolic answer, numbers added)",
+  "prompt": "A p-type c-Si bar of width $W = 200$ µm is uniformly illuminated: $G_L = 10^{19}$ cm⁻³s⁻¹. $D_n = 30$ cm²/s, infinite lifetime, no electric field, steady state. At $x = 0$ the excess electron density is zero; at $x = W$ the surface recombination velocity is $S$.",
   "hints": [
    "Integrate $D_n\\Delta n'' = -G_L$ twice.",
    "Use $\\Delta n(0) = 0$, then the condition at $x = W$.",

@@ -1,0 +1,314 @@
+{
+  "week": 4,
+  "title": "The p-n junction in the dark",
+  "subtitle": "What happens when p-type and n-type silicon meet: the depletion region, its electric field and built-in voltage, and how an applied voltage turns the junction into a diode.",
+  "lectureDate": "30 Nov 2026",
+  "chapters": "Ch. 8 (§8.1.1–8.1.3) + App. B.1",
+  "status": "complete",
+  "files": {
+    "lecture": "Material/Week 4/2026_11_30_L4_Rudi_PN junction.pdf",
+    "instruction": "Material/Week 4/instructions 4.pdf"
+  },
+  "prerequisites": {
+    "terms": [
+      "n-type",
+      "p-type",
+      "majority-carrier",
+      "minority-carrier",
+      "law-of-mass-action",
+      "fermi-level",
+      "quasi-fermi-level",
+      "intrinsic-carrier-density",
+      "effective-density-of-states",
+      "drift",
+      "diffusion",
+      "einstein-relation",
+      "diffusion-length",
+      "electric-field",
+      "poisson-equation"
+    ],
+    "foundations": [
+      "exp-log",
+      "integrals",
+      "units"
+    ],
+    "skills": [
+      "Minority density from the law of mass action: $n_{p0} = n_i^2/N_A$, $p_{n0} = n_i^2/N_D$ (week 2)",
+      "Fermi level from the doping: $E_C - E_F = k_BT\\ln(N_C/N_D)$, $E_F - E_V = k_BT\\ln(N_V/N_A)$ (week 2)",
+      "Drift and diffusion currents, Einstein relation, $L = \\sqrt{D\\tau}$ (week 3)",
+      "Integrate a constant (gives a straight line) and a straight line (gives a parabola)",
+      "Use **cm** throughout: $\\epsilon_0 = 8.854 \\times 10^{-14}$ F/cm when densities are in cm⁻³"
+    ]
+  },
+  "concepts": [
+    {
+      "id": "junction-formation",
+      "title": "Forming the junction: diffusion builds a field",
+      "summary": "Put p- and n-type silicon together and the huge concentration differences make electrons diffuse into the p side and holes into the n side. They leave behind fixed, ionised dopants: a space-charge region whose electric field drives a drift current that exactly cancels the diffusion current in equilibrium.",
+      "context": "junction",
+      "keywords": [
+        "metallurgical junction",
+        "space-charge region",
+        "depletion region",
+        "quasi-neutral region",
+        "drift balances diffusion",
+        "photovoltaic effect"
+      ],
+      "sources": [
+        {
+          "kind": "lecture",
+          "ref": "L4 slides 6–14 (recap), 20–29"
+        },
+        {
+          "kind": "book",
+          "ref": "Book §8.1.1 (p. 85–87), eqs. 8.1–8.2, Figs. 8.1–8.2"
+        }
+      ]
+    },
+    {
+      "id": "band-diagram",
+      "title": "Band diagram and built-in voltage",
+      "summary": "In equilibrium the Fermi level is flat through the whole junction, so the bands bend across the depletion region. The bending is the built-in voltage: qV_bi = E_G − (E_C − E_F)ₙ − (E_F − E_V)ₚ, which simplifies to V_bi = (k_BT/q) ln(N_AN_D/n_i²).",
+      "context": "junction",
+      "keywords": [
+        "flat Fermi level",
+        "band bending",
+        "built-in voltage",
+        "diffusion potential",
+        "water level analogy",
+        "vacuum level"
+      ],
+      "diagrams": [
+        "junction-bands"
+      ],
+      "sources": [
+        {
+          "kind": "lecture",
+          "ref": "L4 slides 15–17 (recap), 30–38, 43"
+        },
+        {
+          "kind": "instruction",
+          "ref": "Instruction 4, book ex. 8.1(a)(b)"
+        },
+        {
+          "kind": "book",
+          "ref": "Book §8.1.2 (p. 87–93), eqs. 8.12–8.16, Figs. 8.3–8.5, example p. 93–94"
+        }
+      ]
+    },
+    {
+      "id": "depletion-region",
+      "title": "Inside the depletion region: charge, field, potential, width",
+      "summary": "With the depletion approximation the charge is a block of −qN_A on the p side and +qN_D on the n side. Integrating Poisson's equation once gives a triangular field with its maximum at the junction; integrating again gives the S-shaped potential. Charge balance N_Al_p = N_Dl_n puts most of the width on the lightly doped side.",
+      "context": "junction",
+      "keywords": [
+        "depletion approximation",
+        "step junction",
+        "Poisson equation",
+        "charge density",
+        "maximum field",
+        "depletion width",
+        "relative permittivity"
+      ],
+      "diagrams": [
+        "depletion-explorer"
+      ],
+      "sources": [
+        {
+          "kind": "lecture",
+          "ref": "L4 slides 39–43"
+        },
+        {
+          "kind": "instruction",
+          "ref": "Instruction 4, book ex. 8.1(c)"
+        },
+        {
+          "kind": "book",
+          "ref": "Book §8.1.2 (p. 89–94), eqs. 8.3–8.19, Fig. 8.6, example p. 93–94"
+        }
+      ]
+    },
+    {
+      "id": "biased-junction",
+      "title": "Applying a voltage: forward and reverse bias",
+      "summary": "An applied voltage V_a changes the voltage across the junction to V_bi − V_a. Forward bias lowers the barrier, narrows the depletion region and lets diffusion win: minority carriers are injected and recombine, and a large current flows. Reverse bias raises the barrier and widens the region; only the tiny drift of minority carriers remains.",
+      "context": "junction",
+      "keywords": [
+        "forward bias",
+        "reverse bias",
+        "minority-carrier injection",
+        "quasi-Fermi levels",
+        "law of the junction",
+        "recombination current",
+        "generation current"
+      ],
+      "diagrams": [
+        "injection-profiles"
+      ],
+      "sources": [
+        {
+          "kind": "lecture",
+          "ref": "L4 slides 44–73, 76"
+        },
+        {
+          "kind": "book",
+          "ref": "Book §8.1.3 (p. 94–96), eqs. 8.20–8.22, Fig. 8.7; App. B.1 (p. 407–410), eqs. B.1, B.8"
+        }
+      ]
+    },
+    {
+      "id": "shockley-diode",
+      "title": "The diode equation",
+      "summary": "The net current is recombination current minus generation current: J = J_0[exp(qV_a/k_BT) − 1]. The saturation current density J_0 = qn_i²(D_n/(L_nN_A) + D_p/(L_pN_D)) is set by minority carriers diffusing away from the junction; the lightly doped side dominates. Forward: +60 mV per decade of current; reverse: J → −J_0.",
+      "context": "junction",
+      "keywords": [
+        "Shockley equation",
+        "ideal diode",
+        "saturation current density",
+        "dark current",
+        "Boltzmann approximation",
+        "rectification",
+        "LED"
+      ],
+      "diagrams": [
+        "shockley-jv"
+      ],
+      "sources": [
+        {
+          "kind": "lecture",
+          "ref": "L4 slides 74–78"
+        },
+        {
+          "kind": "book",
+          "ref": "Book §8.1.3 (p. 95–97), eqs. 8.23–8.26, Fig. 8.8; App. B.1 (p. 407–411)"
+        }
+      ]
+    },
+    {
+      "id": "review-transport",
+      "title": "Instruction 4 review: weeks 2–3 in one exercise",
+      "summary": "Book ex. 8.7 revisits carrier densities, illumination, diffusion and drift currents, diffusion length and carrier decay: the toolkit you need to understand what happens next to a junction.",
+      "context": "transport",
+      "keywords": [
+        "carrier densities",
+        "excess carriers",
+        "diffusion current",
+        "drift current",
+        "diffusion length",
+        "exponential decay"
+      ],
+      "sources": [
+        {
+          "kind": "instruction",
+          "ref": "Instruction 4, book ex. 8.7 (self-derived, not official)"
+        },
+        {
+          "kind": "answers",
+          "ref": "Answer book ex. 6.14, 6.15 (same data as 8.7 c, d)"
+        },
+        {
+          "kind": "book",
+          "ref": "Book §6.4–6.5, §7.2 (weeks 2–3)"
+        }
+      ]
+    },
+    {
+      "id": "other-junctions",
+      "title": "Heterojunctions and metal–semiconductor contacts",
+      "summary": "Book §8.2–8.3 (not in lecture 4, but their equations are on the formula sheet). A heterojunction joins two different semiconductors: band offsets appear, V_bi = φ_sP − φ_sn. A metal–semiconductor junction forms a barrier qφ_Bn = q(φ_m − χ): rectifying (Schottky) if large, ohmic if small or thin enough to tunnel through.",
+      "context": "junction",
+      "keywords": [
+        "heterojunction",
+        "band offset",
+        "electron affinity rule",
+        "work function",
+        "Schottky barrier",
+        "ohmic contact",
+        "thermionic emission",
+        "tunnelling"
+      ],
+      "sources": [
+        {
+          "kind": "book",
+          "ref": "Book §8.2 (p. 99–102), eqs. 8.35–8.42; §8.3 (p. 102–107), eqs. 8.43–8.56"
+        },
+        {
+          "kind": "book",
+          "ref": "Book ex. 8.9 (p. 109)"
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "junction-bands",
+      "title": "Band diagram of a p-n junction under bias",
+      "concept": "band-diagram",
+      "tryThis": "Start at 0 V and read off the built-in voltage; then apply +0.5 V and −1 V and watch the barrier, the depletion width and the quasi-Fermi levels change."
+    },
+    {
+      "id": "depletion-explorer",
+      "title": "Charge, field and potential across the depletion region",
+      "concept": "depletion-region",
+      "tryThis": "Load the lecture example (10¹⁶ / 10¹⁸ cm⁻³), then make both sides equally doped: see where the depletion region goes and what happens to the maximum field."
+    },
+    {
+      "id": "injection-profiles",
+      "title": "Minority-carrier injection under bias",
+      "concept": "biased-junction",
+      "tryThis": "Raise the forward bias in steps of 60 mV and watch the minority density at each depletion edge grow ten-fold per step; then try reverse bias."
+    },
+    {
+      "id": "shockley-jv",
+      "title": "The Shockley diode equation",
+      "concept": "shockley-diode",
+      "tryThis": "Switch to the logarithmic axis and find the 60 mV-per-decade slope; then lower the p-side lifetime and watch J₀ rise and the whole curve shift left."
+    }
+  ],
+  "notes": [
+    {
+      "type": "flag",
+      "text": "**Instruction 4 has no official answers yet.** Solutions to book ex. 8.7 on this page are **self-derived, not official**. Book ex. 8.1 *does* have official numbers: it is the worked example on lecture 4 slide 43 and on book p. 93–94 (V_bi = 0.81 V, W = 0.325 µm, ξ_max ≈ 5 × 10⁴ V/cm). Parts (c) and (d) of ex. 8.7 use the same data as book ex. 6.14/6.15, whose official answers (749 A/cm², 3468 V/cm) are in the answer book."
+    },
+    {
+      "type": "difference",
+      "text": "**Coordinates.** The lecture (slides 39–42) puts the p side on the left: depletion region from $-l_p$ to $l_n$, $\\psi(-l_p) = 0$. The book (Fig. 8.6, eqs. 8.3–8.11) mirrors it: n side on the left, from $-\\ell_n$ to $\\ell_p$, $\\psi(\\ell_p) = 0$. This page follows the lecture. All magnitudes ($W$, $l_p$, $l_n$, $\\xi_{\\max}$, $V_{bi}$) are the same."
+    },
+    {
+      "type": "difference",
+      "text": "**Two forms of ξ_max.** Lecture slide 43 writes $\\xi_{\\max} = \\frac{qW}{\\epsilon}\\frac{N_AN_D}{N_A+N_D}$; the book and formula sheet (eq. 8.19) write $\\sqrt{\\frac{2q}{\\epsilon_r\\epsilon_0}V_{bi}\\frac{N_AN_D}{N_A+N_D}}$. Substituting W from eq. 8.18 shows they are identical."
+    },
+    {
+      "type": "flag",
+      "text": "**Book ex. 8.7(d) is ambiguous.** ‘What voltage over the gradient zone would compensate the diffusion flux?’ The official answer to the identical ex. 6.15 computes one field (3468 V/cm) from the *lowest* density, n = 10¹⁵ cm⁻³; times 2 µm that gives **0.69 V**. But n varies across the zone, so the field that balances diffusion at *every* point varies too, and integrating it gives $V = (D/\\mu)\\ln(n_1/n_2) =$ **0.088 V**. The second is the physically consistent answer (it is the same relation that gives V_bi). This page shows both; questions say which reading they use."
+    },
+    {
+      "type": "flag",
+      "text": "**Book ex. 8.7(a)** asks for $E_F$ relative to $E_C$ but gives no $N_C$ (and $n_i = 1.1 \\times 10^{10}$ does not match the sheet's $N_C$, $N_V$, $E_G$). Using the sheet's $N_C = 3.22 \\times 10^{19}$: $E_F - E_C = -0.947$ eV; via $E_G - (E_F - E_V)$ with the sheet's $N_V$: −0.954 eV. Both are accepted."
+    },
+    {
+      "type": "flag",
+      "text": "**Which n_i?** Ex. 8.1 and the lecture example use $n_i = 1.5 \\times 10^{10}$ cm⁻³ (older value), ex. 8.7 uses $1.1 \\times 10^{10}$, and the sheet's $N_C$, $N_V$, $E_G$ give $9.5 \\times 10^9$. Always use the value the question gives. The interactive diagrams use the sheet constants, so they show V_bi = 0.836 V for the lecture doping instead of 0.81 V; the depletion-region explorer lets you switch to $n_i = 1.5 \\times 10^{10}$."
+    },
+    {
+      "type": "erratum",
+      "text": "**Book example p. 93–94:** writes $N_C = 3.32 \\times 10^{19}$ cm⁻³ (the sheet and lecture give 3.22 × 10¹⁹), $n = n_{n0} \\approx N_A = 10^{18}$ (should be $N_D$), and uses $n = 2.24 \\times 10^4$ instead of 2.25 × 10⁴. The results (−0.09 eV and −0.90 eV) are unaffected at two decimals."
+    },
+    {
+      "type": "erratum",
+      "text": "**Lecture 4 slide 43** lists ‘q = 1.602 × 10⁻¹⁹ cm⁻³’: the unit of the elementary charge is C. Slide 38 writes V_bi = E_g − E_F-n-type − E_F-p-type without the q (energies in eV, so numerically the same as the book's $qV_{bi} = E_G - E_1 - E_2$, eq. 8.14)."
+    },
+    {
+      "type": "flag",
+      "text": "**Lecture 4 slides 39–42** draw $l_p$ narrower than $l_n$. That is schematic: for the slide-43 example ($N_A = 10^{16} \\ll N_D = 10^{18}$) almost the whole depletion region (99 %) lies on the lightly doped **p** side, $l_p = 0.32$ µm versus $l_n = 3.2$ nm."
+    },
+    {
+      "type": "flag",
+      "text": "**Book §8.2–8.3 (heterojunctions, metal–semiconductor junctions) were not covered in lecture 4**, but eqs. 8.37, 8.42, 8.45 and 8.48 are on the formula sheet. They are summarised briefly at the end of this page; check with the course whether they are examinable. §8.1.4 (the illuminated junction, eqs. 8.27–8.34) belongs to lecture 5 (Ch. 9) and is left for week 5."
+    },
+    {
+      "type": "difference",
+      "text": "**Notation.** The lecture writes k or $k_B$, the book $k_B$; the book's eq. 8.21 has $e$ where $q$ is meant. The book uses $\\psi_0$ for $V_{bi}$ in Appendix B. The lecture calls $V_{bi} - V_a$ the junction voltage $V_d$ (slide 73)."
+    }
+  ]
+}

@@ -66,7 +66,7 @@
  {
   "id": "ex-7-6",
   "title": "Doped silicon at room temperature and at 727 °C",
-  "source": "Instruction 3 · Book exercise 7.6 (self-derived)",
+  "source": "Instruction 3 · Book exercise 7.6 (official answers)",
   "concept": "drift",
   "context": "semiconductor",
   "prompt": "A 10 × 10 × 10 cm³ c-Si slab contains $1.5 \\times 10^{19}$ P atoms. $N_C \\approx 6.2 \\times 10^{15}T^{3/2}$, $N_V \\approx 3.5 \\times 10^{15}T^{3/2}$ cm⁻³, $E_G = 1.1$ eV, $5 \\times 10^{22}$ atoms/cm³. (a) P density and ppm; (b) n, p, nᵢ; (c) $E_C - E_F$; (d) type; (e) the same at 727 °C; (f) why the difference; (g) band diagrams; (h) doping for $J_{drift} = 110$ A/cm² in p-type Si with $\\mu_p = 470$ cm²/Vs, ξ = 25 V/cm.",
@@ -103,12 +103,12 @@
    }
   ],
   "answer": "(a) 1.5 × 10¹⁶ cm⁻³, 0.3 ppm; (b) $n_i = 1.4 \\times 10^{10}$, $n = 1.5 \\times 10^{16}$, $p = 1.3 \\times 10^4$ cm⁻³; (c) 0.20 eV; (d) n-type, electrons; (e) $n_i = 2.5 \\times 10^{17}$, $n = 2.6 \\times 10^{17}$, $p = 2.4 \\times 10^{17}$ cm⁻³, $E_C - E_F = 0.57$ eV, intrinsic; (h) $N_A = 5.8 \\times 10^{16}$ cm⁻³.",
-  "note": "Self-derived, not official: instruction 3 has no official answers yet. Computed and cross-checked with scripts (the profiles also with a numerical solver); compare with the official answers when they are published."
+  "note": "Official answers (answer book ex. 7.6–7.8): (a) 1.5 × 10¹⁶ cm⁻³, 0.30 ppm; (b) n = 1.5 × 10¹⁶, p ≈ 1.3 × 10⁴, nᵢ = 1.4 × 10¹⁰ cm⁻³; (c) E_F − E_C = −0.20 eV; (e) nᵢ = 2.48 × 10¹⁷ cm⁻³ with the shortcut n = p = nᵢ, E_F − E_C = −0.57 eV, intrinsic; (h) N_A = 5.85 × 10¹⁶ cm⁻³. The exact neutrality values in step (e) differ from the shortcut by about 3 %; both are fine."
  },
  {
   "id": "ex-7-7",
   "title": "Illuminated strip, infinite lifetime",
-  "source": "Instruction 3 · Book exercise 7.7 (self-derived)",
+  "source": "Instruction 3 · Book exercise 7.7 (official answers)",
   "concept": "continuity",
   "context": "transport",
   "prompt": "n-type semiconductor; constant excess generation $G_0$ for $-L < x < L$, none outside. Infinite minority-carrier lifetime, $\\Delta p = 0$ at $x = \\pm 3L$, low injection, no field. Find the steady-state $\\Delta p(x)$.",
@@ -135,12 +135,12 @@
    }
   ],
   "answer": "$\\Delta p(x) = \\dfrac{G_0}{2D_p}(5L^2 - x^2)$ for $|x| \\leq L$; $\\Delta p(x) = \\dfrac{G_0L}{D_p}(3L - |x|)$ for $L \\leq |x| \\leq 3L$.",
-  "note": "Self-derived, not official: instruction 3 has no official answers yet. Computed and cross-checked with scripts (the profiles also with a numerical solver); compare with the official answers when they are published."
+  "note": "Matches the official answer (answer book ex. 7.7), which solves the three regions with six constants and the same continuity conditions."
  },
  {
   "id": "ex-7-8",
   "title": "Uniform generation in a bar with surface recombination",
-  "source": "Instruction 3 · Book exercise 7.8 (self-derived)",
+  "source": "Instruction 3 · Book exercise 7.8 (official answers)",
   "concept": "continuity",
   "context": "transport",
   "prompt": "p-type c-Si bar of width W, uniform generation $G_L$, minority diffusion constant $D_n$, equilibrium density $n_0$. Steady state, no field, $n(0) = 0$, surface recombination velocity S at $x = W$. (a) Δn(x) for τ = ∞ and S = 0; (b) for τ = ∞ and S > 0; (c) sketch both.",
@@ -167,6 +167,6 @@
    }
   ],
   "answer": "(a) $\\Delta n = \\frac{G_L}{D_n}(Wx - \\frac{x^2}{2}) - n_0$. (b) $\\Delta n = -\\frac{G_L}{2D_n}x^2 + C_1x - n_0$ with $C_1 = \\frac{G_LW(1 + SW/2D_n) + Sn_0}{D_n + SW}$.",
-  "note": "Self-derived, not official: instruction 3 has no official answers yet. Computed and cross-checked with scripts (the profiles also with a numerical solver); compare with the official answers when they are published. The boundary condition at x = 0 is read as n(0) = 0 (Δn(0) = −n₀), see the flag on this page."
+  "note": "Matches the official answer (answer book ex. 7.8), including Δn(0) = −n₀. Small slip in the answer book: in (b) it writes the boundary condition as $D_n\\,\\mathrm{d}\\delta n/\\mathrm{d}x = S\\,\\delta n(W)$ but then (correctly) uses $-D_n\\,\\mathrm{d}\\delta n/\\mathrm{d}x = S\\,\\delta n(W)$; its final $C_1$ is right."
  }
 ]

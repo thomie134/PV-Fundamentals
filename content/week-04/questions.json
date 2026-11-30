@@ -1,0 +1,1634 @@
+[
+ {
+  "id": "w4-scr-content",
+  "type": "mcq",
+  "week": 4,
+  "topic": "Space-charge region",
+  "concept": "junction-formation",
+  "difficulty": 1,
+  "prerequisites": [],
+  "source": "Lecture 4 slides 24–26; book §8.1.1",
+  "prompt": "What makes up the net charge in the space-charge region of a p-n junction in equilibrium?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Ionised dopant atoms that are no longer compensated by mobile carriers: negative acceptors on the p side, positive donors on the n side.",
+    "feedback": "Right. Diffusion removed the mobile carriers near the interface; the fixed ions stay behind (slide 25).",
+    "correct": true
+   },
+   {
+    "id": "b",
+    "text": "Electrons that diffused into the p side and holes that diffused into the n side.",
+    "feedback": "Those carriers recombine almost immediately with the majority carriers there. What stays is the uncovered charge of the fixed ions."
+   },
+   {
+    "id": "c",
+    "text": "Free electrons on the p side, free holes on the n side, piled up at the interface.",
+    "feedback": "The region is *depleted* of mobile carriers: that is the whole point of the depletion approximation."
+   },
+   {
+    "id": "d",
+    "text": "There is no net charge: the junction is electrically neutral everywhere.",
+    "feedback": "The whole device is neutral, but locally the depletion region carries + and − charge; that is what creates the field."
+   }
+  ],
+  "hints": [
+   "Which charges can move, and which are fixed in the lattice?",
+   "After diffusion, what is left near the interface?",
+   "Donor ions are positive, acceptor ions negative."
+  ],
+  "solution": [
+   "Electrons diffuse from n to p and holes from p to n, where they recombine.",
+   "Near the interface the mobile carriers are gone and the fixed ions are uncovered: $+qN_D$ on the n side, $-qN_A$ on the p side (slides 25, 39)."
+  ]
+ },
+ {
+  "id": "w4-field-direction",
+  "type": "mcq",
+  "week": 4,
+  "topic": "Built-in field",
+  "concept": "junction-formation",
+  "difficulty": 1,
+  "prerequisites": [],
+  "source": "Lecture 4 slides 26–27",
+  "prompt": "In which direction does the built-in electric field point, and what does it do to electrons?",
+  "options": [
+   {
+    "id": "a",
+    "text": "From the n side to the p side; it pushes electrons back towards the n side.",
+    "feedback": "Right. From + (donor ions) to − (acceptor ions). Electrons move against the field: back to n. Holes move along it: back to p.",
+    "correct": true
+   },
+   {
+    "id": "b",
+    "text": "From the p side to the n side; it pushes electrons towards the p side.",
+    "feedback": "The positive charge sits on the n side (donor ions), so the field points from n to p."
+   },
+   {
+    "id": "c",
+    "text": "From the n side to the p side; it pushes electrons towards the p side.",
+    "feedback": "Direction right, effect wrong: electrons are negative and move *against* the field."
+   },
+   {
+    "id": "d",
+    "text": "There is no field in equilibrium, because no current flows.",
+    "feedback": "No *net* current flows, but that is because drift (caused by the field) cancels diffusion."
+   }
+  ],
+  "hints": [
+   "Where are the positive and where are the negative ions?",
+   "A field points from + to −.",
+   "Negative charges move against the field."
+  ],
+  "solution": [
+   "The n side of the depletion region holds positive donor ions, the p side negative acceptor ions: the field points from n to p (slide 26).",
+   "Electrons drift against the field, back to the n side; holes drift along it, back to the p side. Each carrier is sent back to where it is the majority, opposing diffusion."
+  ]
+ },
+ {
+  "id": "w4-equilibrium-currents",
+  "type": "mcq",
+  "week": 4,
+  "topic": "Drift and diffusion balance",
+  "concept": "junction-formation",
+  "difficulty": 2,
+  "prerequisites": [],
+  "source": "Lecture 4 slides 27–29; book p. 87",
+  "prompt": "Which statement about a p-n junction in thermal equilibrium is correct?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Electron drift and electron diffusion currents are both nonzero, but they cancel; the same holds for holes.",
+    "feedback": "Right (slide 27). The junction is a dynamic equilibrium.",
+    "correct": true
+   },
+   {
+    "id": "b",
+    "text": "No carriers cross the junction at all.",
+    "feedback": "Carriers cross all the time by diffusion and drift; the flows simply balance."
+   },
+   {
+    "id": "c",
+    "text": "The electron diffusion current cancels the hole diffusion current.",
+    "feedback": "The cancellation is drift versus diffusion *for each carrier type*: $J_n = 0$ and $J_p = 0$ separately."
+   },
+   {
+    "id": "d",
+    "text": "Drift is negligible compared with diffusion.",
+    "feedback": "In the depletion region the field is very strong (≈ 5 × 10⁴ V/cm); drift is exactly as large as diffusion there."
+   }
+  ],
+  "hints": [
+   "What would happen if one carrier type had a net current in equilibrium?",
+   "Look at slide 27: four arrows.",
+   "$J_n = qn\\mu_n\\xi + qD_n\\,\\mathrm{d}n/\\mathrm{d}x$."
+  ],
+  "solution": [
+   "In equilibrium $J_n = 0$ and $J_p = 0$, each as a balance of a drift and a diffusion part (slide 27).",
+   "The concentration gradients in the depletion region are huge, so both parts are large; they cancel exactly."
+  ]
+ },
+ {
+  "id": "w4-fermi-flat",
+  "type": "mcq",
+  "week": 4,
+  "topic": "Band diagram",
+  "concept": "band-diagram",
+  "difficulty": 1,
+  "prerequisites": [],
+  "source": "Lecture 4 slides 32–37; book §8.1.2",
+  "prompt": "Why is the Fermi level drawn as one horizontal line across a p-n junction in equilibrium?",
+  "options": [
+   {
+    "id": "a",
+    "text": "In thermal equilibrium the electrochemical potential (filling level) must be the same everywhere, like the water level in connected tubes.",
+    "feedback": "Right (slides 35–36, book Fig. 8.4).",
+    "correct": true
+   },
+   {
+    "id": "b",
+    "text": "Because the conduction band is flat across the junction.",
+    "feedback": "The bands are bent across the depletion region; it is $E_F$ that stays flat."
+   },
+   {
+    "id": "c",
+    "text": "Because the doping is the same on both sides.",
+    "feedback": "The doping is different on both sides; that is why the bands must bend."
+   },
+   {
+    "id": "d",
+    "text": "Because the vacuum level is constant.",
+    "feedback": "The vacuum level is continuous but bent, just like $E_C$ and $E_V$ (book Fig. 8.3b)."
+   }
+  ],
+  "hints": [
+   "What does the Fermi level represent?",
+   "Think of the water-level picture.",
+   "A difference in $E_F$ would drive a net current."
+  ],
+  "solution": [
+   "$E_F$ is the filling level (electrochemical potential) of the electrons. A difference in $E_F$ would drive a net flow, so in equilibrium it is constant (slide 35).",
+   "Because $E_F$ sits near $E_C$ in n-type and near $E_V$ in p-type, the bands must bend in between: that bending is $qV_{bi}$."
+  ]
+ },
+ {
+  "id": "w4-vbi-doping",
+  "type": "mcq",
+  "week": 4,
+  "topic": "Built-in voltage",
+  "concept": "band-diagram",
+  "difficulty": 2,
+  "prerequisites": [],
+  "source": "Book eq. 8.16",
+  "prompt": "A junction has $N_A = 10^{16}$ and $N_D = 10^{18}$ cm⁻³. The donor density is doubled. What happens to $V_{bi}$ at 300 K?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It rises by $k_BT\\ln 2/q \\approx 18$ mV.",
+    "feedback": "Right: $V_{bi} = (k_BT/q)\\ln(N_AN_D/n_i^2)$, so doubling one factor adds $(k_BT/q)\\ln 2 = 0.0259 \\times 0.693 = 18$ mV.",
+    "correct": true
+   },
+   {
+    "id": "b",
+    "text": "It doubles.",
+    "feedback": "$V_{bi}$ depends on the *logarithm* of the doping."
+   },
+   {
+    "id": "c",
+    "text": "It rises by a factor $\\sqrt 2$.",
+    "feedback": "That is how $1/W$ might scale, not $V_{bi}$. The doping sits inside a logarithm."
+   },
+   {
+    "id": "d",
+    "text": "It does not change, because only the lightly doped side matters.",
+    "feedback": "The lightly doped side dominates $W$ and $J_0$, but $V_{bi}$ depends on the product $N_AN_D$."
+   }
+  ],
+  "hints": [
+   "How does $V_{bi}$ depend on $N_D$?",
+   "$V_{bi} = \\frac{k_BT}{q}\\ln\\left(\\frac{N_AN_D}{n_i^2}\\right)$",
+   "$\\ln(2x) = \\ln 2 + \\ln x$."
+  ],
+  "solution": [
+   "$V_{bi}$ grows with $\\ln(N_AN_D)$. Doubling $N_D$ adds $(k_BT/q)\\ln 2 = 18$ mV: from 0.81 V to 0.83 V for ex. 8.1."
+  ]
+ },
+ {
+  "id": "w4-lightly-doped",
+  "type": "mcq",
+  "week": 4,
+  "topic": "Depletion region",
+  "concept": "depletion-region",
+  "difficulty": 2,
+  "prerequisites": [],
+  "source": "Book eq. 8.8, 8.17; lecture slide 42",
+  "prompt": "In a junction with $N_A = 10^{16}$ cm⁻³ and $N_D = 10^{18}$ cm⁻³, where is most of the depletion region?",
+  "options": [
+   {
+    "id": "a",
+    "text": "On the p side, about 99 % of the width.",
+    "feedback": "Right: $N_Al_p = N_Dl_n$, so $l_p/l_n = N_D/N_A = 100$.",
+    "correct": true
+   },
+   {
+    "id": "b",
+    "text": "On the n side, because it has more dopants.",
+    "feedback": "More dopants per volume means a thinner layer holds the same charge: the n side needs only 1 % of the width."
+   },
+   {
+    "id": "c",
+    "text": "Equally on both sides.",
+    "feedback": "Only for $N_A = N_D$. Charge balance, not width, is equal."
+   },
+   {
+    "id": "d",
+    "text": "Exactly at the metallurgical junction, with zero width on either side.",
+    "feedback": "The depletion region has a finite width, here 0.33 µm."
+   }
+  ],
+  "hints": [
+   "Both sides must hold the same total charge.",
+   "$N_Al_p = N_Dl_n$",
+   "$l_p/l_n = N_D/N_A$"
+  ],
+  "solution": [
+   "The field must vanish at both edges, so the charges are equal: $qN_Al_p = qN_Dl_n$ (eq. 8.8).",
+   "$l_p/l_n = 10^{18}/10^{16} = 100$: 99 % of $W$ lies in the lightly doped p side ($l_p = 0.32$ µm, $l_n = 3.2$ nm). In a solar cell the field therefore extends into the wafer."
+  ]
+ },
+ {
+  "id": "w4-book-8-5",
+  "type": "mcq",
+  "week": 4,
+  "topic": "Bias",
+  "concept": "biased-junction",
+  "difficulty": 2,
+  "prerequisites": [],
+  "source": "Book exercise 8.5 (self-derived, not official)",
+  "prompt": "The width of the space-charge region of a p-n junction is reduced by applying a voltage. Which statement is correct?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The voltage is a forward bias and the diffusion of the majority carriers becomes more dominant.",
+    "feedback": "Right. Forward bias lowers $V_{bi} - V_a$, so $W$ shrinks and diffusion over the lowered barrier wins.",
+    "correct": true
+   },
+   {
+    "id": "b",
+    "text": "The voltage is a reverse bias and the diffusion of the majority carriers becomes more dominant.",
+    "feedback": "Reverse bias *widens* the depletion region."
+   },
+   {
+    "id": "c",
+    "text": "The voltage is a forward bias and the drift of the minority carriers becomes more dominant.",
+    "feedback": "Forward bias weakens the field: drift loses, diffusion wins."
+   },
+   {
+    "id": "d",
+    "text": "The voltage is a reverse bias and the drift of the minority carriers becomes more dominant.",
+    "feedback": "The drift statement fits reverse bias, but reverse bias makes the region wider, not narrower."
+   }
+  ],
+  "hints": [
+   "How does $W$ depend on the applied voltage?",
+   "$W \\propto \\sqrt{V_{bi} - V_a}$",
+   "Smaller $W$ means a lower barrier."
+  ],
+  "solution": [
+   "$W = \\sqrt{\\frac{2\\epsilon_r\\epsilon_0}{q}(V_{bi} - V_a)(\\frac{1}{N_A} + \\frac{1}{N_D})}$ shrinks for $V_a > 0$: forward bias.",
+   "The lower barrier lets the majority carriers diffuse across (slide 51). Self-derived, not official (no answer book for Ch. 8 yet)."
+  ]
+ },
+ {
+  "id": "w4-reverse-current",
+  "type": "mcq",
+  "week": 4,
+  "topic": "Reverse bias",
+  "concept": "biased-junction",
+  "difficulty": 2,
+  "prerequisites": [],
+  "source": "Lecture 4 slides 67–72",
+  "prompt": "Why is the current through a reverse-biased p-n junction so small?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It is a drift current of minority carriers, and there are very few minority carriers.",
+    "feedback": "Right (slide 72): drift current is limited by the minority-carrier density.",
+    "correct": true
+   },
+   {
+    "id": "b",
+    "text": "Because the field in the depletion region becomes zero.",
+    "feedback": "Reverse bias makes the field *stronger*."
+   },
+   {
+    "id": "c",
+    "text": "Because the depletion region is an insulator with infinite resistance.",
+    "feedback": "Minority carriers that reach it are swept across easily; the current is small because there are so few of them."
+   },
+   {
+    "id": "d",
+    "text": "Because majority carriers diffuse across, but slowly.",
+    "feedback": "The raised barrier blocks majority-carrier diffusion almost completely."
+   }
+  ],
+  "hints": [
+   "Which carriers can still cross under reverse bias?",
+   "The field helps carriers that are minorities on their side.",
+   "How many electrons are there in the p side? ($n_{p0} = n_i^2/N_A$)"
+  ],
+  "solution": [
+   "The barrier blocks diffusion of majority carriers. Only minority carriers that reach the depletion edge are swept across by the field (drift).",
+   "There are only $n_{p0} = n_i^2/N_A \\approx 10^4$ cm⁻³ of them, so the current is tiny and nearly independent of the voltage: $J \\to -J_0$."
+  ]
+ },
+ {
+  "id": "w4-qfl",
+  "type": "mcq",
+  "week": 4,
+  "topic": "Quasi-Fermi levels",
+  "concept": "biased-junction",
+  "difficulty": 2,
+  "prerequisites": [],
+  "source": "Lecture 4 slides 57–64, 78",
+  "prompt": "A forward voltage $V_a = 0.5$ V is applied to a p-n junction in the dark. What does the band diagram show?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The quasi-Fermi levels split by $qV_a = 0.5$ eV and the band step shrinks to $q(V_{bi} - 0.5\\ \\mathrm{V})$.",
+    "feedback": "Right: the applied voltage is the quasi-Fermi-level splitting (slides 58–64).",
+    "correct": true
+   },
+   {
+    "id": "b",
+    "text": "One flat Fermi level and a band step of $q(V_{bi} + 0.5\\ \\mathrm{V})$.",
+    "feedback": "A single flat Fermi level means equilibrium (0 V). A larger step belongs to reverse bias."
+   },
+   {
+    "id": "c",
+    "text": "The quasi-Fermi levels split by $qV_{bi}$.",
+    "feedback": "The splitting equals the applied voltage, not the built-in voltage."
+   },
+   {
+    "id": "d",
+    "text": "The bands become flat: the barrier disappears.",
+    "feedback": "Only if $V_a$ reached $V_{bi}$; at 0.5 V a step of about 0.3 eV remains."
+   }
+  ],
+  "hints": [
+   "Is the junction still in equilibrium?",
+   "Out of equilibrium: two quasi-Fermi levels.",
+   "Their separation is set by the voltage source."
+  ],
+  "solution": [
+   "Under bias the junction is out of equilibrium: $E_{Fn}$ and $E_{Fp}$ separate by exactly $qV_a$.",
+   "The barrier, and so the band step, drops to $q(V_{bi} - V_a)$; the depletion region narrows."
+  ]
+ },
+ {
+  "id": "w4-j0-side",
+  "type": "mcq",
+  "week": 4,
+  "topic": "Saturation current",
+  "concept": "shockley-diode",
+  "difficulty": 2,
+  "prerequisites": [],
+  "source": "Book eq. 8.25; lecture slide 77",
+  "prompt": "In a solar cell with a lightly doped p-type wafer ($N_A = 10^{16}$ cm⁻³) and a heavily doped n-type emitter ($N_D = 10^{19}$ cm⁻³), which part dominates $J_0$?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Electrons in the p side: their minority density $n_i^2/N_A$ is 1000 times larger.",
+    "feedback": "Right: $J_0 = qn_i^2(\\frac{D_n}{L_nN_A} + \\frac{D_p}{L_pN_D})$; the $1/N$ factors make the lightly doped side dominate.",
+    "correct": true
+   },
+   {
+    "id": "b",
+    "text": "Holes in the n side, because the emitter has more dopants.",
+    "feedback": "More dopants means *fewer* minority carriers there, so a smaller contribution."
+   },
+   {
+    "id": "c",
+    "text": "Both equally: the junction is symmetric.",
+    "feedback": "Only with equal doping (and equal $D/L$)."
+   },
+   {
+    "id": "d",
+    "text": "Majority carriers, because there are so many of them.",
+    "feedback": "$J_0$ is a minority-carrier current."
+   }
+  ],
+  "hints": [
+   "$J_0$ is set by which carriers?",
+   "$J_0 = qn_i^2\\left(\\frac{D_n}{L_nN_A} + \\frac{D_p}{L_pN_D}\\right)$",
+   "Compare $1/N_A$ with $1/N_D$."
+  ],
+  "solution": [
+   "$J_0$ comes from minority carriers diffusing in the quasi-neutral regions. Each term scales with the minority density $n_i^2/N$.",
+   "$N_D/N_A = 1000$: unless $D/L$ differs hugely, the p-side (electron) term dominates. That is why wafer quality (long $L_n$) matters most."
+  ]
+ },
+ {
+  "id": "w4-vbi-voltmeter",
+  "type": "mcq",
+  "week": 4,
+  "topic": "Built-in voltage",
+  "concept": "band-diagram",
+  "difficulty": 3,
+  "prerequisites": [],
+  "source": "Book §8.1.2; lecture slide 38",
+  "prompt": "You connect a voltmeter to both sides of a p-n junction in the dark ($V_{bi} = 0.8$ V). What does it read?",
+  "options": [
+   {
+    "id": "a",
+    "text": "0 V: in equilibrium the Fermi level is flat, and a voltmeter measures differences in Fermi level.",
+    "feedback": "Right. The built-in voltage is compensated by contact potentials at the metal contacts; no energy can be extracted from a junction in the dark.",
+    "correct": true
+   },
+   {
+    "id": "b",
+    "text": "0.8 V, the built-in voltage.",
+    "feedback": "If it did, you could draw power from a junction in the dark forever. $V_{bi}$ is an internal potential step."
+   },
+   {
+    "id": "c",
+    "text": "A value between 0 and 0.8 V depending on the meter.",
+    "feedback": "In equilibrium $E_F$ is constant through the whole circuit, so the reading is exactly zero."
+   },
+   {
+    "id": "d",
+    "text": "$k_BT/q = 26$ mV.",
+    "feedback": "No voltage appears at all in equilibrium."
+   }
+  ],
+  "hints": [
+   "What does a voltmeter actually measure?",
+   "Is $E_F$ the same at both contacts?",
+   "Energy conservation: a junction in the dark is not a battery."
+  ],
+  "solution": [
+   "A voltmeter measures the difference in (quasi-)Fermi level between its contacts. In equilibrium $E_F$ is flat, so it reads 0 V.",
+   "A voltage only appears when the quasi-Fermi levels split: by an applied bias, or by light (open-circuit voltage, week 5)."
+  ]
+ },
+ {
+  "id": "w4-temperature",
+  "type": "mcq",
+  "week": 4,
+  "topic": "Shockley equation",
+  "concept": "shockley-diode",
+  "difficulty": 3,
+  "prerequisites": [],
+  "source": "Book eq. 8.25 with eq. 6.9",
+  "prompt": "A diode is warmed from 300 K to 320 K. What happens to $J_0$?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It rises strongly (several times), mainly because $n_i^2 \\propto T^3\\exp(-E_G/k_BT)$ rises.",
+    "feedback": "Right: $n_i$ roughly doubles every 10 K or so in silicon, and $J_0 \\propto n_i^2$.",
+    "correct": true
+   },
+   {
+    "id": "b",
+    "text": "It hardly changes: $J_0$ depends only on doping and diffusion lengths.",
+    "feedback": "$J_0$ contains $n_i^2$, which depends very strongly on temperature."
+   },
+   {
+    "id": "c",
+    "text": "It drops, because the thermal voltage $k_BT/q$ rises.",
+    "feedback": "$k_BT/q$ appears in the exponent of the Shockley equation, not in $J_0$; $J_0$ rises."
+   },
+   {
+    "id": "d",
+    "text": "It rises by $320/300 = 7$ %.",
+    "feedback": "That would be a linear dependence; the exponential in $n_i^2$ dominates."
+   }
+  ],
+  "hints": [
+   "Which factor in $J_0$ depends on temperature?",
+   "$J_0 = qn_i^2(\\dots)$ and $n_i^2 = N_CN_V\\exp(-E_G/k_BT)$",
+   "Try the shockley-jv diagram: move the temperature slider."
+  ],
+  "solution": [
+   "$n_i^2 = N_CN_V\\exp(-E_G/k_BT)$ with $N_C, N_V \\propto T^{3/2}$. From 300 to 320 K, $n_i^2$ grows about 10 times.",
+   "So $J_0$ rises strongly, and the voltage needed for a given current drops. Next week: this is why solar cells lose voltage when hot."
+  ]
+ },
+ {
+  "id": "w4-schottky-mcq",
+  "type": "mcq",
+  "week": 4,
+  "topic": "Metal–semiconductor junction",
+  "concept": "other-junctions",
+  "difficulty": 2,
+  "prerequisites": [],
+  "source": "Book §8.3, eq. 8.43a",
+  "prompt": "A metal with work function $\\varphi_m$ contacts an n-type semiconductor with electron affinity $\\chi$. What is the barrier height for electrons going from the metal into the semiconductor?",
+  "options": [
+   {
+    "id": "a",
+    "text": "$q(\\varphi_m - \\chi)$",
+    "feedback": "Right (eq. 8.43a): it depends on the metal and the semiconductor, not on the doping.",
+    "correct": true
+   },
+   {
+    "id": "b",
+    "text": "$q(\\varphi_m - \\varphi_s)$",
+    "feedback": "That is $qV_{bi}$, the barrier seen from the semiconductor side (Fig. 8.12b)."
+   },
+   {
+    "id": "c",
+    "text": "$E_G - q(\\varphi_m - \\chi)$",
+    "feedback": "That is the barrier for a **p-type** semiconductor (eq. 8.43b)."
+   },
+   {
+    "id": "d",
+    "text": "$q\\chi$",
+    "feedback": "$\\chi$ alone is the distance from $E_C$ to the vacuum level; the metal work function matters too."
+   }
+  ],
+  "hints": [
+   "Draw both band diagrams with a common vacuum level.",
+   "Measured from the vacuum level: metal $E_F$ at $\\varphi_m$, semiconductor $E_C$ at $\\chi$.",
+   "The barrier is the difference."
+  ],
+  "solution": [
+   "With the vacuum level continuous and $E_F$ flat, the step from the metal Fermi level to the semiconductor conduction band at the interface is $q\\varphi_{Bn} = q(\\varphi_m - \\chi)$ (eq. 8.43a).",
+   "This is book §8.3, not covered in lecture 4."
+  ]
+ },
+ {
+  "id": "w4-book-8-1-np0",
+  "type": "numeric",
+  "week": 4,
+  "topic": "Minority carriers",
+  "concept": "junction-formation",
+  "difficulty": 1,
+  "prerequisites": [
+   "exp-log"
+  ],
+  "source": "Book exercise 8.1(a) (official: lecture 4 slide 43, book p. 93)",
+  "prompt": "The p side of a silicon junction has $N_A = 10^{16}$ cm⁻³; $n_i = 1.5 \\times 10^{10}$ cm⁻³. What is the equilibrium electron density $n_{p0}$ in the p-type region?",
+  "answer": {
+   "value": 22500.0,
+   "unit": "cm⁻³",
+   "tolerance": 0.01,
+   "errors": [
+    {
+     "value": 225.0,
+     "feedback": "That is $n_i^2/N_D$, the hole density on the n side ($N_D = 10^{18}$). On the p side divide by $N_A$."
+    },
+    {
+     "value": 1.5e-06,
+     "feedback": "You forgot to square $n_i$: $n_{p0} = n_i^2/N_A$."
+    }
+   ]
+  },
+  "hints": [
+   "Electrons are the minority carriers on the p side.",
+   "Law of mass action: $np = n_i^2$.",
+   "$n_{p0} = n_i^2/N_A$."
+  ],
+  "solution": [
+   "$p_{p0} = N_A = 10^{16}$ cm⁻³ (full ionisation).",
+   "$n_{p0} = n_i^2/N_A = (1.5 \\times 10^{10})^2/10^{16} = 2.25 \\times 10^4$ cm⁻³ (slide 43)."
+  ]
+ },
+ {
+  "id": "w4-book-8-1-vbi",
+  "type": "numeric",
+  "week": 4,
+  "topic": "Built-in voltage",
+  "concept": "band-diagram",
+  "difficulty": 1,
+  "prerequisites": [
+   "exp-log"
+  ],
+  "source": "Book exercise 8.1(b) (official: 0.81 V, lecture 4 slide 43)",
+  "prompt": "Calculate the built-in voltage at 300 K for $N_A = 10^{16}$ cm⁻³, $N_D = 10^{18}$ cm⁻³ and $n_i = 1.5 \\times 10^{10}$ cm⁻³.",
+  "answer": {
+   "value": 0.81241,
+   "unit": "V",
+   "tolerance": 0.01,
+   "errors": [
+    {
+     "value": 0.35282,
+     "feedback": "You used $\\log_{10}$. The formula needs the natural logarithm ln."
+    },
+    {
+     "value": 1.4182,
+     "feedback": "You forgot to square $n_i$ in the denominator."
+    }
+   ]
+  },
+  "hints": [
+   "Use the formula-sheet expression for $V_{bi}$.",
+   "$V_{bi} = \\frac{k_BT}{q}\\ln\\left(\\frac{N_AN_D}{n_i^2}\\right)$",
+   "$k_BT/q = 0.02585$ V at 300 K."
+  ],
+  "solution": [
+   "$\\frac{N_AN_D}{n_i^2} = \\frac{10^{34}}{2.25 \\times 10^{20}} = 4.44 \\times 10^{13}$, $\\ln(\\dots) = 31.4$.",
+   "$V_{bi} = 0.02585 \\times 31.4 = 0.812$ V (official 0.81 V)."
+  ]
+ },
+ {
+  "id": "w4-book-8-1-w",
+  "type": "numeric",
+  "week": 4,
+  "topic": "Depletion width",
+  "concept": "depletion-region",
+  "difficulty": 2,
+  "prerequisites": [
+   "units"
+  ],
+  "source": "Book exercise 8.1(c) (official: 0.325 µm, book p. 94)",
+  "prompt": "Same junction: $V_{bi} = 0.81$ V, $N_A = 10^{16}$, $N_D = 10^{18}$ cm⁻³, $\\epsilon_r = 11.7$. Calculate the width of the depletion region **in µm**.",
+  "answer": {
+   "value": 0.32574,
+   "unit": "µm",
+   "tolerance": 0.02,
+   "errors": [
+    {
+     "value": 3.2574,
+     "feedback": "Ten times too large: you used $\\epsilon_0 = 8.854 \\times 10^{-12}$ F/m with densities in cm⁻³. Use $8.854 \\times 10^{-14}$ F/cm."
+    }
+   ]
+  },
+  "hints": [
+   "Use eq. 8.18 and keep everything in cm.",
+   "$W = \\sqrt{\\frac{2\\epsilon_r\\epsilon_0}{q}V_{bi}\\left(\\frac{1}{N_A} + \\frac{1}{N_D}\\right)}$",
+   "$\\epsilon_0 = 8.854 \\times 10^{-14}$ F/cm; the answer comes out in cm."
+  ],
+  "solution": [
+   "$\\frac{2 \\times 11.7 \\times 8.854 \\times 10^{-14}}{1.602 \\times 10^{-19}} = 1.29 \\times 10^7$ V⁻¹cm⁻¹; $\\frac{1}{10^{16}} + \\frac{1}{10^{18}} = 1.01 \\times 10^{-16}$ cm³.",
+   "$W = \\sqrt{1.29 \\times 10^7 \\times 0.81 \\times 1.01 \\times 10^{-16}} = 3.26 \\times 10^{-5}$ cm = 0.326 µm (book: 0.325 µm, slide 43: ≈ 0.33 µm)."
+  ]
+ },
+ {
+  "id": "w4-ximax",
+  "type": "numeric",
+  "week": 4,
+  "topic": "Maximum field",
+  "concept": "depletion-region",
+  "difficulty": 2,
+  "prerequisites": [
+   "units"
+  ],
+  "source": "Lecture 4 slide 43 (official 4.99 × 10⁴ V/cm)",
+  "prompt": "For the junction of book ex. 8.1 ($V_{bi} = 0.812$ V, $N_A = 10^{16}$, $N_D = 10^{18}$ cm⁻³, $\\epsilon_r = 11.7$), what is the maximum electric field (magnitude) in V/cm?",
+  "answer": {
+   "value": 49880.0,
+   "unit": "V/cm",
+   "tolerance": 0.02,
+   "errors": [
+    {
+     "value": 24940.0,
+     "feedback": "That is $V_{bi}/W$: it assumes a uniform field. The field is a triangle, so its peak is twice the average: $\\xi_{\\max} = 2V_{bi}/W$."
+    }
+   ]
+  },
+  "hints": [
+   "Where is the field largest, and what shape does it have?",
+   "$\\xi_{\\max} = \\sqrt{\\frac{2q}{\\epsilon_r\\epsilon_0}V_{bi}\\frac{N_AN_D}{N_A+N_D}}$ (eq. 8.19)",
+   "Or: the triangle area $\\frac12\\xi_{\\max}W$ equals $V_{bi}$."
+  ],
+  "solution": [
+   "$\\frac{N_AN_D}{N_A+N_D} = 9.90 \\times 10^{15}$ cm⁻³; $\\frac{2q}{\\epsilon_r\\epsilon_0} = \\frac{2 \\times 1.602 \\times 10^{-19}}{1.036 \\times 10^{-12}} = 3.09 \\times 10^{-7}$ V cm.",
+   "$\\xi_{\\max} = \\sqrt{3.09 \\times 10^{-7} \\times 0.812 \\times 9.90 \\times 10^{15}} = 4.99 \\times 10^4$ V/cm, at $x = 0$.",
+   "Check: $2V_{bi}/W = 2 \\times 0.812/3.26 \\times 10^{-5} = 4.99 \\times 10^4$ V/cm."
+  ]
+ },
+ {
+  "id": "w4-ln",
+  "type": "numeric",
+  "week": 4,
+  "topic": "Depletion region split",
+  "concept": "depletion-region",
+  "difficulty": 2,
+  "prerequisites": [],
+  "source": "Book eq. 8.17; lecture slide 42",
+  "prompt": "For the junction of book ex. 8.1 ($W = 0.326$ µm, $N_A = 10^{16}$, $N_D = 10^{18}$ cm⁻³), how far does the depletion region extend into the **n side**, $l_n$, in nm?",
+  "answer": {
+   "value": 3.2252,
+   "unit": "nm",
+   "tolerance": 0.02,
+   "errors": [
+    {
+     "value": 322.52,
+     "feedback": "That is $l_p$, the part on the p side. The heavily doped n side gets the small share."
+    }
+   ]
+  },
+  "hints": [
+   "Which side gets the larger share?",
+   "$N_Al_p = N_Dl_n$ and $l_p + l_n = W$.",
+   "$l_n = W\\frac{N_A}{N_A + N_D}$"
+  ],
+  "solution": [
+   "$l_n = W\\frac{N_A}{N_A+N_D} = 0.326\\ \\mu\\mathrm{m} \\times \\frac{10^{16}}{1.01 \\times 10^{18}} = 3.2 \\times 10^{-3}$ µm = 3.2 nm.",
+   "The rest, $l_p = 0.322$ µm, lies in the lightly doped p side."
+  ]
+ },
+ {
+  "id": "w4-w-forward",
+  "type": "numeric",
+  "week": 4,
+  "topic": "Depletion width under bias",
+  "concept": "biased-junction",
+  "difficulty": 2,
+  "prerequisites": [],
+  "source": "Lecture 4 slide 73",
+  "prompt": "The junction of book ex. 8.1 ($V_{bi} = 0.812$ V, $N_A = 10^{16}$, $N_D = 10^{18}$ cm⁻³) is forward biased at $V_a = 0.5$ V. What is the depletion width in µm?",
+  "answer": {
+   "value": 0.202,
+   "unit": "µm",
+   "tolerance": 0.02,
+   "errors": [
+    {
+     "value": 0.41402,
+     "feedback": "You used $V_{bi} + V_a$. Forward bias *lowers* the junction voltage: $V_d = V_{bi} - V_a$."
+    },
+    {
+     "value": 0.32574,
+     "feedback": "That is the width at 0 V. Under bias, replace $V_{bi}$ by $V_{bi} - V_a$."
+    }
+   ]
+  },
+  "hints": [
+   "What voltage is across the junction now?",
+   "$V_d = V_{bi} - V_a$, and $W \\propto \\sqrt{V_d}$.",
+   "$W(V_a) = W(0)\\sqrt{(V_{bi} - V_a)/V_{bi}}$."
+  ],
+  "solution": [
+   "$V_d = 0.812 - 0.5 = 0.312$ V.",
+   "$W = 0.326\\ \\mu\\mathrm{m} \\times \\sqrt{0.312/0.812} = 0.202$ µm: forward bias narrows the depletion region."
+  ]
+ },
+ {
+  "id": "w4-shockley-ratio",
+  "type": "numeric",
+  "week": 4,
+  "topic": "Shockley equation",
+  "concept": "shockley-diode",
+  "difficulty": 2,
+  "prerequisites": [
+   "exp-log"
+  ],
+  "source": "Book eq. 8.23",
+  "prompt": "An ideal diode at 300 K is forward biased. By what factor does the current density increase when the voltage goes from 0.50 V to 0.60 V?",
+  "answer": {
+   "value": 47.855,
+   "unit": "×",
+   "tolerance": 0.03,
+   "errors": [
+    {
+     "value": 10.0,
+     "feedback": "A factor 10 needs only 60 mV ($k_BT\\ln 10/q$); 100 mV gives more."
+    },
+    {
+     "value": 1.2,
+     "feedback": "The current is exponential in $V$, not proportional to it."
+    }
+   ]
+  },
+  "hints": [
+   "Which part of the Shockley equation dominates at 0.5 V?",
+   "$J \\approx J_0\\exp(qV_a/k_BT)$ for $V_a \\gg k_BT/q$.",
+   "Ratio $= \\exp(\\Delta V/(k_BT/q))$."
+  ],
+  "solution": [
+   "At these voltages the −1 is negligible, so $J_2/J_1 = \\exp(0.1/0.02585) = \\exp(3.87) = 47.9$.",
+   "Rule of thumb: ×10 per 60 mV, so 100 mV ≈ $10^{100/60} \\approx 47$."
+  ]
+ },
+ {
+  "id": "w4-book-8-7e",
+  "type": "numeric",
+  "week": 4,
+  "topic": "Diffusion length",
+  "concept": "review-transport",
+  "difficulty": 1,
+  "prerequisites": [],
+  "source": "Book exercise 8.7(e) (instruction 4; self-derived, not official)",
+  "prompt": "Room temperature, electron mobility in p-type c-Si $\\mu_n \\approx 1250$ cm²/Vs, $\\tau_n = 10^{-6}$ s. Calculate the electron diffusion length in µm.",
+  "answer": {
+   "value": 56.846,
+   "unit": "µm",
+   "tolerance": 0.02,
+   "errors": [
+    {
+     "value": 353.55,
+     "feedback": "You used $D = \\mu$. First convert with the Einstein relation: $D = \\mu k_BT/q$."
+    }
+   ]
+  },
+  "hints": [
+   "You need D, not μ.",
+   "$D_n = \\mu_nk_BT/q$, $L_n = \\sqrt{D_n\\tau_n}$",
+   "$D_n = 1250 \\times 0.02585 = 32.3$ cm²/s."
+  ],
+  "solution": [
+   "$D_n = 1250 \\times 0.02585 = 32.3$ cm²/s.",
+   "$L_n = \\sqrt{32.3 \\times 10^{-6}} = 5.68 \\times 10^{-3}$ cm = 56.8 µm. Self-derived, not official."
+  ]
+ },
+ {
+  "id": "w4-book-8-7f",
+  "type": "numeric",
+  "week": 4,
+  "topic": "Drift current",
+  "concept": "review-transport",
+  "difficulty": 1,
+  "prerequisites": [],
+  "source": "Book exercise 8.7(f) (instruction 4; self-derived, not official)",
+  "prompt": "A drift current density of 120 A/cm² is required in p-type c-Si (hole mobility 480 cm²/Vs) with an applied field of 20 V/cm. What acceptor concentration is needed?",
+  "answer": {
+   "value": 7.8019e+16,
+   "unit": "cm⁻³",
+   "tolerance": 0.02,
+   "errors": [
+    {
+     "value": 2.9959e+16,
+     "feedback": "You used the electron mobility. In p-type silicon the holes carry the drift current: use $\\mu_p = 480$ cm²/Vs."
+    }
+   ]
+  },
+  "hints": [
+   "Which carriers carry the current in p-type material?",
+   "$J = qp\\mu_p\\xi$ with $p \\approx N_A$.",
+   "$N_A = J/(q\\mu_p\\xi)$."
+  ],
+  "solution": [
+   "$N_A \\approx p = \\dfrac{120}{1.602 \\times 10^{-19} \\times 480 \\times 20} = 7.8 \\times 10^{16}$ cm⁻³. Self-derived, not official (compare ex. 7.6h, official 5.85 × 10¹⁶ cm⁻³ for 110 A/cm², 470 cm²/Vs, 25 V/cm)."
+  ]
+ },
+ {
+  "id": "w4-book-8-7g",
+  "type": "numeric",
+  "week": 4,
+  "topic": "Carrier decay",
+  "concept": "review-transport",
+  "difficulty": 1,
+  "prerequisites": [
+   "exp-log"
+  ],
+  "source": "Book exercise 8.7(g) (instruction 4; self-derived, not official)",
+  "prompt": "Excess electrons ($10^{15}$ cm⁻³) were generated in p-type c-Si; the excess-carrier lifetime is 10 µs. The generation stops at $t = 0$. What is the excess electron density at $t = 4$ µs?",
+  "answer": {
+   "value": 670320000000000.0,
+   "unit": "cm⁻³",
+   "tolerance": 0.02,
+   "errors": [
+    {
+     "value": 600000000000000.0,
+     "feedback": "The decay is exponential, not linear: $\\Delta n = \\Delta n_0e^{-t/\\tau}$."
+    },
+    {
+     "value": 18316000000000.0,
+     "feedback": "You used τ = 1 µs. The lifetime is 10 µs: $t/\\tau = 0.4$."
+    }
+   ]
+  },
+  "hints": [
+   "Without generation, the excess recombines at rate $\\Delta n/\\tau$.",
+   "$\\Delta n(t) = \\Delta n_0\\exp(-t/\\tau)$",
+   "$t/\\tau = 4/10$."
+  ],
+  "solution": [
+   "$\\Delta n(4\\ \\mu\\mathrm{s}) = 10^{15}e^{-0.4} = 6.7 \\times 10^{14}$ cm⁻³. Self-derived, not official."
+  ]
+ },
+ {
+  "id": "w4-schottky",
+  "type": "numeric",
+  "week": 4,
+  "topic": "Schottky barrier",
+  "concept": "other-junctions",
+  "difficulty": 3,
+  "prerequisites": [],
+  "source": "Book exercise 8.9(a) (self-derived, not official)",
+  "prompt": "Cu (work function 4.65 V) contacts n-type Si (electron affinity 4.01 eV, $N_D = 10^{16}$ cm⁻³, $N_C = 3.22 \\times 10^{19}$ cm⁻³) at 300 K. What is the built-in voltage $V_{bi}$ of this Schottky barrier?",
+  "answer": {
+   "value": 0.43119,
+   "unit": "V",
+   "tolerance": 0.02,
+   "errors": [
+    {
+     "value": 0.64,
+     "feedback": "That is the barrier height $\\varphi_{Bn}$ seen from the metal. From the semiconductor, subtract $\\varphi_n = (E_C - E_F)/q$ (eq. 8.45)."
+    }
+   ]
+  },
+  "hints": [
+   "Two steps: barrier height, then subtract the position of $E_F$ below $E_C$.",
+   "$\\varphi_{Bn} = \\varphi_m - \\chi$, $V_{bi} = \\varphi_{Bn} - \\varphi_n$",
+   "$\\varphi_n = (k_BT/q)\\ln(N_C/N_D)$."
+  ],
+  "solution": [
+   "$\\varphi_{Bn} = 4.65 - 4.01 = 0.64$ V (eq. 8.43a).",
+   "$\\varphi_n = 0.02585\\ln(3.22 \\times 10^{19}/10^{16}) = 0.209$ V.",
+   "$V_{bi} = 0.64 - 0.209 = 0.43$ V (eq. 8.45). Self-derived, not official; book §8.3 is not in lecture 4."
+  ]
+ },
+ {
+  "id": "w4-exam-81",
+  "type": "multi",
+  "week": 4,
+  "topic": "p-n junction in equilibrium (book ex. 8.1)",
+  "concept": "depletion-region",
+  "difficulty": 2,
+  "prerequisites": [
+   "exp-log",
+   "units"
+  ],
+  "points": 13,
+  "source": "Book exercise 8.1 (instruction 4; official numbers from lecture 4 slide 43 and book p. 93–94)",
+  "prompt": "The p-type region of a silicon p-n junction is doped with $10^{16}$ boron atoms per cm³, the n-type region with $10^{18}$ phosphorus atoms per cm³. Step junction, all dopants ionised, $n_i = 1.5 \\times 10^{10}$ cm⁻³ at 300 K, $\\epsilon_r = 11.7$.",
+  "hints": [
+   "Majority = doping; minority from $np = n_i^2$.",
+   "$V_{bi}$ from eq. 8.16, $W$ from eq. 8.18 (cm units, $\\epsilon_0 = 8.854 \\times 10^{-14}$ F/cm).",
+   "Charge balance $N_Al_p = N_Dl_n$; $\\xi_{\\max} = 2V_{bi}/W$."
+  ],
+  "solution": [
+   "See the solution under each part."
+  ],
+  "parts": [
+   {
+    "id": "a",
+    "label": "(a)",
+    "kind": "numeric",
+    "prompt": "Electron density in the p-type region (cm⁻³).",
+    "points": 1,
+    "answer": {
+     "value": 22500.0,
+     "unit": "cm⁻³",
+     "tolerance": 0.01,
+     "errors": [
+      {
+       "value": 1.5e-06,
+       "feedback": "Square $n_i$: $n_{p0} = n_i^2/N_A$."
+      }
+     ]
+    },
+    "solution": [
+     "$p_{p0} = 10^{16}$, $n_{p0} = (1.5 \\times 10^{10})^2/10^{16} = 2.25 \\times 10^4$ cm⁻³."
+    ]
+   },
+   {
+    "id": "b",
+    "label": "(b)",
+    "kind": "numeric",
+    "prompt": "Hole density in the n-type region (cm⁻³).",
+    "points": 1,
+    "answer": {
+     "value": 225.0,
+     "unit": "cm⁻³",
+     "tolerance": 0.01
+    },
+    "solution": [
+     "$n_{n0} = 10^{18}$, $p_{n0} = (1.5 \\times 10^{10})^2/10^{18} = 225$ cm⁻³."
+    ]
+   },
+   {
+    "id": "c",
+    "label": "(c)",
+    "kind": "numeric",
+    "prompt": "Built-in voltage at 300 K (V).",
+    "points": 2,
+    "answer": {
+     "value": 0.81241,
+     "unit": "V",
+     "tolerance": 0.01,
+     "errors": [
+      {
+       "value": 0.35282,
+       "feedback": "Use ln, not log₁₀."
+      }
+     ]
+    },
+    "solution": [
+     "$V_{bi} = 0.02585\\ln(10^{34}/2.25 \\times 10^{20}) = 0.812$ V (official 0.81 V)."
+    ]
+   },
+   {
+    "id": "d",
+    "label": "(d)",
+    "kind": "numeric",
+    "prompt": "Width of the depletion region (µm).",
+    "points": 3,
+    "answer": {
+     "value": 0.32574,
+     "unit": "µm",
+     "tolerance": 0.02,
+     "errors": [
+      {
+       "value": 3.2574,
+       "feedback": "Ten times too large: $\\epsilon_0$ must be in F/cm ($8.854 \\times 10^{-14}$)."
+      }
+     ]
+    },
+    "solution": [
+     "$W = \\sqrt{\\frac{2 \\times 11.7 \\times 8.854 \\times 10^{-14}}{1.602 \\times 10^{-19}} \\times 0.812 \\times 1.01 \\times 10^{-16}} = 3.26 \\times 10^{-5}$ cm = 0.326 µm (official 0.325 µm)."
+    ]
+   },
+   {
+    "id": "e",
+    "label": "(e)",
+    "kind": "numeric",
+    "prompt": "Part of the depletion region in the p side, $l_p$ (µm).",
+    "points": 2,
+    "answer": {
+     "value": 0.32252,
+     "unit": "µm",
+     "tolerance": 0.02,
+     "errors": [
+      {
+       "value": 0.0032252,
+       "feedback": "That is $l_n$. The lightly doped p side holds most of the width."
+      }
+     ]
+    },
+    "solution": [
+     "$l_p = W\\frac{N_D}{N_A+N_D} = 0.326 \\times \\frac{10^{18}}{1.01 \\times 10^{18}} = 0.322$ µm; $l_n = 3.2$ nm."
+    ]
+   },
+   {
+    "id": "f",
+    "label": "(f)",
+    "kind": "numeric",
+    "prompt": "Maximum electric field (V/cm).",
+    "points": 2,
+    "answer": {
+     "value": 49880.0,
+     "unit": "V/cm",
+     "tolerance": 0.02,
+     "errors": [
+      {
+       "value": 24940.0,
+       "feedback": "That is $V_{bi}/W$ (a uniform field). The field is triangular: $\\xi_{\\max} = 2V_{bi}/W$."
+      }
+     ]
+    },
+    "solution": [
+     "$\\xi_{\\max} = 2V_{bi}/W = 2 \\times 0.812/3.26 \\times 10^{-5} = 4.99 \\times 10^4$ V/cm (slide 43)."
+    ]
+   },
+   {
+    "id": "g",
+    "label": "(g)",
+    "kind": "open",
+    "prompt": "A c-Si wafer is about 300 µm thick. What fraction of it is depletion region, and what does that mean for how photogenerated carriers reach the junction?",
+    "points": 2,
+    "solution": [
+     "$0.33/300 \\approx 0.1$ %. Almost the whole wafer is quasi-neutral and field-free (book p. 94).",
+     "Carriers generated there must reach the junction by **diffusion**, so the diffusion length must be long compared with the wafer thickness (week 3)."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w4-exam-87",
+  "type": "multi",
+  "week": 4,
+  "topic": "Weeks 2–3 review in a p-type wafer (book ex. 8.7)",
+  "concept": "review-transport",
+  "difficulty": 2,
+  "prerequisites": [
+   "exp-log",
+   "units"
+  ],
+  "points": 18,
+  "source": "Book exercise 8.7 (instruction 4; self-derived, not official)",
+  "prompt": "A p-doped c-Si wafer at room temperature: $n_i = 1.1 \\times 10^{10}$ cm⁻³, $N_A = 3 \\times 10^{16}$ cm⁻³. Take $N_C = 3.22 \\times 10^{19}$ cm⁻³ (sheet). **Self-derived, not official** (instruction 4 has no answers yet).",
+  "hints": [
+   "Majority = doping, minority from mass action; under light add Δ.",
+   "Diffusion: $J = qD\\,\\mathrm{d}n/\\mathrm{d}x$; drift: $J = qn\\mu\\xi$; $L = \\sqrt{D\\tau}$ with $D = \\mu k_BT/q$.",
+   "Decay: $\\Delta n = \\Delta n_0e^{-t/\\tau}$, $R = \\Delta n/\\tau$."
+  ],
+  "solution": [
+   "See the solution under each part."
+  ],
+  "parts": [
+   {
+    "id": "a",
+    "label": "(a1)",
+    "kind": "numeric",
+    "prompt": "Electron density in the dark (cm⁻³).",
+    "points": 1,
+    "answer": {
+     "value": 4033.3,
+     "unit": "cm⁻³",
+     "tolerance": 0.02,
+     "errors": [
+      {
+       "value": 3.6667e-07,
+       "feedback": "Square $n_i$."
+      }
+     ]
+    },
+    "solution": [
+     "$p = N_A = 3 \\times 10^{16}$; $n = (1.1 \\times 10^{10})^2/3 \\times 10^{16} = 4.0 \\times 10^3$ cm⁻³."
+    ]
+   },
+   {
+    "id": "b",
+    "label": "(a2)",
+    "kind": "numeric",
+    "prompt": "Position of the Fermi level: $E_F - E_C$ (eV).",
+    "points": 2,
+    "answer": {
+     "value": -0.9466,
+     "unit": "eV",
+     "tolerance": 0,
+     "absTolerance": 0.012
+    },
+    "solution": [
+     "$E_F - E_C = -k_BT\\ln(N_C/n) = -0.02585\\ln(3.22 \\times 10^{19}/4.03 \\times 10^3) = -0.947$ eV.",
+     "Via $E_F - E_V = k_BT\\ln(N_V/N_A) = 0.166$ eV and $E_G = 1.12$ eV: −0.954 eV. The given $n_i$ does not quite match the sheet constants; both are accepted."
+    ]
+   },
+   {
+    "id": "c",
+    "label": "(b)",
+    "kind": "numeric",
+    "prompt": "Under light $\\Delta n = \\Delta p = 10^{14}$ cm⁻³. Minority-carrier density under illumination (cm⁻³)?",
+    "points": 1,
+    "answer": {
+     "value": 100000000000000.0,
+     "unit": "cm⁻³",
+     "tolerance": 0.02,
+     "errors": [
+      {
+       "value": 4033.3,
+       "feedback": "That is the dark value. Add the excess: $n = n_0 + \\Delta n$."
+      }
+     ]
+    },
+    "solution": [
+     "$n = 4.0 \\times 10^3 + 10^{14} \\approx 1.0 \\times 10^{14}$ cm⁻³; the majority density $p = 3.01 \\times 10^{16}$ cm⁻³ hardly changes (low injection)."
+    ]
+   },
+   {
+    "id": "d",
+    "label": "(c1)",
+    "kind": "numeric",
+    "prompt": "$D = 36$ cm²/s; $n$ drops linearly from $2.7 \\times 10^{16}$ to $10^{15}$ cm⁻³ over 2 µm. Magnitude of the electron diffusion current density (A/cm²)?",
+    "points": 2,
+    "answer": {
+     "value": 749.82,
+     "unit": "A/cm²",
+     "tolerance": 0.02,
+     "errors": [
+      {
+       "value": 0.074982,
+       "feedback": "Convert 2 µm to $2 \\times 10^{-4}$ cm."
+      }
+     ]
+    },
+    "solution": [
+     "$|J| = 1.602 \\times 10^{-19} \\times 36 \\times 2.6 \\times 10^{16}/2 \\times 10^{-4} = 750$ A/cm² (official answer of the identical ex. 6.14: 749 A/cm²)."
+    ]
+   },
+   {
+    "id": "e",
+    "label": "(c2)",
+    "kind": "mcq",
+    "prompt": "Direction of the electron diffusion and of the corresponding current (n decreases towards +x)?",
+    "points": 1,
+    "options": [
+     {
+      "id": "a",
+      "text": "Electrons diffuse towards +x (to lower density); the current points towards −x.",
+      "feedback": "Right: particles go downhill in density; negative charge flips the current.",
+      "correct": true
+     },
+     {
+      "id": "b",
+      "text": "Electrons and current both towards +x.",
+      "feedback": "The current of negative particles is opposite to their motion."
+     },
+     {
+      "id": "c",
+      "text": "Electrons diffuse towards −x, up the gradient.",
+      "feedback": "Diffusion always goes from high to low density."
+     },
+     {
+      "id": "d",
+      "text": "No direction: diffusion current has no sign.",
+      "feedback": "$J_n = qD_n\\,\\mathrm{d}n/\\mathrm{d}x$ is negative here: it points in −x."
+     }
+    ],
+    "solution": [
+     "Electrons flow from high to low density (+x). With $\\mathrm{d}n/\\mathrm{d}x < 0$, $J_n = qD_n\\,\\mathrm{d}n/\\mathrm{d}x < 0$: the current points in −x."
+    ]
+   },
+   {
+    "id": "f",
+    "label": "(d1)",
+    "kind": "numeric",
+    "prompt": "$\\mu_n = 1350$ cm²/Vs. Following the official method of ex. 6.15 (one field, computed with the lowest density $n = 10^{15}$ cm⁻³), what voltage over the 2 µm zone compensates the diffusion flux (V)?",
+    "points": 2,
+    "answer": {
+     "value": 0.69333,
+     "unit": "V",
+     "tolerance": 0.02,
+     "errors": [
+      {
+       "value": 3466.7,
+       "feedback": "That is the field in V/cm. Multiply by the 2 µm = $2 \\times 10^{-4}$ cm to get a voltage."
+      }
+     ]
+    },
+    "solution": [
+     "$\\xi = 749/(1.602 \\times 10^{-19} \\times 10^{15} \\times 1350) = 3.47 \\times 10^3$ V/cm (official ex. 6.15: 3468 V/cm).",
+     "$V = \\xi \\times 2\\ \\mu\\mathrm{m} = 3468 \\times 2 \\times 10^{-4} = 0.69$ V."
+    ]
+   },
+   {
+    "id": "g",
+    "label": "(d2)",
+    "kind": "numeric",
+    "prompt": "Now let drift balance diffusion at **every** point ($qn\\mu_n\\xi = qD_n\\,\\mathrm{d}n/\\mathrm{d}x$ locally). What voltage is needed over the zone (V)?",
+    "points": 2,
+    "answer": {
+     "value": 0.087889,
+     "unit": "V",
+     "tolerance": 0.02,
+     "errors": [
+      {
+       "value": 0.69333,
+       "feedback": "That is the uniform-field reading of (d1). Here the field varies as $1/n$: integrate $\\xi = (D/\\mu)(1/n)\\,\\mathrm{d}n/\\mathrm{d}x$."
+      }
+     ]
+    },
+    "solution": [
+     "$\\xi(x) = \\frac{D_n}{\\mu_n}\\frac{1}{n}\\frac{\\mathrm{d}n}{\\mathrm{d}x}$, so $V = \\int\\xi\\,\\mathrm{d}x = \\frac{D_n}{\\mu_n}\\ln\\frac{n_1}{n_2} = \\frac{36}{1350}\\ln 27 = 0.088$ V.",
+     "The same relation gives $V_{bi}$ of a p-n junction. See the flag on this page: the exercise is ambiguous."
+    ]
+   },
+   {
+    "id": "h",
+    "label": "(e)",
+    "kind": "numeric",
+    "prompt": "$\\mu_n \\approx 1250$ cm²/Vs, $\\tau_n = 10^{-6}$ s. Electron diffusion length (µm)?",
+    "points": 2,
+    "answer": {
+     "value": 56.846,
+     "unit": "µm",
+     "tolerance": 0.02,
+     "errors": [
+      {
+       "value": 353.55,
+       "feedback": "Use $D = \\mu k_BT/q$, not μ itself."
+      }
+     ]
+    },
+    "solution": [
+     "$D_n = 1250 \\times 0.02585 = 32.3$ cm²/s; $L_n = \\sqrt{32.3 \\times 10^{-6}} = 56.8$ µm."
+    ]
+   },
+   {
+    "id": "i",
+    "label": "(f)",
+    "kind": "numeric",
+    "prompt": "$J_{\\mathrm{drift}} = 120$ A/cm², $\\mu_p = 480$ cm²/Vs, $\\xi = 20$ V/cm. Required doping (cm⁻³)?",
+    "points": 2,
+    "answer": {
+     "value": 7.8019e+16,
+     "unit": "cm⁻³",
+     "tolerance": 0.02
+    },
+    "solution": [
+     "$N_A = 120/(1.602 \\times 10^{-19} \\times 480 \\times 20) = 7.8 \\times 10^{16}$ cm⁻³."
+    ]
+   },
+   {
+    "id": "j",
+    "label": "(g)",
+    "kind": "numeric",
+    "prompt": "$\\Delta n_0 = 10^{15}$ cm⁻³, τ = 10 µs, generation stops at t = 0. Excess density at t = 1 µs (cm⁻³)?",
+    "points": 1,
+    "answer": {
+     "value": 904840000000000.0,
+     "unit": "cm⁻³",
+     "tolerance": 0.02
+    },
+    "solution": [
+     "$10^{15}e^{-0.1} = 9.05 \\times 10^{14}$ cm⁻³ (at t = 0: $10^{15}$)."
+    ]
+   },
+   {
+    "id": "k",
+    "label": "(g)",
+    "kind": "numeric",
+    "prompt": "… and at t = 4 µs (cm⁻³)?",
+    "points": 1,
+    "answer": {
+     "value": 670320000000000.0,
+     "unit": "cm⁻³",
+     "tolerance": 0.02
+    },
+    "solution": [
+     "$10^{15}e^{-0.4} = 6.70 \\times 10^{14}$ cm⁻³."
+    ]
+   },
+   {
+    "id": "l",
+    "label": "(h)",
+    "kind": "numeric",
+    "prompt": "Recombination rate of the excess electrons at t = 4 µs (cm⁻³s⁻¹)?",
+    "points": 1,
+    "answer": {
+     "value": 6.7032e+19,
+     "unit": "cm⁻³s⁻¹",
+     "tolerance": 0.02,
+     "errors": [
+      {
+       "value": 6703200000.0,
+       "feedback": "You multiplied by τ. The rate is $R = \\Delta n/\\tau$."
+      }
+     ]
+    },
+    "solution": [
+     "$R = 6.70 \\times 10^{14}/10^{-5} = 6.70 \\times 10^{19}$ cm⁻³s⁻¹ (at t = 0: $10^{20}$, at 1 µs: $9.05 \\times 10^{19}$)."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w4-exam-86",
+  "type": "multi",
+  "week": 4,
+  "topic": "A c-Si solar-cell junction in the dark (book ex. 8.6)",
+  "concept": "shockley-diode",
+  "difficulty": 3,
+  "prerequisites": [
+   "exp-log",
+   "units"
+  ],
+  "points": 13,
+  "source": "Book exercise 8.6 (a)–(d) plus $J_0$ (self-derived, not official)",
+  "prompt": "A c-Si p-n junction cell, 1 × 1 cm², 180 µm thick. $N_A = 5 \\times 10^{16}$ cm⁻³ (p side), $N_D = 9 \\times 10^{18}$ cm⁻³ (n side). p side: $\\tau_n = 150$ µs, $D_n = 18$ cm²/s; n side: $\\tau_p = 70$ µs, $D_p = 6$ cm²/s. 300 K, all dopants ionised, ideal Shockley diode. Use the sheet constants: $n_i = 9.5 \\times 10^9$ cm⁻³ (from $N_C$, $N_V$, $E_G$), $N_C = 3.22 \\times 10^{19}$ cm⁻³. **Self-derived, not official.**",
+  "hints": [
+   "Minority densities and Fermi levels as in week 2.",
+   "$V_{bi}$ and $W$ from the sheet (eqs. 8.16, 8.18).",
+   "$L = \\sqrt{D\\tau}$, then $J_0$ from eq. 8.25."
+  ],
+  "solution": [
+   "See the solution under each part."
+  ],
+  "parts": [
+   {
+    "id": "a",
+    "label": "(a)",
+    "kind": "numeric",
+    "prompt": "Minority-carrier density in the p region (cm⁻³).",
+    "points": 1,
+    "answer": {
+     "value": 1803.7,
+     "unit": "cm⁻³",
+     "tolerance": 0.03
+    },
+    "solution": [
+     "$n_{p0} = n_i^2/N_A = (9.50 \\times 10^9)^2/5 \\times 10^{16} = 1.8 \\times 10^3$ cm⁻³ (n side: $p_{n0} = 10$ cm⁻³)."
+    ]
+   },
+   {
+    "id": "b",
+    "label": "(a)",
+    "kind": "numeric",
+    "prompt": "$E_F - E_C$ in the p-type quasi-neutral region (eV).",
+    "points": 2,
+    "answer": {
+     "value": -0.96741,
+     "unit": "eV",
+     "tolerance": 0,
+     "absTolerance": 0.012
+    },
+    "solution": [
+     "$E_F - E_C = -0.02585\\ln(3.22 \\times 10^{19}/1.80 \\times 10^3) = -0.967$ eV. (n side: $-0.02585\\ln(3.22 \\times 10^{19}/9 \\times 10^{18}) = -0.033$ eV.)"
+    ]
+   },
+   {
+    "id": "c",
+    "label": "(b)",
+    "kind": "numeric",
+    "prompt": "Built-in voltage (V).",
+    "points": 2,
+    "answer": {
+     "value": 0.93445,
+     "unit": "V",
+     "tolerance": 0.015
+    },
+    "solution": [
+     "$V_{bi} = 0.02585\\ln(5 \\times 10^{16} \\times 9 \\times 10^{18}/(9.50 \\times 10^9)^2) = 0.934$ V. (With $n_i = 1.5 \\times 10^{10}$: 0.911 V.)"
+    ]
+   },
+   {
+    "id": "d",
+    "label": "(d)",
+    "kind": "numeric",
+    "prompt": "Width of the depletion region (µm).",
+    "points": 2,
+    "answer": {
+     "value": 0.15589,
+     "unit": "µm",
+     "tolerance": 0.03
+    },
+    "solution": [
+     "$W = \\sqrt{1.29 \\times 10^7 \\times 0.934 \\times (1/5 \\times 10^{16} + 1/9 \\times 10^{18})} = 1.56 \\times 10^{-5}$ cm = 0.156 µm."
+    ]
+   },
+   {
+    "id": "e",
+    "label": "(d)",
+    "kind": "numeric",
+    "prompt": "Depletion width as a percentage of the 180 µm wafer (%).",
+    "points": 1,
+    "answer": {
+     "value": 0.086607,
+     "unit": "%",
+     "tolerance": 0.03
+    },
+    "solution": [
+     "$0.156/180 \\times 100 = 0.087$ %. The doping is high enough that a thin layer of ions already holds enough charge for $V_{bi}$; the rest of the wafer is quasi-neutral."
+    ]
+   },
+   {
+    "id": "f",
+    "label": "(extra)",
+    "kind": "numeric",
+    "prompt": "Saturation current density $J_0$ (A/cm²).",
+    "points": 3,
+    "answer": {
+     "value": 1.0058e-13,
+     "unit": "A/cm²",
+     "tolerance": 0.04,
+     "errors": [
+      {
+       "value": 1.9495e-12,
+       "feedback": "You used $L = D\\tau$. The diffusion length is $\\sqrt{D\\tau}$."
+      }
+     ]
+    },
+    "solution": [
+     "$L_n = \\sqrt{18 \\times 150 \\times 10^{-6}} = 0.052$ cm, $L_p = \\sqrt{6 \\times 70 \\times 10^{-6}} = 0.0205$ cm.",
+     "$J_0 = 1.602 \\times 10^{-19} \\times (9.50 \\times 10^9)^2 \\times \\left(\\frac{18}{0.052 \\times 5 \\times 10^{16}} + \\frac{6}{0.0205 \\times 9 \\times 10^{18}}\\right) = 1.0 \\times 10^{-13}$ A/cm²; 99.5 % from the p side."
+    ]
+   },
+   {
+    "id": "g",
+    "label": "(c)",
+    "kind": "open",
+    "prompt": "Higher doping gives a higher $V_{bi}$. Why are real cells not heavily doped on both sides?",
+    "points": 2,
+    "solution": [
+     "Heavy doping shortens the minority-carrier lifetime and diffusion length (more Auger and SRH recombination, lower mobility), so fewer carriers are collected and $J_0$ rises; it also narrows the depletion region.",
+     "At very high doping the semiconductor becomes degenerate and the bandgap narrows, which lowers the voltage again. So one side (the thin emitter) is heavily doped, the absorbing wafer moderately (book §8.1.3: an optimal, balanced design)."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w4-exam-bias",
+  "type": "multi",
+  "week": 4,
+  "topic": "The lecture junction under bias",
+  "concept": "biased-junction",
+  "difficulty": 2,
+  "prerequisites": [],
+  "points": 10,
+  "source": "Modelled on lecture 4 slides 56–77 (self-derived)",
+  "prompt": "The junction of lecture 4 slide 43: $N_A = 10^{16}$, $N_D = 10^{18}$ cm⁻³, $n_i = 1.5 \\times 10^{10}$ cm⁻³, $V_{bi} = 0.812$ V, $W(0\\ \\mathrm{V}) = 0.326$ µm, 300 K.",
+  "hints": [
+   "Under bias the junction voltage is $V_{bi} - V_a$.",
+   "$W \\propto \\sqrt{V_{bi} - V_a}$; $n_p(-l_p) = n_{p0}e^{qV_a/k_BT}$.",
+   "Shockley: $J/J_0 = e^{qV_a/k_BT} - 1$."
+  ],
+  "solution": [
+   "See the solution under each part."
+  ],
+  "parts": [
+   {
+    "id": "a",
+    "label": "(a)",
+    "kind": "numeric",
+    "prompt": "Forward bias $V_a = 0.5$ V. Voltage across the depletion region (V)?",
+    "points": 1,
+    "answer": {
+     "value": 0.31241,
+     "unit": "V",
+     "tolerance": 0.02,
+     "errors": [
+      {
+       "value": 1.3124,
+       "feedback": "Forward bias reduces the junction voltage: subtract."
+      }
+     ]
+    },
+    "solution": [
+     "$V_d = 0.812 - 0.5 = 0.312$ V."
+    ]
+   },
+   {
+    "id": "b",
+    "label": "(b)",
+    "kind": "numeric",
+    "prompt": "Depletion width at 0.5 V forward bias (µm).",
+    "points": 2,
+    "answer": {
+     "value": 0.202,
+     "unit": "µm",
+     "tolerance": 0.02
+    },
+    "solution": [
+     "$W = 0.326\\sqrt{0.312/0.812} = 0.202$ µm."
+    ]
+   },
+   {
+    "id": "c",
+    "label": "(c)",
+    "kind": "numeric",
+    "prompt": "Electron density at the p-side edge of the depletion region at 0.5 V (cm⁻³).",
+    "points": 2,
+    "answer": {
+     "value": 5647000000000.0,
+     "unit": "cm⁻³",
+     "tolerance": 0.03,
+     "errors": [
+      {
+       "value": 22500.0,
+       "feedback": "That is the equilibrium value $n_{p0}$; under forward bias it is multiplied by $e^{qV_a/k_BT}$."
+      }
+     ]
+    },
+    "solution": [
+     "$n_p = n_{p0}e^{qV_a/k_BT} = 2.25 \\times 10^4 \\times e^{0.5/0.02585} = 5.6 \\times 10^{12}$ cm⁻³, still far below $N_A$: low injection."
+    ]
+   },
+   {
+    "id": "d",
+    "label": "(d)",
+    "kind": "numeric",
+    "prompt": "Reverse bias $V_a = -2$ V. Depletion width (µm)?",
+    "points": 2,
+    "answer": {
+     "value": 0.60608,
+     "unit": "µm",
+     "tolerance": 0.02
+    },
+    "solution": [
+     "$V_d = 0.812 + 2 = 2.812$ V; $W = 0.326\\sqrt{2.812/0.812} = 0.606$ µm."
+    ]
+   },
+   {
+    "id": "e",
+    "label": "(e)",
+    "kind": "numeric",
+    "prompt": "Ratio $J/J_0$ at $V_a = 0.6$ V.",
+    "points": 2,
+    "answer": {
+     "value": 12010000000.0,
+     "unit": "×",
+     "tolerance": 0.03
+    },
+    "solution": [
+     "$J/J_0 = e^{0.6/0.02585} - 1 = 1.2 \\times 10^{10}$."
+    ]
+   },
+   {
+    "id": "f",
+    "label": "(f)",
+    "kind": "mcq",
+    "prompt": "Which current flows in reverse bias?",
+    "points": 1,
+    "options": [
+     {
+      "id": "a",
+      "text": "Drift of thermally generated minority carriers across the junction: $J \\approx -J_0$.",
+      "feedback": "Right (slide 72).",
+      "correct": true
+     },
+     {
+      "id": "b",
+      "text": "Diffusion of majority carriers over the barrier.",
+      "feedback": "The barrier is raised: majority diffusion is blocked."
+     },
+     {
+      "id": "c",
+      "text": "No current at all.",
+      "feedback": "A tiny current $-J_0$ remains."
+     },
+     {
+      "id": "d",
+      "text": "Tunnelling of majority carriers through the depletion region.",
+      "feedback": "Not in the ideal model of this course (only relevant for very heavy doping)."
+     }
+    ],
+    "solution": [
+     "Only minority carriers that reach the depletion edge drift across; their density is tiny, so $J \\approx -J_0$."
+    ]
+   }
+  ]
+ }
+]

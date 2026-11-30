@@ -4,10 +4,7 @@
   "summary": "An integral adds up thin slices. Integrating a spectrum over wavelength gives a total power or a total number of photons. Rectangles and ∫x dx are all you need.",
   "order": 5,
   "context": "math",
-  "weeks": [
-    1,
-    5
-  ],
+  "weeks": [1,  4,  5],
   "terms": [
     "integral",
     "spectral-irradiance",

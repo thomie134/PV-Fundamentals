@@ -2210,7 +2210,8 @@
       "topic": "semiconductors",
       "weeks": [
         2,
-        3
+        3,
+        4
       ],
       "symbol": "E_C",
       "unit": "eV",
@@ -2235,7 +2236,8 @@
       "topic": "semiconductors",
       "weeks": [
         2,
-        3
+        3,
+        4
       ],
       "symbol": "E_V",
       "unit": "eV",
@@ -2321,7 +2323,8 @@
       "topic": "semiconductors",
       "weeks": [
         2,
-        3
+        3,
+        4
       ],
       "taughtIn": "week-02#carrier-statistics"
     },
@@ -2393,7 +2396,8 @@
       "topic": "semiconductors",
       "weeks": [
         2,
-        3
+        3,
+        4
       ],
       "symbol": "E_F",
       "unit": "eV",
@@ -2416,7 +2420,8 @@
       "topic": "semiconductors",
       "weeks": [
         2,
-        3
+        3,
+        4
       ],
       "taughtIn": "week-02#carrier-statistics"
     },
@@ -2463,7 +2468,8 @@
       "topic": "semiconductors",
       "weeks": [
         2,
-        3
+        3,
+        4
       ],
       "symbol": "N_C, N_V",
       "unit": "cm⁻³",
@@ -2511,7 +2517,8 @@
       "topic": "semiconductors",
       "weeks": [
         2,
-        3
+        3,
+        4
       ],
       "symbol": "n_i",
       "unit": "cm⁻³",
@@ -2609,7 +2616,8 @@
       "topic": "semiconductors",
       "weeks": [
         2,
-        3
+        3,
+        4
       ],
       "symbol": "N_D",
       "unit": "cm⁻³",
@@ -2635,7 +2643,8 @@
       "topic": "semiconductors",
       "weeks": [
         2,
-        3
+        3,
+        4
       ],
       "symbol": "N_A",
       "unit": "cm⁻³",
@@ -2751,7 +2760,8 @@
       "topic": "semiconductors",
       "weeks": [
         2,
-        3
+        3,
+        4
       ],
       "example": "$N_D = 10^{17}$: $p = (9.68 \\times 10^9)^2/10^{17} = 937$ cm⁻³ (instruction 2 Q2e).",
       "taughtIn": "week-02#doping"
@@ -2821,7 +2831,8 @@
       "topic": "semiconductors",
       "weeks": [
         2,
-        3
+        3,
+        4
       ],
       "symbol": "\\Delta n",
       "unit": "cm⁻³",
@@ -2847,7 +2858,8 @@
       "topic": "semiconductors",
       "weeks": [
         2,
-        3
+        3,
+        4
       ],
       "symbol": "E_{Fn}, E_{Fp}",
       "unit": "eV",
@@ -3075,7 +3087,8 @@
       "category": "course",
       "topic": "transport",
       "weeks": [
-        3
+        3,
+        4
       ],
       "taughtIn": "week-03#diffusion"
     },
@@ -3347,7 +3360,8 @@
       "category": "course",
       "topic": "transport",
       "weeks": [
-        3
+        3,
+        4
       ],
       "taughtIn": "week-03#lifetime"
     },
@@ -3371,7 +3385,8 @@
       "category": "course",
       "topic": "transport",
       "weeks": [
-        3
+        3,
+        4
       ],
       "symbol": "\\tau",
       "unit": "s",
@@ -3465,6 +3480,478 @@
         4
       ],
       "taughtIn": "week-03#continuity"
+    },
+    {
+      "id": "p-n-junction",
+      "term": "p-n junction",
+      "aliases": [
+        "pn junction",
+        "p-n junctions",
+        "homojunction",
+        "p-n homojunction"
+      ],
+      "short": "The interface between p-type and n-type regions of a semiconductor; its built-in field separates photogenerated carriers.",
+      "long": "The heart of a solar cell. In equilibrium a space-charge region with an electric field forms at the interface; drift balances diffusion. Under forward bias it conducts (a diode); under illumination it separates electrons and holes (week 5).",
+      "related": [
+        "space-charge-region",
+        "built-in-voltage",
+        "diode",
+        "metallurgical-junction"
+      ],
+      "category": "course",
+      "topic": "junction",
+      "weeks": [
+        3,
+        4,
+        5
+      ],
+      "taughtIn": "week-04#junction-formation"
+    },
+    {
+      "id": "metallurgical-junction",
+      "term": "Metallurgical junction",
+      "aliases": [
+        "metallurgical interface"
+      ],
+      "short": "The plane where the doping changes from p-type to n-type (x = 0 in the lecture).",
+      "long": "Not the same as the depletion region: the depletion region extends on both sides of it, by $l_p$ into the p side and $l_n$ into the n side.",
+      "related": [
+        "p-n-junction",
+        "space-charge-region"
+      ],
+      "category": "course",
+      "topic": "junction",
+      "weeks": [
+        4
+      ],
+      "taughtIn": "week-04#junction-formation"
+    },
+    {
+      "id": "space-charge-region",
+      "term": "Space-charge region",
+      "aliases": [
+        "depletion region",
+        "depleted region",
+        "depletion layer",
+        "space charge region",
+        "SCR"
+      ],
+      "short": "The layer around the junction that is (almost) emptied of mobile carriers, so the fixed ionised dopants leave a net charge. Also called the depletion region.",
+      "long": "Positive donor ions on the n side, negative acceptor ions on the p side. Their charge creates the built-in electric field. Typical width in c-Si: a few tenths of a micrometre, extending mostly into the lightly doped side.",
+      "related": [
+        "depletion-width",
+        "quasi-neutral-region",
+        "built-in-voltage",
+        "depletion-approximation"
+      ],
+      "category": "course",
+      "topic": "junction",
+      "weeks": [
+        4
+      ],
+      "taughtIn": "week-04#junction-formation"
+    },
+    {
+      "id": "quasi-neutral-region",
+      "term": "Quasi-neutral region",
+      "aliases": [
+        "quasi-neutral regions",
+        "neutral region"
+      ],
+      "short": "The parts of a p-n junction outside the depletion region, where the charge of the carriers balances the dopant ions and there is (almost) no field.",
+      "long": "Here carriers move by diffusion only. In a c-Si cell almost the whole wafer is quasi-neutral: the depletion region is about 0.1 % of the thickness.",
+      "related": [
+        "space-charge-region",
+        "diffusion"
+      ],
+      "category": "course",
+      "topic": "junction",
+      "weeks": [
+        4
+      ],
+      "taughtIn": "week-04#junction-formation"
+    },
+    {
+      "id": "built-in-voltage",
+      "term": "Built-in voltage",
+      "aliases": [
+        "built-in potential",
+        "diffusion potential",
+        "V_bi",
+        "built in voltage"
+      ],
+      "short": "V_bi: the potential difference across the depletion region in equilibrium; the band bending qV_bi on the band diagram.",
+      "long": "From the band diagram $qV_{bi} = E_G - (E_C - E_F)_n - (E_F - E_V)_p$; equivalently $V_{bi} = \\frac{k_BT}{q}\\ln\\frac{N_AN_D}{n_i^2}$ (eq. 8.16). It cannot be measured with a voltmeter at the contacts: in equilibrium the Fermi level is flat.",
+      "related": [
+        "space-charge-region",
+        "fermi-level",
+        "depletion-width"
+      ],
+      "category": "course",
+      "topic": "junction",
+      "weeks": [
+        4
+      ],
+      "symbol": "V_{bi}",
+      "unit": "V",
+      "example": "$N_A = 10^{16}$, $N_D = 10^{18}$ cm⁻³, $n_i = 1.5 \\times 10^{10}$ cm⁻³: $V_{bi} = 0.0259\\ln(4.4 \\times 10^{13}) = 0.81$ V (book ex. 8.1).",
+      "taughtIn": "week-04#band-diagram"
+    },
+    {
+      "id": "depletion-approximation",
+      "term": "Depletion approximation",
+      "aliases": [
+        "depletion assumption"
+      ],
+      "short": "Assume no mobile carriers at all inside the depletion region and exact neutrality outside it.",
+      "long": "Then the charge density is simply $-qN_A$ and $+qN_D$ in two blocks, and Poisson's equation integrates to a triangular field and a parabolic potential (book p. 89).",
+      "related": [
+        "space-charge-region",
+        "step-junction",
+        "poisson-equation"
+      ],
+      "category": "course",
+      "topic": "junction",
+      "weeks": [
+        4
+      ],
+      "taughtIn": "week-04#depletion-region"
+    },
+    {
+      "id": "step-junction",
+      "term": "Step junction",
+      "aliases": [
+        "abrupt junction",
+        "step p-n junction"
+      ],
+      "short": "A p-n junction with an abrupt change of doping at the interface and uniform doping on each side (abrupt junction).",
+      "long": "The standard model of the course: it gives rectangular charge blocks in the depletion region (book p. 89, lecture slide 39).",
+      "related": [
+        "depletion-approximation",
+        "metallurgical-junction"
+      ],
+      "category": "course",
+      "topic": "junction",
+      "weeks": [
+        4
+      ],
+      "taughtIn": "week-04#depletion-region"
+    },
+    {
+      "id": "depletion-width",
+      "term": "Depletion width",
+      "aliases": [
+        "depletion region width",
+        "width of the depletion region",
+        "space-charge width"
+      ],
+      "short": "W = l_p + l_n: the total width of the space-charge region.",
+      "long": "$W = \\sqrt{\\frac{2\\epsilon_r\\epsilon_0}{q}V_{bi}(\\frac{1}{N_A} + \\frac{1}{N_D})}$ (eq. 8.18); under bias replace $V_{bi}$ by $V_{bi} - V_a$. Charge balance $N_Al_p = N_Dl_n$ puts most of it on the lightly doped side.",
+      "related": [
+        "space-charge-region",
+        "built-in-voltage",
+        "relative-permittivity"
+      ],
+      "category": "course",
+      "topic": "junction",
+      "weeks": [
+        4
+      ],
+      "symbol": "W",
+      "unit": "µm or cm",
+      "example": "Book ex. 8.1: $W = 0.325$ µm, of which $l_p = 0.322$ µm on the p side.",
+      "taughtIn": "week-04#depletion-region"
+    },
+    {
+      "id": "relative-permittivity",
+      "term": "Relative permittivity",
+      "aliases": [
+        "dielectric constant",
+        "permittivity",
+        "epsilon_r"
+      ],
+      "short": "ε_r: how much a material weakens an electric field compared with vacuum (dielectric constant). c-Si: 11.7.",
+      "long": "Appears with $\\epsilon_0 = 8.854 \\times 10^{-14}$ F/cm in Poisson's equation and in the depletion width and field formulas. Use F/cm when densities are in cm⁻³.",
+      "related": [
+        "poisson-equation",
+        "depletion-width"
+      ],
+      "category": "course",
+      "topic": "junction",
+      "weeks": [
+        4
+      ],
+      "symbol": "\\epsilon_r",
+      "unit": "–",
+      "taughtIn": "week-04#depletion-region"
+    },
+    {
+      "id": "electrostatic-potential",
+      "term": "Electrostatic potential",
+      "aliases": [
+        "psi"
+      ],
+      "short": "ψ: the electric potential (in V); the field is minus its slope, ξ = −dψ/dx.",
+      "long": "In the junction ψ rises in an S-shape from 0 on the p side to $V_{bi}$ on the n side. Electron energies follow $-q\\psi$, which is why the bands bend downwards towards the n side.",
+      "related": [
+        "electric-field",
+        "built-in-voltage",
+        "poisson-equation"
+      ],
+      "category": "course",
+      "topic": "junction",
+      "weeks": [
+        4
+      ],
+      "symbol": "\\psi",
+      "unit": "V",
+      "taughtIn": "week-04#depletion-region"
+    },
+    {
+      "id": "forward-bias",
+      "term": "Forward bias",
+      "aliases": [
+        "forward biased",
+        "forward-biased",
+        "forward voltage"
+      ],
+      "short": "An applied voltage with + on the p side: it lowers the junction barrier to q(V_bi − V_a) and a large current flows.",
+      "long": "The depletion region narrows, diffusion overcomes drift, and minority carriers are injected into both quasi-neutral regions, where they recombine. The current grows as $\\exp(qV_a/k_BT)$.",
+      "related": [
+        "reverse-bias",
+        "minority-carrier-injection",
+        "shockley-equation"
+      ],
+      "category": "course",
+      "topic": "junction",
+      "weeks": [
+        4,
+        5
+      ],
+      "taughtIn": "week-04#biased-junction"
+    },
+    {
+      "id": "reverse-bias",
+      "term": "Reverse bias",
+      "aliases": [
+        "reverse biased",
+        "reverse-biased"
+      ],
+      "short": "An applied voltage with − on the p side: it raises the barrier to q(V_bi + |V_a|) and only a tiny current flows.",
+      "long": "The depletion region widens. Only the drift of thermally generated minority carriers crosses the junction, giving the saturation current $-J_0$.",
+      "related": [
+        "forward-bias",
+        "saturation-current-density"
+      ],
+      "category": "course",
+      "topic": "junction",
+      "weeks": [
+        4,
+        5
+      ],
+      "taughtIn": "week-04#biased-junction"
+    },
+    {
+      "id": "minority-carrier-injection",
+      "term": "Minority-carrier injection",
+      "aliases": [
+        "injection",
+        "carrier injection",
+        "injected"
+      ],
+      "short": "Under forward bias, carriers cross the lowered barrier and become minority carriers on the other side, raising the minority density at the depletion edges.",
+      "long": "At the edges $n_p = n_{p0}e^{qV_a/k_BT}$ and $p_n = p_{n0}e^{qV_a/k_BT}$ (eq. B.1). The excess diffuses away and decays over a diffusion length by recombination; that diffusion current is the diode current.",
+      "related": [
+        "forward-bias",
+        "minority-carrier",
+        "diffusion-length"
+      ],
+      "category": "course",
+      "topic": "junction",
+      "weeks": [
+        4
+      ],
+      "taughtIn": "week-04#biased-junction"
+    },
+    {
+      "id": "diode",
+      "term": "Diode",
+      "aliases": [
+        "diodes",
+        "rectifier",
+        "p-n junction diode"
+      ],
+      "short": "A device that conducts well in one direction (forward bias) and hardly in the other (reverse bias); a p-n junction is one.",
+      "long": "Its ideal current–voltage behaviour is the Shockley equation. Lecture 4 calls the p side the anode and the n side the cathode.",
+      "related": [
+        "shockley-equation",
+        "forward-bias",
+        "reverse-bias"
+      ],
+      "category": "course",
+      "topic": "junction",
+      "weeks": [
+        4,
+        5
+      ],
+      "taughtIn": "week-04#shockley-diode"
+    },
+    {
+      "id": "shockley-equation",
+      "term": "Shockley equation",
+      "aliases": [
+        "diode equation",
+        "ideal diode equation",
+        "Shockley diode equation"
+      ],
+      "short": "J = J_0[exp(qV_a/k_BT) − 1]: the current–voltage curve of an ideal p-n diode (eq. 8.23).",
+      "long": "Forward bias: exponential growth, a factor 10 per 60 mV at 300 K. Reverse bias: $J \\to -J_0$. Under light the photocurrent is subtracted: $J = J_0[\\exp(qV_a/k_BT) - 1] - J_{ph}$ (eq. 8.33).",
+      "related": [
+        "saturation-current-density",
+        "diode",
+        "forward-bias"
+      ],
+      "category": "course",
+      "topic": "junction",
+      "weeks": [
+        4,
+        5
+      ],
+      "taughtIn": "week-04#shockley-diode"
+    },
+    {
+      "id": "saturation-current-density",
+      "term": "Saturation current density",
+      "aliases": [
+        "saturation current",
+        "dark current density",
+        "dark saturation current",
+        "J_0",
+        "J0"
+      ],
+      "short": "J_0: the reverse current of an ideal diode, set by minority carriers diffusing to the junction. Also called the dark current density.",
+      "long": "$J_0 = qn_i^2(\\frac{D_n}{L_nN_A} + \\frac{D_p}{L_pN_D})$ (eq. 8.25). Dominated by the lightly doped side. Smaller is better for a solar cell: it raises the open-circuit voltage (week 5).",
+      "related": [
+        "shockley-equation",
+        "diffusion-length",
+        "minority-carrier"
+      ],
+      "category": "course",
+      "topic": "junction",
+      "weeks": [
+        4,
+        5
+      ],
+      "symbol": "J_0",
+      "unit": "A/cm²",
+      "example": "Book ex. 8.6 with sheet $n_i$: $J_0 = 1.0 \\times 10^{-13}$ A/cm².",
+      "taughtIn": "week-04#shockley-diode"
+    },
+    {
+      "id": "heterojunction",
+      "term": "Heterojunction",
+      "aliases": [
+        "heterojunctions",
+        "hetero-junction"
+      ],
+      "short": "A junction between two chemically different semiconductors, with different bandgaps and electron affinities.",
+      "long": "Band offsets $\\Delta E_C$, $\\Delta E_V$ appear at the interface. Example: amorphous on crystalline silicon (SHJ cells, Ch. 12). Built-in voltage $V_{bi} = \\varphi_{sP} - \\varphi_{sn}$ (eq. 8.37). Book §8.2, not in lecture 4.",
+      "related": [
+        "p-n-junction",
+        "electron-affinity",
+        "work-function"
+      ],
+      "category": "course",
+      "topic": "junction",
+      "weeks": [
+        4
+      ],
+      "taughtIn": "week-04#other-junctions"
+    },
+    {
+      "id": "electron-affinity",
+      "term": "Electron affinity",
+      "aliases": [
+        "chi"
+      ],
+      "short": "χ: the energy needed to lift an electron from the bottom of the conduction band to the vacuum level.",
+      "long": "A material property. With the vacuum level continuous across a junction, differences in χ set the conduction-band offset of a heterojunction and the barrier of a metal contact: $q\\varphi_{Bn} = q(\\varphi_m - \\chi)$.",
+      "related": [
+        "work-function",
+        "heterojunction",
+        "schottky-barrier"
+      ],
+      "category": "course",
+      "topic": "junction",
+      "weeks": [
+        4
+      ],
+      "symbol": "\\chi",
+      "unit": "eV",
+      "taughtIn": "week-04#other-junctions"
+    },
+    {
+      "id": "work-function",
+      "term": "Work function",
+      "aliases": [
+        "work functions"
+      ],
+      "short": "φ: the energy needed to remove an electron from the Fermi level to the vacuum level.",
+      "long": "For a metal ($\\varphi_m$) a fixed property; for a semiconductor ($\\varphi_s$) it depends on doping, because $E_F$ moves. Book §8.2–8.3.",
+      "related": [
+        "electron-affinity",
+        "schottky-barrier"
+      ],
+      "category": "course",
+      "topic": "junction",
+      "weeks": [
+        4
+      ],
+      "symbol": "\\varphi",
+      "unit": "V (eV)",
+      "taughtIn": "week-04#other-junctions"
+    },
+    {
+      "id": "schottky-barrier",
+      "term": "Schottky barrier",
+      "aliases": [
+        "Schottky contact",
+        "Schottky junction",
+        "metal-semiconductor junction",
+        "MS junction"
+      ],
+      "short": "A rectifying metal–semiconductor junction: an energy barrier qφ_Bn = q(φ_m − χ) for electrons going from the metal into an n-type semiconductor.",
+      "long": "Current flows by thermionic emission of majority carriers over the barrier, $J = J_s[\\exp(qV/k_BT) - 1]$ (eq. 8.51). Book §8.3, not in lecture 4.",
+      "related": [
+        "ohmic-contact",
+        "work-function",
+        "electron-affinity"
+      ],
+      "category": "course",
+      "topic": "junction",
+      "weeks": [
+        4
+      ],
+      "taughtIn": "week-04#other-junctions"
+    },
+    {
+      "id": "ohmic-contact",
+      "term": "Ohmic contact",
+      "aliases": [
+        "ohmic contacts",
+        "non-rectifying contact"
+      ],
+      "short": "A metal–semiconductor contact with negligible resistance, conducting equally in both directions.",
+      "long": "Achieved with a low barrier, or with heavy doping under the metal so that the barrier becomes thin enough for carriers to tunnel through (eq. 8.56). What every solar-cell electrode needs.",
+      "related": [
+        "schottky-barrier"
+      ],
+      "category": "course",
+      "topic": "junction",
+      "weeks": [
+        4
+      ],
+      "taughtIn": "week-04#other-junctions"
     }
   ]
 }

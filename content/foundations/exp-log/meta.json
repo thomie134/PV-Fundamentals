@@ -4,11 +4,7 @@
   "summary": "Exponential decay loses the same fraction per step; ln undoes exp; log axes turn exponentials into straight lines. Used in absorption (week 1), carrier densities (week 2) and diffusion (week 3).",
   "order": 4,
   "context": "optics",
-  "weeks": [
-    1,
-    2,
-    3
-  ],
+  "weeks": [1,  2,  3,  4],
   "terms": [
     "exponential-function",
     "natural-logarithm",

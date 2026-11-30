@@ -84,7 +84,7 @@ describe('book §6.4 and lecture 2', () => {
   });
 });
 
-describe('book ex. 7.6 (instruction 3, self-derived): N_D = 1.5e16, N_C,V ∝ T^1.5', () => {
+describe('book ex. 7.6 (instruction 3, official answers): N_D = 1.5e16, N_C,V ∝ T^1.5', () => {
   const nc = (T: number) => 6.2e15 * T ** 1.5;
   const nv = (T: number) => 3.5e15 * T ** 1.5;
   const kT = (T: number) => kTeV(T);

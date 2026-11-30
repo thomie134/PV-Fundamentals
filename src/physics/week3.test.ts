@@ -1,6 +1,6 @@
 /**
  * Week 3 physics, checked against the official answer book (ex. 6.14, 6.15, 7.2, 7.3, 7.5), the book examples
- * (p. 60, p. 72) and self-derived analytic solutions of ex. 7.7 and 7.8 (instruction 3 has no official answers).
+ * (p. 60, p. 72) and analytic solutions of ex. 7.7 and 7.8 (match the official answer book).
  */
 import { describe, expect, it } from 'vitest';
 import { NM } from './constants';
@@ -35,7 +35,7 @@ describe('book §6.5 (official answers)', () => {
   it('book p. 60: D_n = 0.0258 × 1360 ≈ 35 cm²/s', () => {
     expect(einsteinD(1360)).toBeCloseTo(35.2, 1);
   });
-  it('ex. 7.6h (self-derived): p = J/(qμpξ) = 5.84e16 cm⁻³', () => {
+  it('ex. 7.6h (official 5.85e16): p = J/(qμpξ) = 5.84e16 cm⁻³', () => {
     expect(rel(110 / driftCurrent(0, 1, 0, 470, 25), 5.84e16)).toBeLessThan(0.005);
   });
 });
@@ -79,7 +79,7 @@ describe('book Ch. 7 (official answers)', () => {
   });
 });
 
-describe('steady-state solver vs self-derived analytic solutions', () => {
+describe('steady-state solver vs analytic solutions', () => {
   it('ex. 7.7: generation in |x| < L, τ = ∞, Δp(±3L) = 0', () => {
     const L = 1e-3, G0 = 1e20, Dp = 12;
     const sol = solveSteadyState({ W: 6 * L, D: Dp, tau: Infinity, G: (x) => (Math.abs(x - 3 * L) < L ? G0 : 0), left: { kind: 'value', value: 0 }, right: { kind: 'value', value: 0 }, N: 1200 });
