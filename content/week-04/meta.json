@@ -63,6 +63,9 @@
           "kind": "book",
           "ref": "Book §8.1.1 (p. 85–87), eqs. 8.1–8.2, Figs. 8.1–8.2"
         }
+      ],
+      "diagrams": [
+        "junction-animation"
       ]
     },
     {
@@ -240,6 +243,12 @@
     }
   ],
   "diagrams": [
+    {
+      "id": "junction-animation",
+      "title": "Animated: how the depletion region and its field form",
+      "concept": "junction-formation",
+      "tryThis": "Press Restart and watch the first seconds: carriers diffuse across and recombine, the uncovered ions build a field, then drift balances diffusion. Then try Forward and Reverse."
+    },
     {
       "id": "junction-bands",
       "title": "Band diagram of a p-n junction under bias",

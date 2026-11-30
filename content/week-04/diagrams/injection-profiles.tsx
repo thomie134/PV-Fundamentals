@@ -77,7 +77,11 @@ export default function InjectionProfiles({ meta }: { meta: DiagramMeta }) {
       controls={
         <>
           <Slider
-            label={<>Applied voltage V<sub>a</sub></>}
+            label={
+              <>
+                Applied voltage V<sub>a</sub>
+              </>
+            }
             value={Va}
             min={-0.3}
             max={0.75}
@@ -92,10 +96,42 @@ export default function InjectionProfiles({ meta }: { meta: DiagramMeta }) {
               { value: 0.6, label: '0.6' },
             ]}
           />
-          <Slider label={<Term id="acceptor">Acceptors N<sub>A</sub></Term>} value={logNA} min={14} max={18} step={0.1} unit="cm⁻³" onChange={setLogNA} format={(v) => sci(10 ** v, 2)} marks={[{ value: 16, label: 'lecture' }]} />
-          <Slider label={<Term id="donor">Donors N<sub>D</sub></Term>} value={logND} min={14} max={19} step={0.1} unit="cm⁻³" onChange={setLogND} format={(v) => sci(10 ** v, 2)} marks={[{ value: 18, label: 'lecture' }]} />
+          <Slider
+            label={
+              <Term id="acceptor">
+                Acceptors N<sub>A</sub>
+              </Term>
+            }
+            value={logNA}
+            min={14}
+            max={18}
+            step={0.1}
+            unit="cm⁻³"
+            onChange={setLogNA}
+            format={(v) => sci(10 ** v, 2)}
+            marks={[{ value: 16, label: 'lecture' }]}
+          />
+          <Slider
+            label={
+              <Term id="donor">
+                Donors N<sub>D</sub>
+              </Term>
+            }
+            value={logND}
+            min={14}
+            max={19}
+            step={0.1}
+            unit="cm⁻³"
+            onChange={setLogND}
+            format={(v) => sci(10 ** v, 2)}
+            marks={[{ value: 18, label: 'lecture' }]}
+          />
           <Segmented
-            label={<Term id="intrinsic-carrier-density">n<sub>i</sub></Term>}
+            label={
+              <Term id="intrinsic-carrier-density">
+                n<sub>i</sub>
+              </Term>
+            }
             value={niChoice}
             onChange={setNi}
             options={[
@@ -107,48 +143,118 @@ export default function InjectionProfiles({ meta }: { meta: DiagramMeta }) {
       }
       readouts={
         <>
-          <Readout label={<>Boltzmann factor e<sup>qV<sub>a</sub>/k<sub>B</sub>T</sup></>} value={sci(factor, 3)} />
-          <Readout label={<>Electrons at the p-side edge n<sub>p</sub>(−l<sub>p</sub>)</>} value={sci(bias.npa, 3)} unit="cm⁻³" emphasis note={<>equilibrium n<sub>p0</sub> = {sci(bias.np0, 3)}</>} />
-          <Readout label={<>Holes at the n-side edge p<sub>n</sub>(l<sub>n</sub>)</>} value={sci(bias.pnb, 3)} unit="cm⁻³" emphasis note={<>equilibrium p<sub>n0</sub> = {sci(bias.pn0, 3)}</>} />
-          <Readout label="Injected electrons : injected holes" value={fmt(bias.npa / bias.pnb, 3)} note={<>= N<sub>D</sub>/N<sub>A</sub>: the lightly doped side receives most</>} />
+          <Readout
+            label={
+              <>
+                Boltzmann factor e
+                <sup>
+                  qV<sub>a</sub>/k<sub>B</sub>T
+                </sup>
+              </>
+            }
+            value={sci(factor, 3)}
+          />
+          <Readout
+            label={
+              <>
+                Electrons at the p-side edge n<sub>p</sub>(−l<sub>p</sub>)
+              </>
+            }
+            value={sci(bias.npa, 3)}
+            unit="cm⁻³"
+            emphasis
+            note={
+              <>
+                equilibrium n<sub>p0</sub> = {sci(bias.np0, 3)}
+              </>
+            }
+          />
+          <Readout
+            label={
+              <>
+                Holes at the n-side edge p<sub>n</sub>(l<sub>n</sub>)
+              </>
+            }
+            value={sci(bias.pnb, 3)}
+            unit="cm⁻³"
+            emphasis
+            note={
+              <>
+                equilibrium p<sub>n0</sub> = {sci(bias.pn0, 3)}
+              </>
+            }
+          />
+          <Readout
+            label="Injected electrons : injected holes"
+            value={fmt(bias.npa / bias.pnb, 3)}
+            note={
+              <>
+                = N<sub>D</sub>/N<sub>A</sub>: the lightly doped side receives most
+              </>
+            }
+          />
           <Readout
             label={<Term id="low-injection">Low injection?</Term>}
             value={lowInj < 0.1 ? 'yes' : 'no'}
-            note={<>largest excess / majority = {sci(Math.max(lowInj, 1e-30), 2)}{lowInj >= 0.1 ? ': the simple model fails here' : ''}</>}
+            note={
+              <>
+                largest excess / majority = {sci(Math.max(lowInj, 1e-30), 2)}
+                {lowInj >= 0.1 ? ': the simple model fails here' : ''}
+              </>
+            }
           />
         </>
       }
       formulas={[
-        { tex: 'n_p(-l_p) = n_{p0}\\exp\\left(\\frac{qV_a}{k_BT}\\right)', label: 'Minority density at the depletion edge (eq. B.1)' },
-        { tex: '\\Delta n_p(d) = \\Delta n_p(0)\\,e^{-d/L_n}', label: 'The excess decays into the quasi-neutral region (eq. B.8)' },
+        {
+          tex: 'n_p(-l_p) = n_{p0}\\exp\\left(\\frac{qV_a}{k_BT}\\right)',
+          label: 'Minority density at the depletion edge (eq. B.1)',
+        },
+        {
+          tex: '\\Delta n_p(d) = \\Delta n_p(0)\\,e^{-d/L_n}',
+          label: 'The excess decays into the quasi-neutral region (eq. B.8)',
+        },
       ]}
       caption={
         <>
-          Schematic position axis like slide 76 and book Fig. B.1: the <Term id="quasi-neutral-region">quasi-neutral regions</Term> are shown over three diffusion lengths, the depletion region (really ≈ 0.3 µm against L ≈ 100 µm) is
-          stretched. Inside it n and p follow from flat quasi-Fermi levels. Log density axis.
+          Schematic position axis like slide 76 and book Fig. B.1: the <Term id="quasi-neutral-region">quasi-neutral regions</Term> are shown over three diffusion lengths, the
+          depletion region (really ≈ 0.3 µm against L ≈ 100 µm) is stretched. Inside it n and p follow from flat quasi-Fermi levels. Log density axis.
         </>
       }
       notice={
         <>
           <p>
-            <strong>Ten times per 60 mV.</strong> The minority densities at both depletion edges grow with e<sup>qV<sub>a</sub>/k<sub>B</sub>T</sup>: one decade for every 60 mV (marks at 0.36 and
-            0.42 V). The majority densities hardly move: low injection.
+            <strong>Ten times per 60 mV.</strong> The minority densities at both depletion edges grow with e
+            <sup>
+              qV<sub>a</sub>/k<sub>B</sub>T
+            </sup>
+            : one decade for every 60 mV (marks at 0.36 and 0.42 V). The majority densities hardly move: low injection.
           </p>
           <p>
-            <strong>Injection, then recombination.</strong> The injected excess decays over one diffusion length (e<sup>−1</sup> at the first grid step): the carriers recombine with majority
-            carriers. The slope of that decay is a diffusion current, and the sum of both slopes at the edges is the diode current (next diagram).
+            <strong>Injection, then recombination.</strong> The injected excess decays over one diffusion length (e<sup>−1</sup> at the first grid step): the carriers recombine
+            with majority carriers. The slope of that decay is a diffusion current, and the sum of both slopes at the edges is the diode current (next diagram).
           </p>
           <p>
-            <strong>Reverse bias</strong> pulls the edge densities <em>below</em> equilibrium: the field sweeps away every minority carrier that diffuses to the edge. Their supply is tiny, so the
-            reverse current is tiny.
+            <strong>Reverse bias</strong> pulls the edge densities <em>below</em> equilibrium: the field sweeps away every minority carrier that diffuses to the edge. Their supply
+            is tiny, so the reverse current is tiny.
           </p>
         </>
       }
     >
       <Plot
         ariaLabel={`Carrier densities across the junction at ${Va.toFixed(2)} volt: ${bias.npa.toExponential(1)} electrons at the p-side edge, ${bias.pnb.toExponential(1)} holes at the n-side edge`}
-        x={{ domain: [-U_END, U_END], label: <>Position (in diffusion lengths L)</>, ticks: [-4, -3, -2, -1, 1, 2, 3, 4], format: (v) => (Math.abs(v) === 1 ? 'edge' : `${Math.abs(v) - 1} L`) }}
-        y={{ domain: [1, 1e20], log: true, label: <>Density n, p</>, unit: 'cm⁻³' }}
+        x={{
+          domain: [-U_END, U_END],
+          label: <>Position (in diffusion lengths L)</>,
+          ticks: [-4, -3, -2, -1, 1, 2, 3, 4],
+          format: (v) => (Math.abs(v) === 1 ? 'edge' : `${Math.abs(v) - 1} L`),
+        }}
+        y={{
+          domain: [1, 1e20],
+          log: true,
+          label: <>Density n, p</>,
+          unit: 'cm⁻³',
+        }}
         aspect={0.5}
         minHeight={280}
       >

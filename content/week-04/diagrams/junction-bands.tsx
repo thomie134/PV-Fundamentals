@@ -53,17 +53,61 @@ export default function JunctionBands({ meta }: { meta: DiagramMeta }) {
       legend={
         <Legend
           items={[
-            { label: <>band edges E<sub>C</sub>, E<sub>V</sub></>, color: C.ink },
-            { label: regime === 'equilibrium' ? <>Fermi level E<sub>F</sub></> : <>quasi-Fermi level of electrons E<sub>Fn</sub></>, color: C.electron, dash: true },
-            ...(regime === 'equilibrium' ? [] : [{ label: <>quasi-Fermi level of holes E<sub>Fp</sub></>, color: C.hole, dash: true }]),
-            { label: <>edges of the <Term id="space-charge-region">depletion region</Term></>, color: C.ink2, dash: true },
+            {
+              label: (
+                <>
+                  band edges E<sub>C</sub>, E<sub>V</sub>
+                </>
+              ),
+              color: C.ink,
+            },
+            {
+              label:
+                regime === 'equilibrium' ? (
+                  <>
+                    Fermi level E<sub>F</sub>
+                  </>
+                ) : (
+                  <>
+                    quasi-Fermi level of electrons E<sub>Fn</sub>
+                  </>
+                ),
+              color: C.electron,
+              dash: true,
+            },
+            ...(regime === 'equilibrium'
+              ? []
+              : [
+                  {
+                    label: (
+                      <>
+                        quasi-Fermi level of holes E<sub>Fp</sub>
+                      </>
+                    ),
+                    color: C.hole,
+                    dash: true,
+                  },
+                ]),
+            {
+              label: (
+                <>
+                  edges of the <Term id="space-charge-region">depletion region</Term>
+                </>
+              ),
+              color: C.ink2,
+              dash: true,
+            },
           ]}
         />
       }
       controls={
         <>
           <Slider
-            label={<>Applied voltage V<sub>a</sub></>}
+            label={
+              <>
+                Applied voltage V<sub>a</sub>
+              </>
+            }
             value={Va}
             min={VA_MIN}
             max={0.7}
@@ -78,7 +122,11 @@ export default function JunctionBands({ meta }: { meta: DiagramMeta }) {
             ]}
           />
           <Slider
-            label={<Term id="acceptor">Acceptors N<sub>A</sub> (p side)</Term>}
+            label={
+              <Term id="acceptor">
+                Acceptors N<sub>A</sub> (p side)
+              </Term>
+            }
             value={logNA}
             min={14}
             max={18}
@@ -89,7 +137,11 @@ export default function JunctionBands({ meta }: { meta: DiagramMeta }) {
             marks={[{ value: 16, label: 'lecture' }]}
           />
           <Slider
-            label={<Term id="donor">Donors N<sub>D</sub> (n side)</Term>}
+            label={
+              <Term id="donor">
+                Donors N<sub>D</sub> (n side)
+              </Term>
+            }
             value={logND}
             min={14}
             max={19}
@@ -103,51 +155,133 @@ export default function JunctionBands({ meta }: { meta: DiagramMeta }) {
       }
       readouts={
         <>
-          <Readout label={<Term id="built-in-voltage">Built-in voltage V<sub>bi</sub></Term>} value={fmt(b.Vbi, 3)} unit="V" note={<>E<sub>G</sub> − {fmt(b.E1, 3)} − {fmt(b.E2, 3)} eV</>} />
-          <Readout label={<>Barrier q(V<sub>bi</sub> − V<sub>a</sub>)</>} value={fmt(b.Vd, 3)} unit="eV" emphasis note={regime === 'forward' ? 'lowered: diffusion wins' : regime === 'reverse' ? 'raised: only minority drift' : 'drift and diffusion balance'} />
-          <Readout label={<Term id="depletion-width">Depletion width W</Term>} value={fmt(b.W * 1e4, 3)} unit="µm" note={<>l<sub>p</sub> = {fmt(b.lp * 1e4, 3)} µm, l<sub>n</sub> = {fmt(b.ln * 1e4, 3)} µm</>} />
-          <Readout label={<>Maximum field ξ<sub>max</sub></>} value={sci(maxField(b.Vd, NA, ND), 3)} unit="V/cm" />
-          <Readout label={<>E<sub>Fn</sub> − E<sub>Fp</sub></>} value={fmt(Va, 2)} unit="eV" note={<>= qV<sub>a</sub></>} />
+          <Readout
+            label={
+              <Term id="built-in-voltage">
+                Built-in voltage V<sub>bi</sub>
+              </Term>
+            }
+            value={fmt(b.Vbi, 3)}
+            unit="V"
+            note={
+              <>
+                E<sub>G</sub> − {fmt(b.E1, 3)} − {fmt(b.E2, 3)} eV
+              </>
+            }
+          />
+          <Readout
+            label={
+              <>
+                Barrier q(V<sub>bi</sub> − V<sub>a</sub>)
+              </>
+            }
+            value={fmt(b.Vd, 3)}
+            unit="eV"
+            emphasis
+            note={regime === 'forward' ? 'lowered: diffusion wins' : regime === 'reverse' ? 'raised: only minority drift' : 'drift and diffusion balance'}
+          />
+          <Readout
+            label={<Term id="depletion-width">Depletion width W</Term>}
+            value={fmt(b.W * 1e4, 3)}
+            unit="µm"
+            note={
+              <>
+                l<sub>p</sub> = {fmt(b.lp * 1e4, 3)} µm, l<sub>n</sub> = {fmt(b.ln * 1e4, 3)} µm
+              </>
+            }
+          />
+          <Readout
+            label={
+              <>
+                Maximum field ξ<sub>max</sub>
+              </>
+            }
+            value={sci(maxField(b.Vd, NA, ND), 3)}
+            unit="V/cm"
+          />
+          <Readout
+            label={
+              <>
+                E<sub>Fn</sub> − E<sub>Fp</sub>
+              </>
+            }
+            value={fmt(Va, 2)}
+            unit="eV"
+            note={
+              <>
+                = qV<sub>a</sub>
+              </>
+            }
+          />
         </>
       }
       formulas={[
-        { tex: 'qV_{bi} = E_G - (E_C - E_F)_n - (E_F - E_V)_p', label: 'From the band diagram (eq. 8.14, slide 38)' },
-        { tex: 'V_{bi} = \\frac{k_BT}{q}\\ln\\left(\\frac{N_AN_D}{n_i^2}\\right)', label: 'Eq. 8.16 (on the sheet)' },
-        { tex: 'W = \\sqrt{\\frac{2\\epsilon_r\\epsilon_0}{q}\\left(V_{bi} - V_a\\right)\\left(\\frac{1}{N_A} + \\frac{1}{N_D}\\right)}', label: <>Eq. 8.18 with V<sub>d</sub> = V<sub>bi</sub> − V<sub>a</sub> (slide 73)</> },
+        {
+          tex: 'qV_{bi} = E_G - (E_C - E_F)_n - (E_F - E_V)_p',
+          label: 'From the band diagram (eq. 8.14, slide 38)',
+        },
+        {
+          tex: 'V_{bi} = \\frac{k_BT}{q}\\ln\\left(\\frac{N_AN_D}{n_i^2}\\right)',
+          label: 'Eq. 8.16 (on the sheet)',
+        },
+        {
+          tex: 'W = \\sqrt{\\frac{2\\epsilon_r\\epsilon_0}{q}\\left(V_{bi} - V_a\\right)\\left(\\frac{1}{N_A} + \\frac{1}{N_D}\\right)}',
+          label: (
+            <>
+              Eq. 8.18 with V<sub>d</sub> = V<sub>bi</sub> − V<sub>a</sub> (slide 73)
+            </>
+          ),
+        },
       ]}
       caption={
         <>
-          Energies relative to E<sub>Fp</sub> on the p side; sheet constants (E<sub>G</sub> = 1.12 eV, N<sub>C</sub>, N<sub>V</sub>), so V<sub>bi</sub> = 0.836 V for the lecture doping (0.81 V
-          with n<sub>i</sub> = 1.5 × 10¹⁰). Depletion approximation; quasi-Fermi levels drawn flat through the depletion region (the lecture's simulations, slides 57–64, show the same apart
-          from small bends near the contacts).
+          Energies relative to E<sub>Fp</sub> on the p side; sheet constants (E
+          <sub>G</sub> = 1.12 eV, N<sub>C</sub>, N<sub>V</sub>), so V<sub>bi</sub> = 0.836 V for the lecture doping (0.81 V with n<sub>i</sub> = 1.5 × 10¹⁰). Depletion
+          approximation; quasi-Fermi levels drawn flat through the depletion region (the lecture's simulations, slides 57–64, show the same apart from small bends near the
+          contacts).
         </>
       }
       notice={
         <>
           <p>
-            <strong>One level, then two.</strong> At 0 V the Fermi level is one flat line through the whole device: thermal equilibrium. Under bias it splits into E<sub>Fn</sub> and E<sub>Fp</sub>,
-            exactly qV<sub>a</sub> apart. The voltage you apply <em>is</em> the quasi-Fermi-level splitting.
+            <strong>One level, then two.</strong> At 0 V the Fermi level is one flat line through the whole device: thermal equilibrium. Under bias it splits into E<sub>Fn</sub>{' '}
+            and E<sub>Fp</sub>, exactly qV
+            <sub>a</sub> apart. The voltage you apply <em>is</em> the quasi-Fermi-level splitting.
           </p>
           <p>
-            <strong>The barrier carries the voltage.</strong> The band step shrinks to q(V<sub>bi</sub> − V<sub>a</sub>) in forward bias and grows in reverse bias; the flat quasi-neutral parts do
-            not change. That is why the applied voltage appears across the depletion region only.
+            <strong>The barrier carries the voltage.</strong> The band step shrinks to q(V<sub>bi</sub> − V<sub>a</sub>) in forward bias and grows in reverse bias; the flat
+            quasi-neutral parts do not change. That is why the applied voltage appears across the depletion region only.
           </p>
           <p>
-            <strong>Width follows the square root.</strong> W ∝ √(V<sub>bi</sub> − V<sub>a</sub>): reverse bias of about 2.4 V doubles it, forward bias shrinks it. Make one side much more heavily doped
-            and nearly all of the bending (and the width) moves to the lightly doped side.
+            <strong>Width follows the square root.</strong> W ∝ √(V<sub>bi</sub> − V<sub>a</sub>): reverse bias of about 2.4 V doubles it, forward bias shrinks it. Make one side
+            much more heavily doped and nearly all of the bending (and the width) moves to the lightly doped side.
           </p>
         </>
       }
     >
       <Plot
         ariaLabel={`Band diagram of a p-n junction at ${Va.toFixed(2)} volt: barrier ${b.Vd.toFixed(2)} electronvolt, depletion width ${(b.W * 1e4).toFixed(2)} micrometre`}
-        x={{ domain: [-Xum, Xum], label: <>Position x (p side left, junction at 0)</>, unit: 'µm' }}
+        x={{
+          domain: [-Xum, Xum],
+          label: <>Position x (p side left, junction at 0)</>,
+          unit: 'µm',
+        }}
         y={{ domain: [bottom, top], label: 'Energy', unit: 'eV' }}
         aspect={0.7}
         hover={{
           series: [
-            { label: 'E_C', color: C.ink, points: ec, format: (v) => `${fmt(v, 3)} eV` },
-            { label: 'E_V', color: C.ink, points: ev, format: (v) => `${fmt(v, 3)} eV` },
+            {
+              label: 'E_C',
+              color: C.ink,
+              points: ec,
+              format: (v) => `${fmt(v, 3)} eV`,
+            },
+            {
+              label: 'E_V',
+              color: C.ink,
+              points: ev,
+              format: (v) => `${fmt(v, 3)} eV`,
+            },
           ],
           xFormat: (v) => `${fmt(v, 3)} µm`,
         }}
