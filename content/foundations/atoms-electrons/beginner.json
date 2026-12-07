@@ -1,0 +1,10 @@
+{
+ "lesson": {
+  "gist": "An atom is a tiny nucleus with electrons around it, arranged in layers called **shells**. Only the electrons in the outermost shell (the **valence electrons**) take part in bonding. Silicon has 4 of them, so it bonds with 4 neighbours. Phosphorus has 5 (one too many) and boron has 3 (one too few): that's exactly why they're used for doping.",
+  "analogy": "Think of an onion: the layers are the shells, and only the outer skin touches the outside world. The outer-shell electrons are the 'hands' an atom uses to hold on to its neighbours.",
+  "remember": "Si: 4 outer electrons. P: 5 (gives one away, n-type). B: 3 (leaves a hole, p-type)."
+ },
+ "diagrams": {
+  "atom-shells": "The electron shells of a few atoms. The outer ring holds the valence electrons, the ones that form bonds and decide how the atom behaves in a crystal."
+ }
+}

@@ -9,7 +9,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { Link } from 'react-router-dom';
 import { glossaryById, symbolById, symbolIndex } from '@/lib/content';
 import { annotate } from '@/lib/latexSymbols';
-import { recordLookup } from '@/lib/storage';
+import { recordLookup, settingsStore, useStore } from '@/lib/storage';
 import type { SymbolContext, SymbolEntry } from '@/lib/types';
 import { useSymbolContext } from './contexts';
 import { Tex, renderTex } from './Math';
@@ -26,7 +26,9 @@ interface FormulaProps {
 export function Formula({ tex, display = false, ctx, className, label }: FormulaProps) {
   const inherited = useSymbolContext();
   const context = ctx ?? inherited;
-  const html = useMemo(() => renderTex(annotate(tex, symbolIndex, context).tex, display), [tex, context, display]);
+  const annotated = useMemo(() => annotate(tex, symbolIndex, context), [tex, context]);
+  const html = useMemo(() => renderTex(annotated.tex, display), [annotated, display]);
+  const { beginner } = useStore(settingsStore);
   const box = useRef<HTMLElement>(null);
   const [active, setActive] = useState<{ el: HTMLElement; entry: SymbolEntry } | null>(null);
   const timer = useRef<number | undefined>(undefined);
@@ -141,6 +143,7 @@ export function Formula({ tex, display = false, ctx, className, label }: Formula
           }
         }}
       />
+      {beginner && display && <LetterKey found={annotated.found} />}
       {active && (
         <FloatingPortal>
           <div
@@ -157,6 +160,24 @@ export function Formula({ tex, display = false, ctx, className, label }: Formula
         </FloatingPortal>
       )}
     </>
+  );
+}
+
+/** Beginner mode: what every letter in a displayed formula means, from the symbol dictionary. */
+function LetterKey({ found }: { found: { entry: SymbolEntry }[] }) {
+  const seen = new Set<string>();
+  const items = found.filter(({ entry }) => (seen.has(entry.id) ? false : (seen.add(entry.id), true)));
+  if (!items.length) return null;
+  return (
+    <p className="letter-key" aria-label="What the letters mean">
+      <span className="letter-key__label">Letters:</span>
+      {items.map(({ entry }) => (
+        <span key={entry.id} className="letter-key__item">
+          <Tex tex={entry.latex} /> {entry.name}
+          {entry.unit && entry.unit !== '–' && !entry.unit.startsWith('–') && <span className="letter-key__unit"> ({entry.unit})</span>}
+        </span>
+      ))}
+    </p>
   );
 }
 

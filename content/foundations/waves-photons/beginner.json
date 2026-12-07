@@ -1,0 +1,10 @@
+{
+ "lesson": {
+  "gist": "Light is a wave: the **wavelength** is the distance between crests, the **frequency** how many crests pass per second, and wavelength × frequency = speed of light. Light also comes in tiny packets, **photons**. A brighter light means *more* photons; a bluer light means *more energetic* photons. Each photon has energy hc/λ.",
+  "analogy": "Brighter is like more people throwing tennis balls; bluer is like each person throwing harder. For a solar cell, what counts is whether each single ball is hard enough.",
+  "remember": "Brighter = more photons. Bluer = more energy per photon. E (eV) ≈ 1240 ÷ λ (nm)."
+ },
+ "diagrams": {
+  "photon-calculator": "Pick a wavelength and see the colour, the frequency and the energy of one photon, in joules and in electron-volts."
+ }
+}

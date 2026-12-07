@@ -8,6 +8,7 @@ import { TermScope } from '@/components/Term';
 import { useTrackVisit } from '@/components/Layout';
 import { allFormulas, diagramMeta, findConcept, weekPath, weeks } from '@/lib/content';
 import { normalizeText } from '@/lib/search';
+import { settingsStore, useStore } from '@/lib/storage';
 import type { FormulaEntry } from '@/lib/types';
 
 type SheetFilter = 'all' | 'sheet' | 'learn';
@@ -34,7 +35,7 @@ export function FormulasPage() {
       if (sheet === 'sheet' && !f.sheet) return false;
       if (sheet === 'learn' && f.sheet) return false;
       if (!tokens.length) return true;
-      const hay = normalizeText([f.title, f.topic, f.when, f.note ?? '', f.eq ? `eq ${f.eq} ${f.eq}` : '', f.latex].join(' '));
+      const hay = normalizeText([f.title, f.topic, f.when, f.note ?? '', f.plain ?? '', f.eq ? `eq ${f.eq} ${f.eq}` : '', f.latex].join(' '));
       return tokens.every((t) => hay.includes(t));
     });
   }, [q, sheet, week]);
@@ -153,6 +154,7 @@ export function FormulasPage() {
 function FormulaCard({ f }: { f: FormulaEntry }) {
   const c = f.concept ? findConcept(f.concept) : undefined;
   const d = f.diagram ? diagramMeta(f.diagram) : undefined;
+  const { beginner } = useStore(settingsStore);
   return (
     <article className={`formula-card ${f.sheet ? 'is-sheet' : ''}`} id={f.id}>
       <header className="formula-card__head">
@@ -165,6 +167,12 @@ function FormulaCard({ f }: { f: FormulaEntry }) {
       <div className="formula-card__math">
         <Formula tex={f.latex} display ctx={f.context} />
       </div>
+      {beginner && f.plain && (
+        <div className="formula-card__plain">
+          <span className="simple__label">✦ In words</span>
+          <Rich text={f.plain} ctx={f.context} />
+        </div>
+      )}
       <Rich text={f.when} ctx={f.context} className="formula-card__when" />
       {f.note && (
         <p className="formula-card__note">

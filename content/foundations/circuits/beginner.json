@@ -1,0 +1,10 @@
+{
+ "lesson": {
+  "gist": "**Voltage** is the 'push' on charges, **current** is how many charges flow per second, and **resistance** is how hard it is to push them through. Ohm's law ties them together: V = I × R. **Power** = V × I is the energy per second that a component uses or delivers. Things in series carry the same current; things in parallel share the same voltage.",
+  "analogy": "Water in pipes: voltage is the water pressure, current is litres per second, resistance is how narrow the pipe is. A pump (battery or solar cell) gives pressure; a narrow pipe (resistor) uses it up.",
+  "remember": "V = I × R and P = V × I. Series: same current. Parallel: same voltage."
+ },
+ "diagrams": {
+  "iv-elements": "The current–voltage curve of one component at a time. A resistor gives a straight line, a diode stays flat and then shoots up, a current source is a flat line, and a solar cell is a diode curve shifted down."
+ }
+}

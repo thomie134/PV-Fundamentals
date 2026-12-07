@@ -13,7 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import katex from 'katex';
 import { annotate, buildSymbolIndex } from '../src/lib/latexSymbols';
-import type { FoundationMeta, GlossaryEntry, Question, SymbolContext, SymbolsFile, WeekMeta, WorkedExample, FormulaEntry, Misconception } from '../src/lib/types';
+import type { BeginnerFile, FoundationMeta, GlossaryEntry, Question, SymbolContext, SymbolsFile, WeekMeta, WorkedExample, FormulaEntry, Misconception } from '../src/lib/types';
 
 const root = path.resolve(import.meta.dirname, '..');
 const content = path.join(root, 'content');
@@ -95,6 +95,34 @@ function checkMdx(file: string, contextFor: (offset: number) => SymbolContext) {
   const noDisplay = stripped.replace(/\$\$[\s\S]+?\$\$/g, (s) => ' '.repeat(s.length));
   for (const m of noDisplay.matchAll(/\$([^$\n]+)\$/g)) checkTex(m[1], contextFor(m.index ?? 0), where);
   for (const m of src.matchAll(/<F\s+t="([^"]+)"/g)) checkTex(m[1], contextFor(m.index ?? 0), where);
+}
+
+
+/* ---------- Beginner layer (beginner.json) ---------- */
+function checkBeginnerText(t: { gist: string; analogy?: string; remember?: string }, ctx: SymbolContext, where: string) {
+  if (!t.gist?.trim()) warn(`${where}: beginner text has no gist`);
+  [t.gist ?? '', t.analogy ?? '', t.remember ?? ''].forEach((x) => checkRich(x, ctx, where));
+}
+function checkBeginnerWeek(d: string, dir: string, conceptCtx: Map<string, SymbolContext>, diagramIds: string[], formulas: FormulaEntry[]) {
+  const p = path.join(dir, 'beginner.json');
+  if (!fs.existsSync(p)) return warn(`${d}: missing beginner.json (beginner-mode texts)`);
+  const b = json<BeginnerFile>(p);
+  for (const [id, t] of Object.entries(b.concepts ?? {})) {
+    if (!conceptCtx.has(id)) warn(`${d}/beginner: unknown concept "${id}"`);
+    checkBeginnerText(t, conceptCtx.get(id) ?? 'general', `${d}/beginner ${id}`);
+  }
+  for (const id of conceptCtx.keys()) if (!b.concepts?.[id]) warn(`${d}/beginner: concept "${id}" has no plain-words text`);
+  for (const [id, t] of Object.entries(b.diagrams ?? {})) {
+    if (!diagramIds.includes(id)) warn(`${d}/beginner: unknown diagram "${id}"`);
+    checkRich(t, 'general', `${d}/beginner diagram ${id}`);
+  }
+  for (const id of diagramIds) if (!b.diagrams?.[id]) warn(`${d}/beginner: diagram "${id}" has no "What am I looking at?" text`);
+  const fctx = new Map(formulas.map((f) => [f.id, f.context]));
+  for (const [id, t] of Object.entries(b.formulas ?? {})) {
+    if (!fctx.has(id)) warn(`${d}/beginner: unknown formula "${id}"`);
+    checkRich(t, fctx.get(id) ?? 'general', `${d}/beginner formula ${id}`);
+  }
+  for (const id of fctx.keys()) if (!b.formulas?.[id]) warn(`${d}/beginner: formula "${id}" has no "In words" text`);
 }
 
 /* ---------- Weeks ---------- */
@@ -192,6 +220,8 @@ for (const d of weekDirs) {
       if (f.concept && !conceptCtx.has(f.concept)) warn(`${d}/formulas: ${f.id} links unknown concept "${f.concept}"`);
     }
 
+  checkBeginnerWeek(d, dir, conceptCtx, (meta.diagrams ?? []).map((x) => x.id), fs.existsSync(fPath) ? json<FormulaEntry[]>(fPath) : []);
+
   // Diagram source: formulas passed as tex: '...' and <Term id="..."> in labels.
   const dgDir = path.join(dir, 'diagrams');
   if (fs.existsSync(dgDir))
@@ -216,6 +246,19 @@ for (const f of foundationDirs) {
     if (q.type === 'numeric' && !verifyKeys.has(q.id)) warn(`foundations/${f}: numeric check ${q.id} has no verifier`);
     texts.forEach((t) => checkRich(t, meta.context ?? 'math', `foundations/${f} ${q.id}`));
   }
+  const bp = path.join(dir, 'beginner.json');
+  if (!fs.existsSync(bp)) warn(`foundations/${f}: missing beginner.json (beginner-mode texts)`);
+  else {
+    const b = json<BeginnerFile>(bp);
+    if (b.lesson) checkBeginnerText(b.lesson, meta.context ?? 'math', `foundations/${f}/beginner`);
+    else warn(`foundations/${f}/beginner: no lesson text`);
+    const dIds = ((meta as FoundationMeta & { diagrams?: { id: string }[] }).diagrams ?? []).map((x) => x.id);
+    for (const id of dIds) if (!b.diagrams?.[id]) warn(`foundations/${f}/beginner: diagram "${id}" has no "What am I looking at?" text`);
+    for (const [id, t] of Object.entries(b.diagrams ?? {})) {
+      if (!dIds.includes(id)) warn(`foundations/${f}/beginner: unknown diagram "${id}"`);
+      checkRich(t, meta.context ?? 'math', `foundations/${f}/beginner diagram ${id}`);
+    }
+  }
   const lesson = path.join(dir, 'lesson.mdx');
   if (fs.existsSync(lesson)) {
     const src = read(lesson);
@@ -229,6 +272,8 @@ for (const f of foundationDirs) {
     });
   } else warn(`foundations/${f}: missing lesson.mdx`);
 }
+
+for (const g of glossary) if (!g.simple?.trim()) warn(`glossary: "${g.id}" has no beginner "simple" text`);
 
 /* ---------- Report ---------- */
 const strict = process.argv.includes('--strict');

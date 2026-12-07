@@ -24,7 +24,8 @@
         1
       ],
       "foundation": "units",
-      "taughtIn": "week-01#energy-power"
+      "taughtIn": "week-01#energy-power",
+      "simple": "What makes things happen: heating, moving, lighting up. It never disappears, it only changes form."
     },
     {
       "id": "work",
@@ -48,7 +49,8 @@
         1
       ],
       "foundation": "units",
-      "taughtIn": "week-01#energy-power"
+      "taughtIn": "week-01#energy-power",
+      "simple": "Energy you put in by pushing something over a distance. Push harder or further and you do more work."
     },
     {
       "id": "power",
@@ -74,7 +76,8 @@
         5
       ],
       "foundation": "units",
-      "taughtIn": "week-01#energy-power"
+      "taughtIn": "week-01#energy-power",
+      "simple": "How fast energy is used or delivered. A 100 W lamp uses 100 joules every second."
     },
     {
       "id": "joule",
@@ -97,7 +100,8 @@
       "weeks": [
         1
       ],
-      "foundation": "units"
+      "foundation": "units",
+      "simple": "The basic unit of energy. Lifting an apple 1 metre costs about 1 joule."
     },
     {
       "id": "watt",
@@ -121,7 +125,8 @@
       "weeks": [
         1
       ],
-      "foundation": "units"
+      "foundation": "units",
+      "simple": "The unit of power: one joule every second."
     },
     {
       "id": "kilowatt-hour",
@@ -144,7 +149,8 @@
       "weeks": [
         1
       ],
-      "foundation": "units"
+      "foundation": "units",
+      "simple": "The energy unit on your electricity bill: running a 1000 W heater for one hour."
     },
     {
       "id": "electron-volt",
@@ -171,7 +177,8 @@
         1,
         2
       ],
-      "foundation": "units"
+      "foundation": "units",
+      "simple": "A tiny energy unit that fits the size of single electrons and photons. One visible photon has about 2 eV."
     },
     {
       "id": "si-prefixes",
@@ -199,7 +206,8 @@
         2,
         3
       ],
-      "foundation": "units"
+      "foundation": "units",
+      "simple": "Short letters for powers of ten: milli = a thousandth, micro = a millionth, kilo = a thousand, mega = a million."
     },
     {
       "id": "scientific-notation",
@@ -222,7 +230,8 @@
         2,
         3
       ],
-      "foundation": "units"
+      "foundation": "units",
+      "simple": "A short way to write huge or tiny numbers: 4.2 × 10²¹ means 4.2 with 21 zeros' worth of size."
     },
     {
       "id": "conservation-of-energy",
@@ -242,7 +251,8 @@
       "weeks": [
         1
       ],
-      "taughtIn": "week-01#energy-power"
+      "taughtIn": "week-01#energy-power",
+      "simple": "Energy can't be made or destroyed, only moved around or changed into another form."
     },
     {
       "id": "energy-flow",
@@ -263,7 +273,8 @@
       "weeks": [
         1
       ],
-      "taughtIn": "week-01#energy-power"
+      "taughtIn": "week-01#energy-power",
+      "simple": "You can only get useful work from energy flowing from 'high' to 'low', like water running downhill through a water wheel."
     },
     {
       "id": "electromagnetic-wave",
@@ -289,7 +300,8 @@
         1
       ],
       "foundation": "waves-photons",
-      "taughtIn": "week-01#photons"
+      "taughtIn": "week-01#photons",
+      "simple": "A travelling ripple of electric and magnetic fields. Light, radio, Wi-Fi and X-rays are all this, just with different wavelengths."
     },
     {
       "id": "wavelength",
@@ -315,7 +327,8 @@
         1
       ],
       "foundation": "waves-photons",
-      "taughtIn": "week-01#photons"
+      "taughtIn": "week-01#photons",
+      "simple": "The distance from one wave crest to the next. For light it sets the colour."
     },
     {
       "id": "frequency",
@@ -337,7 +350,8 @@
       "weeks": [
         1
       ],
-      "foundation": "waves-photons"
+      "foundation": "waves-photons",
+      "simple": "How many wave crests pass by every second."
     },
     {
       "id": "speed-of-light",
@@ -360,7 +374,8 @@
       "weeks": [
         1
       ],
-      "foundation": "waves-photons"
+      "foundation": "waves-photons",
+      "simple": "How fast light travels: 300,000 km every second in empty space, slower inside glass or silicon."
     },
     {
       "id": "photon",
@@ -385,7 +400,8 @@
         1
       ],
       "foundation": "waves-photons",
-      "taughtIn": "week-01#photons"
+      "taughtIn": "week-01#photons",
+      "simple": "A tiny packet of light energy. Light is absorbed one packet at a time."
     },
     {
       "id": "photon-energy",
@@ -413,7 +429,8 @@
         1
       ],
       "foundation": "waves-photons",
-      "taughtIn": "week-01#photons"
+      "taughtIn": "week-01#photons",
+      "simple": "How much energy one light packet carries. Blue packets carry more than red ones."
     },
     {
       "id": "planck-constant",
@@ -436,7 +453,8 @@
       "weeks": [
         1
       ],
-      "foundation": "waves-photons"
+      "foundation": "waves-photons",
+      "simple": "A fixed number of nature that converts a light wave's frequency into the energy of one photon."
     },
     {
       "id": "electromagnetic-spectrum",
@@ -457,7 +475,8 @@
       "weeks": [
         1
       ],
-      "taughtIn": "week-01#photons"
+      "taughtIn": "week-01#photons",
+      "simple": "All types of light lined up by wavelength: from gamma rays and X-rays, through visible colours, to infrared and radio."
     },
     {
       "id": "wave-particle-duality",
@@ -477,7 +496,8 @@
       "weeks": [
         1
       ],
-      "taughtIn": "week-01#photons"
+      "taughtIn": "week-01#photons",
+      "simple": "Light sometimes acts like a wave and sometimes like a stream of particles (photons); both pictures are true."
     },
     {
       "id": "amplitude",
@@ -498,7 +518,8 @@
       "weeks": [
         1
       ],
-      "foundation": "waves-photons"
+      "foundation": "waves-photons",
+      "simple": "How tall a wave is. Taller light waves carry more power (power goes with the height squared)."
     },
     {
       "id": "polarisation",
@@ -524,7 +545,8 @@
       "weeks": [
         1
       ],
-      "taughtIn": "week-01#refraction-reflection"
+      "taughtIn": "week-01#refraction-reflection",
+      "simple": "The direction in which a light wave wiggles. Sunlight wiggles in all directions mixed together."
     },
     {
       "id": "thermal-radiation",
@@ -545,7 +567,8 @@
       "weeks": [
         1
       ],
-      "taughtIn": "week-01#blackbody"
+      "taughtIn": "week-01#blackbody",
+      "simple": "The glow every warm object gives off. You glow too, in infrared."
     },
     {
       "id": "blackbody",
@@ -568,7 +591,8 @@
       "weeks": [
         1
       ],
-      "taughtIn": "week-01#blackbody"
+      "taughtIn": "week-01#blackbody",
+      "simple": "A perfect absorber whose glow depends only on its temperature. The Sun behaves roughly like one."
     },
     {
       "id": "planck-law",
@@ -593,7 +617,8 @@
       "weeks": [
         1
       ],
-      "taughtIn": "week-01#blackbody"
+      "taughtIn": "week-01#blackbody",
+      "simple": "The formula that gives the shape of a hot object's glow at every wavelength."
     },
     {
       "id": "wien-law",
@@ -619,7 +644,8 @@
       "weeks": [
         1
       ],
-      "taughtIn": "week-01#blackbody"
+      "taughtIn": "week-01#blackbody",
+      "simple": "Hotter objects glow at shorter (bluer) wavelengths. Peak wavelength × temperature is a fixed number."
     },
     {
       "id": "stefan-boltzmann-law",
@@ -644,7 +670,8 @@
       "weeks": [
         1
       ],
-      "taughtIn": "week-01#blackbody"
+      "taughtIn": "week-01#blackbody",
+      "simple": "Total glow grows with temperature to the power 4: twice as hot glows 16 times more."
     },
     {
       "id": "spectral-irradiance",
@@ -673,7 +700,8 @@
         1
       ],
       "foundation": "integrals",
-      "taughtIn": "week-01#solar-spectrum"
+      "taughtIn": "week-01#solar-spectrum",
+      "simple": "How much light power arrives at one particular wavelength (the height of the spectrum curve)."
     },
     {
       "id": "irradiance",
@@ -701,7 +729,8 @@
         5
       ],
       "foundation": "integrals",
-      "taughtIn": "week-01#solar-spectrum"
+      "taughtIn": "week-01#solar-spectrum",
+      "simple": "How much light power lands on each square metre. Bright sunshine: about 1000 W per m²."
     },
     {
       "id": "irradiation",
@@ -725,7 +754,8 @@
       "weeks": [
         1
       ],
-      "taughtIn": "week-01#solar-spectrum"
+      "taughtIn": "week-01#solar-spectrum",
+      "simple": "The total solar energy collected per square metre over a day or a year."
     },
     {
       "id": "photon-flux",
@@ -753,7 +783,8 @@
         1,
         5
       ],
-      "taughtIn": "week-01#solar-spectrum"
+      "taughtIn": "week-01#solar-spectrum",
+      "simple": "How many photons hit each square metre every second."
     },
     {
       "id": "spectral-photon-flux",
@@ -776,7 +807,8 @@
       "weeks": [
         1
       ],
-      "taughtIn": "week-01#solar-spectrum"
+      "taughtIn": "week-01#solar-spectrum",
+      "simple": "How many photons per second arrive at one particular wavelength."
     },
     {
       "id": "solar-spectrum",
@@ -804,7 +836,8 @@
       "weeks": [
         1
       ],
-      "taughtIn": "week-01#solar-spectrum"
+      "taughtIn": "week-01#solar-spectrum",
+      "simple": "Sunlight split up by wavelength: how much of each colour (and infrared and UV) arrives."
     },
     {
       "id": "air-mass",
@@ -828,7 +861,8 @@
         1
       ],
       "foundation": "trigonometry",
-      "taughtIn": "week-01#solar-spectrum"
+      "taughtIn": "week-01#solar-spectrum",
+      "simple": "How much atmosphere sunlight has to pass through. Sun straight overhead = 1; lower Sun = more air."
     },
     {
       "id": "standard-test-conditions",
@@ -849,7 +883,8 @@
         1,
         5
       ],
-      "taughtIn": "week-01#solar-spectrum"
+      "taughtIn": "week-01#solar-spectrum",
+      "simple": "The agreed 'test weather' for rating solar panels: 1000 W/m² of standard sunlight at 25 °C."
     },
     {
       "id": "watt-peak",
@@ -871,7 +906,8 @@
         1,
         5
       ],
-      "taughtIn": "week-01#solar-spectrum"
+      "taughtIn": "week-01#solar-spectrum",
+      "simple": "The power a solar panel gives under the standard test conditions: its 'label' power."
     },
     {
       "id": "equivalent-sun-hours",
@@ -892,7 +928,8 @@
       "weeks": [
         1
       ],
-      "taughtIn": "week-01#solar-spectrum"
+      "taughtIn": "week-01#solar-spectrum",
+      "simple": "A year's sunlight expressed as hours of full 1000 W/m² sunshine."
     },
     {
       "id": "solar-constant",
@@ -912,7 +949,8 @@
       "weeks": [
         1
       ],
-      "taughtIn": "week-01#solar-spectrum"
+      "taughtIn": "week-01#solar-spectrum",
+      "simple": "How much sunlight power arrives per m² just outside Earth's atmosphere: about 1361 W."
     },
     {
       "id": "refractive-index",
@@ -938,7 +976,8 @@
       "weeks": [
         1
       ],
-      "taughtIn": "week-01#refraction-reflection"
+      "taughtIn": "week-01#refraction-reflection",
+      "simple": "How much a material slows light down. Higher number = slower light, more bending and more reflection."
     },
     {
       "id": "surface-normal",
@@ -958,7 +997,8 @@
       "weeks": [
         1
       ],
-      "foundation": "trigonometry"
+      "foundation": "trigonometry",
+      "simple": "An imaginary line standing straight up from a surface. Optics measures all angles from this line."
     },
     {
       "id": "angle-of-incidence",
@@ -986,7 +1026,8 @@
         1
       ],
       "foundation": "trigonometry",
-      "taughtIn": "week-01#refraction-reflection"
+      "taughtIn": "week-01#refraction-reflection",
+      "simple": "The angle between an incoming light ray and the line standing straight up from the surface."
     },
     {
       "id": "snells-law",
@@ -1013,7 +1054,8 @@
         1
       ],
       "foundation": "trigonometry",
-      "taughtIn": "week-01#refraction-reflection"
+      "taughtIn": "week-01#refraction-reflection",
+      "simple": "The rule for how much light bends when it enters another material."
     },
     {
       "id": "fresnel-equations",
@@ -1037,7 +1079,8 @@
       "weeks": [
         1
       ],
-      "taughtIn": "week-01#refraction-reflection"
+      "taughtIn": "week-01#refraction-reflection",
+      "simple": "The formulas that tell how much light bounces back at a surface, for any angle."
     },
     {
       "id": "reflectance",
@@ -1064,7 +1107,8 @@
       "weeks": [
         1
       ],
-      "taughtIn": "week-01#refraction-reflection"
+      "taughtIn": "week-01#refraction-reflection",
+      "simple": "The fraction of light that bounces back. Bare silicon: about 30 %."
     },
     {
       "id": "critical-angle",
@@ -1089,7 +1133,8 @@
         1
       ],
       "foundation": "trigonometry",
-      "taughtIn": "week-01#refraction-reflection"
+      "taughtIn": "week-01#refraction-reflection",
+      "simple": "Inside a dense material, light hitting the surface at a shallower angle than this can't get out at all."
     },
     {
       "id": "total-internal-reflection",
@@ -1110,7 +1155,8 @@
       "weeks": [
         1
       ],
-      "taughtIn": "week-01#refraction-reflection"
+      "taughtIn": "week-01#refraction-reflection",
+      "simple": "Light trapped inside a dense material because it hits the surface too shallowly to escape. Used to keep light inside a cell."
     },
     {
       "id": "anti-reflective-coating",
@@ -1137,7 +1183,8 @@
       "weeks": [
         1
       ],
-      "taughtIn": "week-01#anti-reflection"
+      "taughtIn": "week-01#anti-reflection",
+      "simple": "A very thin see-through layer on top of the cell that makes it reflect much less light (it's why cells look dark blue)."
     },
     {
       "id": "interference",
@@ -1160,7 +1207,8 @@
         1
       ],
       "foundation": "waves-photons",
-      "taughtIn": "week-01#anti-reflection"
+      "taughtIn": "week-01#anti-reflection",
+      "simple": "When two waves overlap they can add up (stronger) or cancel each other out (weaker)."
     },
     {
       "id": "quarter-wave-thickness",
@@ -1184,7 +1232,8 @@
       "weeks": [
         1
       ],
-      "taughtIn": "week-01#anti-reflection"
+      "taughtIn": "week-01#anti-reflection",
+      "simple": "The coating thickness at which reflections from its top and bottom cancel each other."
     },
     {
       "id": "surface-texture",
@@ -1207,7 +1256,8 @@
       "weeks": [
         1
       ],
-      "taughtIn": "week-01#anti-reflection"
+      "taughtIn": "week-01#anti-reflection",
+      "simple": "Tiny pyramids etched into the cell surface, so reflected light hits another pyramid and gets a second chance to enter."
     },
     {
       "id": "light-trapping",
@@ -1228,7 +1278,8 @@
       "weeks": [
         1
       ],
-      "taughtIn": "week-01#absorption"
+      "taughtIn": "week-01#absorption",
+      "simple": "Tricks to keep light bouncing around inside the cell until it's absorbed."
     },
     {
       "id": "complex-refractive-index",
@@ -1254,7 +1305,8 @@
         1
       ],
       "foundation": "complex-numbers",
-      "taughtIn": "week-01#absorption"
+      "taughtIn": "week-01#absorption",
+      "simple": "Two numbers that together describe a material for light: how much it slows light, and how much it absorbs."
     },
     {
       "id": "extinction-coefficient",
@@ -1277,7 +1329,8 @@
       "weeks": [
         1
       ],
-      "taughtIn": "week-01#absorption"
+      "taughtIn": "week-01#absorption",
+      "simple": "The number that says how strongly a material absorbs light."
     },
     {
       "id": "absorption-coefficient",
@@ -1305,7 +1358,8 @@
         2
       ],
       "foundation": "exp-log",
-      "taughtIn": "week-01#absorption"
+      "taughtIn": "week-01#absorption",
+      "simple": "How quickly light gets swallowed as it goes deeper. Big number = absorbed close to the surface."
     },
     {
       "id": "lambert-beer",
@@ -1333,7 +1387,8 @@
         2
       ],
       "foundation": "exp-log",
-      "taughtIn": "week-01#absorption"
+      "taughtIn": "week-01#absorption",
+      "simple": "Light fades by the same fraction for every bit of depth it travels into a material."
     },
     {
       "id": "absorptance",
@@ -1357,7 +1412,8 @@
         1
       ],
       "foundation": "exp-log",
-      "taughtIn": "week-01#absorption"
+      "taughtIn": "week-01#absorption",
+      "simple": "The fraction of light that gets absorbed in a layer."
     },
     {
       "id": "penetration-depth",
@@ -1381,7 +1437,8 @@
         1
       ],
       "foundation": "exp-log",
-      "taughtIn": "week-01#absorption"
+      "taughtIn": "week-01#absorption",
+      "simple": "How deep light gets before only about a third (37 %) is left."
     },
     {
       "id": "parasitic-absorption",
@@ -1400,7 +1457,8 @@
       "weeks": [
         1
       ],
-      "taughtIn": "week-01#refraction-reflection"
+      "taughtIn": "week-01#refraction-reflection",
+      "simple": "Light absorbed in the wrong place (glass, coating, metal) where it can't make electricity."
     },
     {
       "id": "solar-cell",
@@ -1425,7 +1483,8 @@
         1,
         5
       ],
-      "taughtIn": "week-01#energy-power"
+      "taughtIn": "week-01#energy-power",
+      "simple": "A device that turns light directly into electricity."
     },
     {
       "id": "photovoltaic-effect",
@@ -1449,7 +1508,8 @@
         2,
         3
       ],
-      "taughtIn": "week-01#energy-power"
+      "taughtIn": "week-01#energy-power",
+      "simple": "Light making electricity directly: a photon frees an electron, and the cell pushes it out through a wire."
     },
     {
       "id": "semiconductor",
@@ -1471,7 +1531,8 @@
         1,
         2
       ],
-      "taughtIn": "week-02#si-crystal"
+      "taughtIn": "week-02#si-crystal",
+      "simple": "A material in between a conductor and an insulator, whose conductivity we can tune by adding impurities."
     },
     {
       "id": "bandgap",
@@ -1502,7 +1563,8 @@
         2,
         3
       ],
-      "taughtIn": "week-01#solar-spectrum"
+      "taughtIn": "week-01#solar-spectrum",
+      "simple": "The minimum energy needed to free an electron. Photons with less energy can't be used by the cell."
     },
     {
       "id": "electron-hole-pair",
@@ -1527,7 +1589,8 @@
         1,
         2,
         3
-      ]
+      ],
+      "simple": "A freed electron plus the empty spot (hole) it leaves behind. Light always makes them together."
     },
     {
       "id": "thermalisation",
@@ -1549,7 +1612,8 @@
         1,
         3,
         6
-      ]
+      ],
+      "simple": "Extra photon energy (above the bandgap) is lost as heat almost instantly."
     },
     {
       "id": "photocurrent-density",
@@ -1577,7 +1641,8 @@
         1,
         5
       ],
-      "taughtIn": "week-01#solar-spectrum"
+      "taughtIn": "week-01#solar-spectrum",
+      "simple": "The electric current that light produces per area of cell."
     },
     {
       "id": "short-circuit-current",
@@ -1602,7 +1667,8 @@
         1,
         5
       ],
-      "taughtIn": "week-05#illuminated-jv"
+      "taughtIn": "week-05#illuminated-jv",
+      "simple": "The current the cell gives when you connect its two ends directly with a wire: the most current it can give."
     },
     {
       "id": "open-circuit-voltage",
@@ -1627,7 +1693,8 @@
         5
       ],
       "taughtIn": "week-05#illuminated-jv",
-      "example": "Instruction 5 Q2: $J_{ph} = 37$ mA/cm², $J_0 = 8.46 \\times 10^{-14}$ A/cm² → $V_{oc} = 0.693$ V."
+      "example": "Instruction 5 Q2: $J_{ph} = 37$ mA/cm², $J_0 = 8.46 \\times 10^{-14}$ A/cm² → $V_{oc} = 0.693$ V.",
+      "simple": "The voltage of the cell when nothing is connected: the highest voltage it can give."
     },
     {
       "id": "fill-factor",
@@ -1650,7 +1717,8 @@
         1,
         5
       ],
-      "taughtIn": "week-05#illuminated-jv"
+      "taughtIn": "week-05#illuminated-jv",
+      "simple": "How 'square' the cell's current–voltage curve is. Closer to 1 is better; good cells are about 0.8."
     },
     {
       "id": "efficiency",
@@ -1675,7 +1743,8 @@
         1,
         5
       ],
-      "taughtIn": "week-05#illuminated-jv"
+      "taughtIn": "week-05#illuminated-jv",
+      "simple": "The fraction of sunlight power the cell turns into electrical power. Good silicon cells: about 20–25 %."
     },
     {
       "id": "exponential-function",
@@ -1702,7 +1771,8 @@
         2,
         3
       ],
-      "foundation": "exp-log"
+      "foundation": "exp-log",
+      "simple": "Growth or decay by the same percentage every step, like compound interest."
     },
     {
       "id": "natural-logarithm",
@@ -1727,7 +1797,8 @@
         2,
         3
       ],
-      "foundation": "exp-log"
+      "foundation": "exp-log",
+      "simple": "The 'undo' of the exponential: it tells you how many steps of growth got you to a number."
     },
     {
       "id": "log-scale",
@@ -1751,7 +1822,8 @@
         1,
         2
       ],
-      "foundation": "exp-log"
+      "foundation": "exp-log",
+      "simple": "An axis where each step is 10 times bigger, so you can show tiny and huge numbers in one graph."
     },
     {
       "id": "sine-cosine",
@@ -1780,7 +1852,8 @@
       "weeks": [
         1
       ],
-      "foundation": "trigonometry"
+      "foundation": "trigonometry",
+      "simple": "Functions that turn an angle into a number between −1 and 1 (height and width of a ladder at that angle)."
     },
     {
       "id": "radian",
@@ -1801,7 +1874,8 @@
       "weeks": [
         1
       ],
-      "foundation": "trigonometry"
+      "foundation": "trigonometry",
+      "simple": "Another way to measure angles: a full circle is about 6.28 radians instead of 360 degrees."
     },
     {
       "id": "integral",
@@ -1826,7 +1900,8 @@
         1,
         5
       ],
-      "foundation": "integrals"
+      "foundation": "integrals",
+      "simple": "Adding up lots of thin slices: the area under a curve."
     },
     {
       "id": "complex-number",
@@ -1848,7 +1923,8 @@
       "weeks": [
         1
       ],
-      "foundation": "complex-numbers"
+      "foundation": "complex-numbers",
+      "simple": "Two numbers packed into one (a real part and an imaginary part)."
     },
     {
       "id": "elementary-charge",
@@ -1874,7 +1950,8 @@
         2,
         3
       ],
-      "foundation": "units"
+      "foundation": "units",
+      "simple": "The electric charge of a single electron (negative) or proton (positive)."
     },
     {
       "id": "current-density",
@@ -1897,7 +1974,8 @@
         3,
         5
       ],
-      "foundation": "units"
+      "foundation": "units",
+      "simple": "Current per area, so big and small cells can be compared fairly."
     },
     {
       "id": "kelvin",
@@ -1922,7 +2000,8 @@
         1,
         2
       ],
-      "foundation": "units"
+      "foundation": "units",
+      "simple": "Temperature counted from absolute zero: add 273 to the °C value. Physics formulas always use kelvin."
     },
     {
       "id": "boltzmann-constant",
@@ -1946,7 +2025,8 @@
         2,
         3
       ],
-      "foundation": "units"
+      "foundation": "units",
+      "simple": "Converts temperature into the typical jiggling energy of particles: about 0.026 eV at room temperature."
     },
     {
       "id": "electric-field",
@@ -1970,7 +2050,8 @@
         1,
         3,
         4
-      ]
+      ],
+      "simple": "The push that charges feel at a certain place. A voltage across a distance creates one."
     },
     {
       "id": "atomic-number",
@@ -1987,7 +2068,8 @@
       "weeks": [
         2
       ],
-      "foundation": "atoms-electrons"
+      "foundation": "atoms-electrons",
+      "simple": "How many protons (and electrons) an atom has. It decides which element it is."
     },
     {
       "id": "valence-electron",
@@ -2009,7 +2091,8 @@
       "weeks": [
         2
       ],
-      "foundation": "atoms-electrons"
+      "foundation": "atoms-electrons",
+      "simple": "An electron in the outer shell of an atom: the ones that make bonds."
     },
     {
       "id": "covalent-bond",
@@ -2030,7 +2113,8 @@
       "weeks": [
         2
       ],
-      "foundation": "atoms-electrons"
+      "foundation": "atoms-electrons",
+      "simple": "Two atoms holding hands by sharing a pair of electrons."
     },
     {
       "id": "conductivity",
@@ -2053,7 +2137,8 @@
       ],
       "symbol": "\\sigma",
       "unit": "Ω⁻¹ cm⁻¹ (S/cm)",
-      "taughtIn": "week-02#si-crystal"
+      "taughtIn": "week-02#si-crystal",
+      "simple": "How easily a material lets current flow."
     },
     {
       "id": "monocrystalline",
@@ -2077,7 +2162,8 @@
       "weeks": [
         2
       ],
-      "taughtIn": "week-02#si-crystal"
+      "taughtIn": "week-02#si-crystal",
+      "simple": "Silicon that is one perfect, unbroken crystal: the best quality."
     },
     {
       "id": "polycrystalline",
@@ -2097,7 +2183,8 @@
       "weeks": [
         2
       ],
-      "taughtIn": "week-02#si-crystal"
+      "taughtIn": "week-02#si-crystal",
+      "simple": "Silicon made of many small crystals stuck together, with boundaries between them."
     },
     {
       "id": "amorphous",
@@ -2116,7 +2203,8 @@
       "topic": "semiconductors",
       "weeks": [
         2
-      ]
+      ],
+      "simple": "Silicon with no regular pattern: the atoms are arranged messily, like glass."
     },
     {
       "id": "unit-cell",
@@ -2137,7 +2225,8 @@
         2
       ],
       "example": "Atoms per cm³: $8/(5.43 \\times 10^{-8}\\,\\mathrm{cm})^3 = 5.0 \\times 10^{22}$ cm⁻³.",
-      "taughtIn": "week-02#si-crystal"
+      "taughtIn": "week-02#si-crystal",
+      "simple": "The smallest building block of a crystal; stack copies of it to build the whole crystal."
     },
     {
       "id": "lattice-constant",
@@ -2155,7 +2244,8 @@
       ],
       "symbol": "a",
       "unit": "m",
-      "taughtIn": "week-02#si-crystal"
+      "taughtIn": "week-02#si-crystal",
+      "simple": "The size of the crystal's building block. For silicon about half a nanometre."
     },
     {
       "id": "free-electron",
@@ -2178,7 +2268,8 @@
         2,
         3
       ],
-      "taughtIn": "week-02#electrons-holes"
+      "taughtIn": "week-02#electrons-holes",
+      "simple": "An electron that has broken out of its bond and can move around to carry current."
     },
     {
       "id": "hole",
@@ -2200,7 +2291,8 @@
         2,
         3
       ],
-      "taughtIn": "week-02#electrons-holes"
+      "taughtIn": "week-02#electrons-holes",
+      "simple": "The empty spot left by a missing electron. It moves around like a positive charge."
     },
     {
       "id": "conduction-band",
@@ -2226,7 +2318,8 @@
       ],
       "symbol": "E_C",
       "unit": "eV",
-      "taughtIn": "week-02#energy-bands"
+      "taughtIn": "week-02#energy-bands",
+      "simple": "The energy 'upper floor' where freed electrons can move around."
     },
     {
       "id": "valence-band",
@@ -2252,7 +2345,8 @@
       ],
       "symbol": "E_V",
       "unit": "eV",
-      "taughtIn": "week-02#energy-bands"
+      "taughtIn": "week-02#energy-bands",
+      "simple": "The energy 'lower floor' where electrons sit in their bonds."
     },
     {
       "id": "direct-bandgap",
@@ -2274,7 +2368,8 @@
         2,
         3
       ],
-      "taughtIn": "week-02#energy-bands"
+      "taughtIn": "week-02#energy-bands",
+      "simple": "A material where a photon alone can lift an electron across the gap, so light is absorbed easily."
     },
     {
       "id": "indirect-bandgap",
@@ -2296,7 +2391,8 @@
         2,
         3
       ],
-      "taughtIn": "week-02#energy-bands"
+      "taughtIn": "week-02#energy-bands",
+      "simple": "A material (like silicon) where an electron needs a photon plus a little kick from the vibrating crystal to cross the gap, so it absorbs light more weakly."
     },
     {
       "id": "phonon",
@@ -2315,7 +2411,8 @@
       "weeks": [
         2,
         3
-      ]
+      ],
+      "simple": "A little packet of vibration of the crystal: the atoms shaking."
     },
     {
       "id": "thermal-equilibrium",
@@ -2337,7 +2434,8 @@
         3,
         4
       ],
-      "taughtIn": "week-02#carrier-statistics"
+      "taughtIn": "week-02#carrier-statistics",
+      "simple": "The resting state: no light, no battery, nothing changing."
     },
     {
       "id": "density-of-states",
@@ -2361,7 +2459,8 @@
       ],
       "symbol": "g(E)",
       "unit": "cm⁻³ eV⁻¹",
-      "taughtIn": "week-02#carrier-statistics"
+      "taughtIn": "week-02#carrier-statistics",
+      "simple": "How many 'places' for electrons exist at each energy."
     },
     {
       "id": "fermi-dirac",
@@ -2386,7 +2485,8 @@
         3
       ],
       "symbol": "f(E)",
-      "taughtIn": "week-02#carrier-statistics"
+      "taughtIn": "week-02#carrier-statistics",
+      "simple": "The rule that gives the chance that a place at a certain energy is taken by an electron."
     },
     {
       "id": "fermi-level",
@@ -2412,7 +2512,8 @@
       ],
       "symbol": "E_F",
       "unit": "eV",
-      "taughtIn": "week-02#carrier-statistics"
+      "taughtIn": "week-02#carrier-statistics",
+      "simple": "The energy where a place has a 50 % chance of being filled. Think of it as the electrons' 'water level'."
     },
     {
       "id": "boltzmann-approximation",
@@ -2435,7 +2536,8 @@
         4,
         5
       ],
-      "taughtIn": "week-02#carrier-statistics"
+      "taughtIn": "week-02#carrier-statistics",
+      "simple": "A simpler version of the Fermi–Dirac rule that works well when the energy is far above the Fermi level."
     },
     {
       "id": "thermal-energy",
@@ -2460,7 +2562,8 @@
       ],
       "symbol": "k_BT",
       "unit": "eV or J",
-      "example": "$k_BT = 1.381 \\times 10^{-23} \\times 300 / 1.602 \\times 10^{-19} = 0.0259$ eV."
+      "example": "$k_BT = 1.381 \\times 10^{-23} \\times 300 / 1.602 \\times 10^{-19} = 0.0259$ eV.",
+      "simple": "The typical jiggling energy of particles because of temperature: about 0.026 eV at room temperature."
     },
     {
       "id": "effective-density-of-states",
@@ -2485,7 +2588,8 @@
       ],
       "symbol": "N_C, N_V",
       "unit": "cm⁻³",
-      "taughtIn": "week-02#carrier-density"
+      "taughtIn": "week-02#carrier-density",
+      "simple": "A fixed number per material that summarises how many places there are near the band edge."
     },
     {
       "id": "intrinsic-semiconductor",
@@ -2507,7 +2611,8 @@
         2,
         3
       ],
-      "taughtIn": "week-02#electrons-holes"
+      "taughtIn": "week-02#electrons-holes",
+      "simple": "Pure, undoped semiconductor: free electrons and holes come only from broken bonds, so there are equally many."
     },
     {
       "id": "intrinsic-carrier-density",
@@ -2535,7 +2640,8 @@
       "symbol": "n_i",
       "unit": "cm⁻³",
       "example": "$\\sqrt{3.22 \\times 10^{19} \\cdot 1.83 \\times 10^{19}}\\,e^{-1.12/(2 \\cdot 0.02585)} = 9.5 \\times 10^9$ cm⁻³.",
-      "taughtIn": "week-02#carrier-density"
+      "taughtIn": "week-02#carrier-density",
+      "simple": "How many free electrons pure silicon has at room temperature: about 10¹⁰ per cm³ (very few!)."
     },
     {
       "id": "intrinsic-fermi-level",
@@ -2559,7 +2665,8 @@
       ],
       "symbol": "E_{Fi}",
       "unit": "eV",
-      "taughtIn": "week-02#carrier-density"
+      "taughtIn": "week-02#carrier-density",
+      "simple": "Where the Fermi level sits in pure silicon: roughly in the middle of the gap."
     },
     {
       "id": "non-degenerate",
@@ -2581,7 +2688,8 @@
         2,
         3
       ],
-      "taughtIn": "week-02#carrier-density"
+      "taughtIn": "week-02#carrier-density",
+      "simple": "Normal, not-too-heavily doped: the simple formulas for electrons and holes work."
     },
     {
       "id": "doping",
@@ -2606,7 +2714,8 @@
         2,
         3
       ],
-      "taughtIn": "week-02#doping"
+      "taughtIn": "week-02#doping",
+      "simple": "Adding a tiny amount of another element to silicon to give it extra electrons or extra holes."
     },
     {
       "id": "donor",
@@ -2633,7 +2742,8 @@
       ],
       "symbol": "N_D",
       "unit": "cm⁻³",
-      "taughtIn": "week-02#doping"
+      "taughtIn": "week-02#doping",
+      "simple": "An added atom (like phosphorus) that gives away a spare electron."
     },
     {
       "id": "acceptor",
@@ -2660,7 +2770,8 @@
       ],
       "symbol": "N_A",
       "unit": "cm⁻³",
-      "taughtIn": "week-02#doping"
+      "taughtIn": "week-02#doping",
+      "simple": "An added atom (like boron) that is one electron short, creating a hole."
     },
     {
       "id": "dopant-level",
@@ -2683,7 +2794,8 @@
       "weeks": [
         2
       ],
-      "symbol": "E_D, E_A"
+      "symbol": "E_D, E_A",
+      "simple": "The energy level a dopant adds, very close to one of the band edges, so it's easily freed."
     },
     {
       "id": "n-type",
@@ -2707,7 +2819,8 @@
         3,
         4
       ],
-      "taughtIn": "week-02#doping"
+      "taughtIn": "week-02#doping",
+      "simple": "Silicon with extra free electrons (negative carriers) thanks to donors."
     },
     {
       "id": "p-type",
@@ -2731,7 +2844,8 @@
         3,
         4
       ],
-      "taughtIn": "week-02#doping"
+      "taughtIn": "week-02#doping",
+      "simple": "Silicon with extra holes (positive carriers) thanks to acceptors."
     },
     {
       "id": "charge-neutrality",
@@ -2752,7 +2866,8 @@
         2,
         3
       ],
-      "taughtIn": "week-02#doping"
+      "taughtIn": "week-02#doping",
+      "simple": "In a normal piece of doped silicon the positive and negative charges exactly balance."
     },
     {
       "id": "law-of-mass-action",
@@ -2776,7 +2891,8 @@
         4
       ],
       "example": "$N_D = 10^{17}$: $p = (9.68 \\times 10^9)^2/10^{17} = 937$ cm⁻³ (instruction 2 Q2e).",
-      "taughtIn": "week-02#doping"
+      "taughtIn": "week-02#doping",
+      "simple": "Electrons × holes is always the same number in the dark: more of one means fewer of the other."
     },
     {
       "id": "majority-carrier",
@@ -2799,7 +2915,8 @@
         3,
         4
       ],
-      "taughtIn": "week-02#doping"
+      "taughtIn": "week-02#doping",
+      "simple": "The type of carrier there is lots of: electrons in n-type, holes in p-type."
     },
     {
       "id": "minority-carrier",
@@ -2822,7 +2939,8 @@
         4,
         5
       ],
-      "taughtIn": "week-02#doping"
+      "taughtIn": "week-02#doping",
+      "simple": "The type of carrier there is very little of: holes in n-type, electrons in p-type. The important ones for solar cells."
     },
     {
       "id": "excess-carriers",
@@ -2849,7 +2967,8 @@
       ],
       "symbol": "\\Delta n",
       "unit": "cm⁻³",
-      "taughtIn": "week-02#quasi-fermi"
+      "taughtIn": "week-02#quasi-fermi",
+      "simple": "The extra electrons and holes on top of the normal amount, for example created by light."
     },
     {
       "id": "quasi-fermi-level",
@@ -2877,7 +2996,8 @@
       ],
       "symbol": "E_{Fn}, E_{Fp}",
       "unit": "eV",
-      "taughtIn": "week-02#quasi-fermi"
+      "taughtIn": "week-02#quasi-fermi",
+      "simple": "Under light, separate 'water levels' for electrons and for holes. Their difference becomes the cell's voltage."
     },
     {
       "id": "mobility",
@@ -2905,7 +3025,8 @@
         3,
         4
       ],
-      "taughtIn": "week-03#drift"
+      "taughtIn": "week-03#drift",
+      "simple": "How easily a carrier moves when pushed by an electric field."
     },
     {
       "id": "derivative",
@@ -2927,7 +3048,8 @@
       "weeks": [
         3
       ],
-      "foundation": "derivatives-odes"
+      "foundation": "derivatives-odes",
+      "simple": "The slope of a curve: how fast something changes."
     },
     {
       "id": "differential-equation",
@@ -2948,7 +3070,8 @@
       "weeks": [
         3
       ],
-      "foundation": "derivatives-odes"
+      "foundation": "derivatives-odes",
+      "simple": "A rule about how something changes; solving it tells you the whole curve."
     },
     {
       "id": "boundary-condition",
@@ -2968,7 +3091,8 @@
         3,
         5
       ],
-      "foundation": "derivatives-odes"
+      "foundation": "derivatives-odes",
+      "simple": "What you know at the edges (like the value at the surface) that pins down the exact solution."
     },
     {
       "id": "drift",
@@ -2991,7 +3115,8 @@
         3,
         4
       ],
-      "taughtIn": "week-03#drift"
+      "taughtIn": "week-03#drift",
+      "simple": "Carriers moving because an electric field pushes them."
     },
     {
       "id": "drift-velocity",
@@ -3013,7 +3138,8 @@
       ],
       "symbol": "v_d",
       "unit": "cm/s",
-      "taughtIn": "week-03#drift"
+      "taughtIn": "week-03#drift",
+      "simple": "The average speed carriers get from being pushed by an electric field."
     },
     {
       "id": "thermal-velocity",
@@ -3036,7 +3162,8 @@
       ],
       "symbol": "v_{th}",
       "unit": "cm/s",
-      "taughtIn": "week-03#drift"
+      "taughtIn": "week-03#drift",
+      "simple": "How fast carriers zip around randomly just from heat: very fast, but in random directions."
     },
     {
       "id": "diffusion",
@@ -3060,7 +3187,8 @@
         4,
         5
       ],
-      "taughtIn": "week-03#diffusion"
+      "taughtIn": "week-03#diffusion",
+      "simple": "Carriers spreading from crowded places to empty places, just from random motion."
     },
     {
       "id": "diffusion-coefficient",
@@ -3086,7 +3214,8 @@
       ],
       "symbol": "D",
       "unit": "cm²/s",
-      "taughtIn": "week-03#diffusion"
+      "taughtIn": "week-03#diffusion",
+      "simple": "How quickly carriers spread out by diffusion."
     },
     {
       "id": "einstein-relation",
@@ -3106,7 +3235,8 @@
         3,
         4
       ],
-      "taughtIn": "week-03#diffusion"
+      "taughtIn": "week-03#diffusion",
+      "simple": "Carriers that move easily in a field also spread easily: diffusion and mobility are linked by a fixed factor."
     },
     {
       "id": "generation",
@@ -3131,7 +3261,8 @@
         4,
         5
       ],
-      "taughtIn": "week-03#generation"
+      "taughtIn": "week-03#generation",
+      "simple": "Creating new electron–hole pairs, by heat or by light."
     },
     {
       "id": "generation-rate",
@@ -3155,7 +3286,8 @@
       ],
       "symbol": "G_L",
       "unit": "cm⁻³ s⁻¹",
-      "taughtIn": "week-03#generation"
+      "taughtIn": "week-03#generation",
+      "simple": "How many electron–hole pairs are created per cm³ every second."
     },
     {
       "id": "recombination",
@@ -3183,7 +3315,8 @@
         5,
         6
       ],
-      "taughtIn": "week-03#recombination"
+      "taughtIn": "week-03#recombination",
+      "simple": "An electron falling back into a hole: both disappear. The enemy of solar cells."
     },
     {
       "id": "radiative-recombination",
@@ -3204,7 +3337,8 @@
       "weeks": [
         3
       ],
-      "taughtIn": "week-03#recombination"
+      "taughtIn": "week-03#recombination",
+      "simple": "Recombination where the energy comes out as a flash of light (how LEDs work)."
     },
     {
       "id": "auger-recombination",
@@ -3223,7 +3357,8 @@
       "weeks": [
         3
       ],
-      "taughtIn": "week-03#recombination"
+      "taughtIn": "week-03#recombination",
+      "simple": "Recombination where the energy is given to a third carrier. Important at very high doping."
     },
     {
       "id": "srh-recombination",
@@ -3247,7 +3382,8 @@
       "weeks": [
         3
       ],
-      "taughtIn": "week-03#recombination"
+      "taughtIn": "week-03#recombination",
+      "simple": "Recombination helped by a defect in the crystal that acts as a stepping stone."
     },
     {
       "id": "trap-state",
@@ -3272,7 +3408,8 @@
       ],
       "symbol": "E_T",
       "unit": "eV",
-      "taughtIn": "week-03#recombination"
+      "taughtIn": "week-03#recombination",
+      "simple": "A defect that creates an energy level in the gap where electrons and holes can get caught and recombine."
     },
     {
       "id": "surface-recombination",
@@ -3292,7 +3429,8 @@
       "weeks": [
         3
       ],
-      "taughtIn": "week-03#recombination"
+      "taughtIn": "week-03#recombination",
+      "simple": "Recombination at the surface, where broken bonds create many traps."
     },
     {
       "id": "surface-recombination-velocity",
@@ -3315,7 +3453,8 @@
       ],
       "symbol": "S",
       "unit": "cm/s",
-      "taughtIn": "week-03#recombination"
+      "taughtIn": "week-03#recombination",
+      "simple": "A number for how 'hungry' a surface is for carriers. Small is good."
     },
     {
       "id": "dangling-bond",
@@ -3335,7 +3474,8 @@
       "weeks": [
         3
       ],
-      "taughtIn": "week-03#recombination"
+      "taughtIn": "week-03#recombination",
+      "simple": "An atom at the surface with a 'free hand': no neighbour to bond with. It acts as a trap."
     },
     {
       "id": "passivation",
@@ -3358,7 +3498,8 @@
         3,
         6
       ],
-      "taughtIn": "week-03#recombination"
+      "taughtIn": "week-03#recombination",
+      "simple": "Covering the surface with a layer that 'holds the free hands', so fewer carriers recombine there."
     },
     {
       "id": "low-injection",
@@ -3381,7 +3522,8 @@
         4,
         5
       ],
-      "taughtIn": "week-03#lifetime"
+      "taughtIn": "week-03#lifetime",
+      "simple": "Light adds only a few carriers compared to the majority carriers, so only the minority carriers change noticeably."
     },
     {
       "id": "minority-carrier-lifetime",
@@ -3408,7 +3550,8 @@
       ],
       "symbol": "\\tau",
       "unit": "s",
-      "taughtIn": "week-03#lifetime"
+      "taughtIn": "week-03#lifetime",
+      "simple": "How long an extra minority carrier survives, on average, before it recombines."
     },
     {
       "id": "diffusion-length",
@@ -3436,7 +3579,8 @@
       "symbol": "L",
       "unit": "µm or cm",
       "example": "$D = 25.6$ cm²/s, τ = 10 µs: $L = \\sqrt{2.56 \\times 10^{-4}}$ cm = 160 µm (book ex. 7.2).",
-      "taughtIn": "week-03#lifetime"
+      "taughtIn": "week-03#lifetime",
+      "simple": "How far a minority carrier wanders, on average, before it recombines. Should be longer than the cell is thick."
     },
     {
       "id": "continuity-equation",
@@ -3458,7 +3602,8 @@
         4,
         5
       ],
-      "taughtIn": "week-03#continuity"
+      "taughtIn": "week-03#continuity",
+      "simple": "Bookkeeping for carriers: change = what flows in − what flows out + what's created − what disappears."
     },
     {
       "id": "steady-state",
@@ -3478,7 +3623,8 @@
       "weeks": [
         3
       ],
-      "taughtIn": "week-03#continuity"
+      "taughtIn": "week-03#continuity",
+      "simple": "Nothing changes any more over time, even though things keep flowing."
     },
     {
       "id": "poisson-equation",
@@ -3498,7 +3644,8 @@
         3,
         4
       ],
-      "taughtIn": "week-03#continuity"
+      "taughtIn": "week-03#continuity",
+      "simple": "The rule that links electric charges to the electric field and voltage they create."
     },
     {
       "id": "p-n-junction",
@@ -3524,7 +3671,8 @@
         4,
         5
       ],
-      "taughtIn": "week-04#junction-formation"
+      "taughtIn": "week-04#junction-formation",
+      "simple": "Where p-type and n-type silicon meet. Its built-in electric field separates the electrons and holes made by light."
     },
     {
       "id": "metallurgical-junction",
@@ -3543,7 +3691,8 @@
       "weeks": [
         4
       ],
-      "taughtIn": "week-04#junction-formation"
+      "taughtIn": "week-04#junction-formation",
+      "simple": "The exact line where the doping switches from p-type to n-type."
     },
     {
       "id": "space-charge-region",
@@ -3568,7 +3717,8 @@
       "weeks": [
         4
       ],
-      "taughtIn": "week-04#junction-formation"
+      "taughtIn": "week-04#junction-formation",
+      "simple": "The thin zone at the junction emptied of free carriers, leaving charged atoms and an electric field. Also called the depletion region."
     },
     {
       "id": "quasi-neutral-region",
@@ -3589,7 +3739,8 @@
         4,
         5
       ],
-      "taughtIn": "week-04#junction-formation"
+      "taughtIn": "week-04#junction-formation",
+      "simple": "The parts of the cell away from the junction: no net charge and almost no electric field."
     },
     {
       "id": "built-in-voltage",
@@ -3616,7 +3767,8 @@
       "symbol": "V_{bi}",
       "unit": "V",
       "example": "$N_A = 10^{16}$, $N_D = 10^{18}$ cm⁻³, $n_i = 1.5 \\times 10^{10}$ cm⁻³: $V_{bi} = 0.0259\\ln(4.4 \\times 10^{13}) = 0.81$ V (book ex. 8.1).",
-      "taughtIn": "week-04#band-diagram"
+      "taughtIn": "week-04#band-diagram",
+      "simple": "The height of the 'hill' at the junction, created by the charges there. About 0.8–0.9 V for silicon."
     },
     {
       "id": "depletion-approximation",
@@ -3637,7 +3789,8 @@
         4,
         5
       ],
-      "taughtIn": "week-04#depletion-region"
+      "taughtIn": "week-04#depletion-region",
+      "simple": "The simplification that the depletion region is completely empty of free carriers."
     },
     {
       "id": "step-junction",
@@ -3657,7 +3810,8 @@
       "weeks": [
         4
       ],
-      "taughtIn": "week-04#depletion-region"
+      "taughtIn": "week-04#depletion-region",
+      "simple": "A junction where the doping switches suddenly from p to n."
     },
     {
       "id": "depletion-width",
@@ -3683,7 +3837,8 @@
       "symbol": "W",
       "unit": "µm or cm",
       "example": "Book ex. 8.1: $W = 0.325$ µm, of which $l_p = 0.322$ µm on the p side.",
-      "taughtIn": "week-04#depletion-region"
+      "taughtIn": "week-04#depletion-region",
+      "simple": "How wide the emptied zone at the junction is: usually well under a micrometre."
     },
     {
       "id": "relative-permittivity",
@@ -3706,7 +3861,8 @@
       ],
       "symbol": "\\epsilon_r",
       "unit": "–",
-      "taughtIn": "week-04#depletion-region"
+      "taughtIn": "week-04#depletion-region",
+      "simple": "How much a material weakens an electric field compared to empty space. Silicon: 11.7."
     },
     {
       "id": "electrostatic-potential",
@@ -3728,7 +3884,8 @@
       ],
       "symbol": "\\psi",
       "unit": "V",
-      "taughtIn": "week-04#depletion-region"
+      "taughtIn": "week-04#depletion-region",
+      "simple": "The voltage at each point. The electric field is how steeply it changes."
     },
     {
       "id": "forward-bias",
@@ -3751,7 +3908,8 @@
         4,
         5
       ],
-      "taughtIn": "week-04#biased-junction"
+      "taughtIn": "week-04#biased-junction",
+      "simple": "Connecting a battery so the junction's hill gets lower: lots of current flows."
     },
     {
       "id": "reverse-bias",
@@ -3772,7 +3930,8 @@
         4,
         5
       ],
-      "taughtIn": "week-04#biased-junction"
+      "taughtIn": "week-04#biased-junction",
+      "simple": "Connecting a battery so the junction's hill gets higher: almost no current flows."
     },
     {
       "id": "minority-carrier-injection",
@@ -3795,7 +3954,8 @@
         4,
         5
       ],
-      "taughtIn": "week-04#biased-junction"
+      "taughtIn": "week-04#biased-junction",
+      "simple": "In forward bias, carriers are pushed over the lowered hill and become minority carriers on the other side."
     },
     {
       "id": "diode",
@@ -3818,7 +3978,8 @@
         4,
         5
       ],
-      "taughtIn": "week-04#shockley-diode"
+      "taughtIn": "week-04#shockley-diode",
+      "simple": "A one-way street for current: easy in one direction, blocked in the other."
     },
     {
       "id": "shockley-equation",
@@ -3841,7 +4002,8 @@
         4,
         5
       ],
-      "taughtIn": "week-04#shockley-diode"
+      "taughtIn": "week-04#shockley-diode",
+      "simple": "The formula for a diode's current: it grows ten times for every 60 mV extra."
     },
     {
       "id": "saturation-current-density",
@@ -3869,7 +4031,8 @@
       "symbol": "J_0",
       "unit": "A/cm²",
       "example": "Book ex. 8.6 with sheet $n_i$: $J_0 = 1.0 \\times 10^{-13}$ A/cm².",
-      "taughtIn": "week-04#shockley-diode"
+      "taughtIn": "week-04#shockley-diode",
+      "simple": "The tiny leak current of a diode in reverse. Smaller is better for a solar cell (higher voltage)."
     },
     {
       "id": "heterojunction",
@@ -3890,7 +4053,8 @@
       "weeks": [
         4
       ],
-      "taughtIn": "week-04#other-junctions"
+      "taughtIn": "week-04#other-junctions",
+      "simple": "A junction made of two different semiconductor materials."
     },
     {
       "id": "electron-affinity",
@@ -3912,7 +4076,8 @@
       ],
       "symbol": "\\chi",
       "unit": "eV",
-      "taughtIn": "week-04#other-junctions"
+      "taughtIn": "week-04#other-junctions",
+      "simple": "The energy needed to lift an electron from the conduction band out of the material completely."
     },
     {
       "id": "work-function",
@@ -3933,7 +4098,8 @@
       ],
       "symbol": "\\varphi",
       "unit": "V (eV)",
-      "taughtIn": "week-04#other-junctions"
+      "taughtIn": "week-04#other-junctions",
+      "simple": "The energy needed to pull an electron out of a material, starting from its Fermi level."
     },
     {
       "id": "schottky-barrier",
@@ -3956,7 +4122,8 @@
       "weeks": [
         4
       ],
-      "taughtIn": "week-04#other-junctions"
+      "taughtIn": "week-04#other-junctions",
+      "simple": "A barrier that forms where a metal touches a semiconductor, making a one-way contact."
     },
     {
       "id": "ohmic-contact",
@@ -3975,7 +4142,8 @@
       "weeks": [
         4
       ],
-      "taughtIn": "week-04#other-junctions"
+      "taughtIn": "week-04#other-junctions",
+      "simple": "A metal contact that lets current through easily in both directions. Solar cells need these."
     },
     {
       "id": "ohms-law",
@@ -3997,7 +4165,8 @@
       "weeks": [
         5
       ],
-      "foundation": "circuits"
+      "foundation": "circuits",
+      "simple": "Voltage = current × resistance. Double the push, double the flow."
     },
     {
       "id": "current-source",
@@ -4018,7 +4187,8 @@
       "weeks": [
         5
       ],
-      "foundation": "circuits"
+      "foundation": "circuits",
+      "simple": "A component that always pushes out the same current, whatever the voltage. Light acts like one in a solar cell."
     },
     {
       "id": "iv-curve",
@@ -4044,7 +4214,8 @@
       "weeks": [
         5
       ],
-      "foundation": "circuits"
+      "foundation": "circuits",
+      "simple": "A graph showing which current flows at each voltage for a component."
     },
     {
       "id": "kirchhoff-current-law",
@@ -4065,7 +4236,8 @@
       "weeks": [
         5
       ],
-      "foundation": "circuits"
+      "foundation": "circuits",
+      "simple": "At every junction of wires, what flows in must flow out."
     },
     {
       "id": "load-line",
@@ -4087,7 +4259,8 @@
         5
       ],
       "taughtIn": "week-05#operating-point",
-      "foundation": "circuits"
+      "foundation": "circuits",
+      "simple": "The straight line I = V/R for a resistor, drawn on the same graph as the solar cell's curve."
     },
     {
       "id": "operating-point",
@@ -4109,7 +4282,8 @@
         5
       ],
       "taughtIn": "week-05#operating-point",
-      "foundation": "circuits"
+      "foundation": "circuits",
+      "simple": "Where the solar cell actually ends up working with a certain device connected: the crossing of the two curves."
     },
     {
       "id": "maximum-power-point",
@@ -4136,7 +4310,8 @@
       "symbol": "P_{\\max}",
       "unit": "W (or W/m²)",
       "example": "Instruction 5 Q2: $V_{mpp} = 0.610$ V, $J_{mpp} = 35.5$ mA/cm², $P_{max} = 21.7$ mW on 1 cm².",
-      "taughtIn": "week-05#illuminated-jv"
+      "taughtIn": "week-05#illuminated-jv",
+      "simple": "The spot on the cell's curve where voltage × current is biggest: the most power you can get."
     },
     {
       "id": "equivalent-circuit",
@@ -4161,7 +4336,8 @@
       "weeks": [
         5
       ],
-      "taughtIn": "week-05#equivalent-circuit"
+      "taughtIn": "week-05#equivalent-circuit",
+      "simple": "A simple circuit drawing (current source, diode, two resistors) that behaves just like a real solar cell."
     },
     {
       "id": "series-resistance",
@@ -4186,7 +4362,8 @@
       "symbol": "R_s",
       "unit": "Ω (area-normalised Ω cm²)",
       "example": "0.5 Ω cm² at 35 mA/cm² drops 17.5 mV.",
-      "taughtIn": "week-05#equivalent-circuit"
+      "taughtIn": "week-05#equivalent-circuit",
+      "simple": "Resistance of the wires, contacts and silicon on the way out. It wastes voltage; should be small."
     },
     {
       "id": "shunt-resistance",
@@ -4213,7 +4390,8 @@
       ],
       "symbol": "R_p",
       "unit": "Ω (area-normalised Ω cm²)",
-      "taughtIn": "week-05#equivalent-circuit"
+      "taughtIn": "week-05#equivalent-circuit",
+      "simple": "An unwanted leak path around the junction. It wastes current; should be large."
     },
     {
       "id": "ideality-factor",
@@ -4237,7 +4415,8 @@
       ],
       "symbol": "n",
       "unit": "–",
-      "taughtIn": "week-05#equivalent-circuit"
+      "taughtIn": "week-05#equivalent-circuit",
+      "simple": "A number that says how close a diode is to perfect: 1 is ideal, 2 means lots of recombination in the junction."
     },
     {
       "id": "two-diode-model",
@@ -4258,7 +4437,8 @@
       "weeks": [
         5
       ],
-      "taughtIn": "week-05#equivalent-circuit"
+      "taughtIn": "week-05#equivalent-circuit",
+      "simple": "A more detailed cell circuit with two diodes: one ideal, one for recombination inside the junction."
     },
     {
       "id": "external-quantum-efficiency",
@@ -4282,7 +4462,8 @@
       ],
       "symbol": "\\mathrm{EQE}",
       "unit": "– (0 to 1)",
-      "taughtIn": "week-05#eqe"
+      "taughtIn": "week-05#eqe",
+      "simple": "Of all photons of one colour that hit the cell, the fraction that becomes an electron in the wire."
     },
     {
       "id": "law-of-the-junction",
@@ -4303,7 +4484,8 @@
       "weeks": [
         5
       ],
-      "taughtIn": "week-05#ideal-diode-derivation"
+      "taughtIn": "week-05#ideal-diode-derivation",
+      "simple": "The voltage sets how many minority carriers sit at the edge of the junction: ten times more per 60 mV."
     }
   ]
 }

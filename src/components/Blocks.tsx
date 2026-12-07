@@ -3,9 +3,11 @@
  * beginner-only hints, step-by-step reveal and the lazy Diagram loader.
  */
 import { Component, Suspense, lazy, useId, useState, type ComponentType, type ReactNode } from 'react';
-import { diagramLoader, diagramMeta } from '@/lib/content';
+import { beginnerForConcept, diagramLoader, diagramMeta, formulasForConcept } from '@/lib/content';
 import { settingsStore, useStore } from '@/lib/storage';
-import type { DiagramMeta, SourceRef, SymbolContext } from '@/lib/types';
+import type { BeginnerConcept, DiagramMeta, FormulaEntry, SourceRef, SymbolContext } from '@/lib/types';
+import { Formula } from './Formula';
+import { Rich } from './Rich';
 import { SymbolCtx, useWeek } from './contexts';
 import { TermScope } from './Term';
 
@@ -13,6 +15,7 @@ import { TermScope } from './Term';
 
 export function GoDeeper({ title = 'Go deeper', kind = 'deeper', children, defaultOpen = false }: { title?: string; kind?: 'deeper' | 'derivation' | 'book'; children: ReactNode; defaultOpen?: boolean }) {
   const [open, setOpen] = useState(defaultOpen);
+  const { beginner } = useStore(settingsStore);
   const id = useId();
   const icon = kind === 'derivation' ? '∂' : kind === 'book' ? '📖' : '＋';
   return (
@@ -22,6 +25,7 @@ export function GoDeeper({ title = 'Go deeper', kind = 'deeper', children, defau
           {icon}
         </span>
         <span className="deeper__title">{title}</span>
+        {beginner && <span className="deeper__optional">optional: skip on a first read</span>}
         <span className="deeper__chev" aria-hidden>
           ▾
         </span>
@@ -66,6 +70,7 @@ export function Concept({ id, children }: { id: string; children: ReactNode }) {
             </a>
             {meta?.title ?? id}
           </h3>
+          <BeginnerConceptBox id={id} />
           <div className="prose">{children}</div>
           {meta && <SourceLine sources={meta.sources} />}
         </SymbolCtx.Provider>
@@ -77,6 +82,68 @@ export function Concept({ id, children }: { id: string; children: ReactNode }) {
 /** Sets the symbol context for a region (e.g. a Foundations lesson section). */
 export function Ctx({ c, children }: { c: SymbolContext; children: ReactNode }) {
   return <SymbolCtx.Provider value={c}>{children}</SymbolCtx.Provider>;
+}
+
+/* ---------------- Beginner layer ---------------- */
+
+/** The formulas of a concept, each read out loud (beginner mode). */
+function FormulasInWords({ formulas }: { formulas: FormulaEntry[] }) {
+  const [open, setOpen] = useState(false);
+  const said = formulas.filter((f) => f.plain);
+  if (!said.length) return null;
+  return (
+    <div className="simple__formulas">
+      <button type="button" className="why__toggle" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+        {open ? 'Hide the formulas' : `The ${said.length === 1 ? 'formula' : `${said.length} formulas`} of this section, read out loud ▾`}
+      </button>
+      {open && <ul>
+        {said.map((f) => (
+          <li key={f.id}>
+            <span className="simple__ftitle">{f.title}</span>
+            <SymbolCtx.Provider value={f.context}>
+              <Formula tex={f.latex} display />
+            </SymbolCtx.Provider>
+            <Rich text={f.plain!} ctx={f.context} className="simple__fwords" />
+          </li>
+        ))}
+      </ul>}
+    </div>
+  );
+}
+
+/**
+ * "Explain like I'm 15" box (beginner mode only): the idea in everyday words, a picture
+ * from daily life, the formulas read out loud, and the one sentence to remember.
+ */
+export function SimpleBox({ text, formulas = [], ctx, title = 'In plain words' }: { text: BeginnerConcept; formulas?: FormulaEntry[]; ctx?: SymbolContext; title?: string }) {
+  return (
+    <aside className="simple" aria-label={title}>
+      <div className="simple__title">
+        <span aria-hidden>✦</span> {title}
+      </div>
+      <Rich text={text.gist} ctx={ctx} />
+      {text.analogy && (
+        <div className="simple__analogy">
+          <div className="simple__label">Picture it</div>
+          <Rich text={text.analogy} ctx={ctx} />
+        </div>
+      )}
+      <FormulasInWords formulas={formulas} />
+      {text.remember && (
+        <p className="simple__remember">
+          <strong>Remember:</strong> <Rich text={text.remember} ctx={ctx} inline />
+        </p>
+      )}
+    </aside>
+  );
+}
+
+function BeginnerConceptBox({ id }: { id: string }) {
+  const { beginner } = useStore(settingsStore);
+  if (!beginner) return null;
+  const text = beginnerForConcept(id);
+  if (!text) return null;
+  return <SimpleBox text={text} formulas={formulasForConcept(id)} />;
 }
 
 /* ---------------- Callouts ---------------- */

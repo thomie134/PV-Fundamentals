@@ -1304,3 +1304,111 @@ main {
     display: none;
   }
 }
+
+/* ---------- Beginner layer ("explain like I'm 15") ---------- */
+.simple {
+  margin: var(--space-3) 0 var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-md);
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  font-size: 1.02rem;
+  line-height: 1.65;
+}
+.simple > * + * {
+  margin-top: var(--space-3);
+}
+.simple__title {
+  font-weight: 650;
+  color: var(--accent-strong);
+  font-size: var(--text-sm);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.simple__label {
+  display: block;
+  font-weight: 650;
+  font-size: var(--text-sm);
+  color: var(--accent-strong);
+  margin-bottom: var(--space-1);
+}
+.simple__analogy {
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface-1);
+  border-radius: var(--radius-sm);
+}
+.simple__formulas ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+.simple__formulas li {
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface-1);
+  border-radius: var(--radius-sm);
+}
+.simple__ftitle {
+  font-weight: 600;
+  font-size: var(--text-sm);
+}
+.simple__fwords {
+  margin-top: var(--space-1);
+}
+.simple__remember {
+  font-weight: 500;
+}
+.letter-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+.letter-key__label {
+  font-weight: 600;
+  color: var(--accent-strong);
+}
+.letter-key__unit {
+  opacity: 0.8;
+}
+.term-card__simple {
+  margin: var(--space-2) 0;
+  padding: var(--space-2) var(--space-3);
+  background: var(--accent-soft);
+  border-radius: var(--radius-sm);
+}
+.term-card__simple .simple__label {
+  display: inline;
+  margin-right: var(--space-1);
+}
+.formula-card__plain,
+.diagram__simple {
+  margin: var(--space-2) 0;
+  padding: var(--space-3) var(--space-4);
+  background: var(--accent-soft);
+  border-radius: var(--radius-sm);
+}
+.deeper__optional {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  font-weight: 400;
+}
+.idea-first {
+  margin: var(--space-2) 0;
+}
+.idea-first__body {
+  margin-top: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  background: var(--accent-soft);
+  border-radius: var(--radius-sm);
+}
+.simple__formulas ul {
+  margin-top: var(--space-3);
+}
+.idea-first__body > * + * {
+  margin-top: var(--space-2);
+}

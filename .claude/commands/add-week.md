@@ -29,8 +29,9 @@ Week number: $ARGUMENTS (folder `content/week-0$ARGUMENTS` if one digit, else `c
 5. Compute every number with a script first. Then write `verify.ts`, and `questions.json` (≈ 20–30: concept MCQs
    with per-option feedback, numeric questions with typical-error values + feedback, 3–4 multi-part exam-style
    questions modelled on the instruction session, 3 stepped hints each, full solutions, tags), `examples.json`
-   (instruction questions, step by step with “why”), `misconceptions.json`, `formulas.json` (sheet flag, eq number).
-6. Glossary/symbols: add every new term and symbol (course notation; contexts for ambiguous letters), constants,
+   (instruction questions, step by step with “why”), `misconceptions.json`, `formulas.json` (sheet flag, eq number),
+   and `beginner.json` (explain-like-I'm-15 text for every concept, diagram and formula; see CLAUDE.md).
+6. Glossary/symbols: add every new term (with a jargon-free `simple` sentence) and symbol (course notation; contexts for ambiguous letters), constants,
    and any Foundations lesson the week newly assumes (lesson.mdx + small interactive + 2–3 checks + verify.ts).
 7. Update overview data if needed (Home planned-weeks list, Foundations `weeks` arrays, glossary `weeks`).
 

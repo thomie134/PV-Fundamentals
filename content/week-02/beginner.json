@@ -1,0 +1,71 @@
+{
+ "concepts": {
+  "si-crystal": {
+   "gist": "Metals conduct electricity easily, insulators (like glass) don't. **Semiconductors** like silicon sit in between, and the clever part is that we can *choose* how well they conduct by adding a tiny bit of another element. Each silicon atom has 4 outer electrons and holds hands with 4 neighbours, forming a very regular 3D pattern: a crystal.",
+   "analogy": "Picture a huge dance floor where every dancer holds hands with exactly four neighbours. Everyone is busy holding hands, so nobody is free to run around: that's pure silicon in the cold, barely conducting.",
+   "remember": "Silicon: 4 outer electrons, 4 bonds per atom, 5 × 10²² atoms in every cm³."
+  },
+  "electrons-holes": {
+   "gist": "If an electron gets enough energy (from heat or from a photon), it lets go of its bond and becomes a **free electron** that can move around and carry current. It leaves behind an empty spot: a **hole**. Neighbouring electrons can hop into that hole, so the hole moves around too, behaving like a positive charge. Free electrons and holes are always created in pairs.",
+   "analogy": "A row of full theatre seats with one empty seat. When people shuffle over one by one to fill the gap, the empty seat moves the other way. The empty seat is the hole: it's 'nothing', but it moves and you can track it like a particle.",
+   "remember": "One broken bond = one free electron + one hole. In pure silicon there are equally many of each."
+  },
+  "energy-bands": {
+   "gist": "Electrons in a crystal can only have certain energies. Bonded electrons live in the **valence band** (the 'lower floor'). Free electrons live in the **conduction band** (the 'upper floor'). In between is a forbidden zone, the **bandgap**: no electron can stay there. To become free, an electron must jump the whole gap at once: 1.12 eV for silicon.",
+   "analogy": "A two-storey building with no stairs in between, only a high jump. The ground floor is packed (bonded electrons); upstairs you can walk around freely. Only an electron that gets a big enough kick (a photon with enough energy) can jump up.",
+   "remember": "Bandgap = energy needed to free an electron. Silicon: 1.12 eV. Photons with less energy can't do it."
+  },
+  "carrier-statistics": {
+   "gist": "How many electrons are found at a certain energy? Multiply two things: **how many places (states)** exist at that energy, and **the chance that a place is taken**. The chance is given by the Fermi–Dirac function: low energies are almost surely filled, high energies almost surely empty. The **Fermi level** is the energy where the chance is exactly 50 %.",
+   "analogy": "Think of seats in a stadium: the number of people in a row = number of seats in that row × the chance a seat is taken. Seats near the field (low energy) are full, the top rows (high energy) are empty. The Fermi level is the row that's half full.",
+   "remember": "Electrons at an energy = number of states × probability of being filled. At the Fermi level the probability is ½."
+  },
+  "carrier-density": {
+   "gist": "Adding up all the electrons in the conduction band gives the electron density n, and all the holes in the valence band give p. The closer the Fermi level is to a band, the more carriers that band has: electrons grow when the Fermi level moves up, holes grow when it moves down. And here's the magic: **n × p is always the same number** (nᵢ²) at a given temperature, whatever you do.",
+   "analogy": "A seesaw: push the electrons up and the holes go down by the same factor. Ten times more electrons means ten times fewer holes, so the product stays fixed.",
+   "remember": "n × p = nᵢ² in the dark. For silicon at room temperature nᵢ ≈ 10¹⁰ per cm³."
+  },
+  "doping": {
+   "gist": "**Doping** means swapping a few silicon atoms for a different element. Phosphorus has 5 outer electrons: 4 go into bonds, the 5th is spare and becomes free. That makes **n-type** silicon (extra negative electrons). Boron has only 3, so one bond has a hole: **p-type** silicon (extra positive holes). Even one dopant atom per million silicon atoms changes the conductivity enormously.",
+   "analogy": "The dance floor again: a phosphorus dancer has five hands, so one hand is free and that dancer's 'spare' electron wanders off. A boron dancer has only three hands, so there's an empty spot waiting to be filled: a hole.",
+   "remember": "n-type: electrons ≈ donor density, holes = nᵢ² ÷ that. p-type: holes ≈ acceptor density, electrons = nᵢ² ÷ that."
+  },
+  "fermi-level-doped": {
+   "gist": "Doping moves the Fermi level. n-type doping (more electrons) pushes it **up** towards the conduction band; p-type doping pushes it **down** towards the valence band. It doesn't move much: every 10 times more doping shifts it by only about 0.06 eV, because the dependence is logarithmic.",
+   "analogy": "Like a water level in a lock: pour in electrons and the level rises towards the top. But the lock gets wider the higher you go, so each extra bucket raises it less.",
+   "remember": "n-type: Fermi level near the conduction band. p-type: near the valence band. 60 meV per factor 10 of doping."
+  },
+  "quasi-fermi": {
+   "gist": "In the dark, one Fermi level describes both electrons and holes. Under light, extra electrons *and* holes are created, so suddenly there are more of both than normal. One level can't describe that any more, so we use two: one for electrons ($E_{Fn}$) and one for holes ($E_{Fp}$). **The gap between them is the energy each electron can deliver**: it becomes the voltage of the solar cell.",
+   "analogy": "Think of two water tanks connected by a pipe: in the dark the levels are equal. Light acts like a pump lifting water from one tank to the other, so the levels split. The height difference is what can do useful work, like the voltage of a battery.",
+   "remember": "Light splits the Fermi level into two. Their difference (in eV) ≈ the voltage the cell can give."
+  }
+ },
+ "diagrams": {
+  "fermi-dirac": "The chance that a state at a certain energy is filled with an electron. Far below the Fermi level the chance is 1 (always full), far above it's 0 (always empty). Temperature makes the step between them smoother.",
+  "carrier-statistics": "Three pictures side by side: how many places there are at each energy, the chance that each place is taken, and their product: where the electrons (top) and holes (bottom) actually are.",
+  "ni-temperature": "How many free electrons pure silicon has at each temperature. The vertical axis is logarithmic: each gridline is 10 times more. Heating gives many more free carriers.",
+  "doping-explorer": "Silicon with a chosen amount of doping: the band picture with the Fermi level, and the numbers of electrons and holes. Watch the Fermi level move when you change the doping or the temperature.",
+  "quasi-fermi": "The energy bands with the Fermi level in the dark, and the two quasi-Fermi levels when the light is on. Their split is the energy the light 'pumped' into the material."
+ },
+ "formulas": {
+  "f2-atom-density": "**Atoms per volume = 8 ÷ (side of the cube)³.** One building block (unit cell) of silicon contains 8 atoms; divide by its volume to get atoms per cm³.",
+  "f2-bandgap": "**Bandgap = bottom of the conduction band − top of the valence band.** The energy jump needed to free an electron.",
+  "f2-dos": "Gives **how many places for electrons** there are at each energy just above the conduction band edge: it grows like a square root. Only know the shape, no calculations.",
+  "f2-fd": "**Chance that a place at energy E is filled = 1 ÷ (1 + e^((E − Fermi level) ÷ kT)).** At the Fermi level it's exactly ½; well above it, nearly 0; well below, nearly 1.",
+  "f2-boltzmann": "**Simplified chance ≈ e^(−(E − Fermi level) ÷ kT).** Allowed when E is at least 3kT (about 0.08 eV) above the Fermi level: then the '1 +' in the full formula hardly matters.",
+  "f2-n-integral": "**Electrons = add up (number of places × chance filled) over all energies in the band.** The integral sign just means 'add everything up'.",
+  "f2-n": "**Electron density = $N_C$ × e^((Fermi level − band edge) ÷ kT).** The closer the Fermi level is to the conduction band, the more free electrons. $N_C$ is a fixed number for silicon (on the sheet).",
+  "f2-p": "**Hole density = $N_V$ × e^((valence edge − Fermi level) ÷ kT).** The closer the Fermi level is to the valence band, the more holes.",
+  "f2-NC": "Where the number $N_C$ comes from. It grows with temperature (to the power 3/2). You can just use the value from the sheet.",
+  "f2-ni": "**Electrons × holes = nᵢ² = a fixed number at a given temperature.** It depends only on the material and temperature, not on doping. Bigger bandgap → much smaller nᵢ.",
+  "f2-EFi": "**Where the Fermi level sits in pure silicon:** almost exactly in the middle of the gap, shifted a tiny bit because the two bands aren't identical.",
+  "f2-rho": "**Charge = q × (holes + donor ions − electrons − acceptor ions).** Count the positive things, subtract the negative things.",
+  "f2-neutral": "**Positives = negatives.** In a normal piece of doped silicon the charges balance out exactly: holes plus donor ions equals electrons plus acceptor ions.",
+  "f2-minority": "**Minority carriers = nᵢ² ÷ doping.** In n-type silicon with 10¹⁶ donors: holes = 10²⁰ ÷ 10¹⁶ = 10⁴ per cm³. Tiny compared to the electrons.",
+  "f2-EF-doped": "**Distance of the Fermi level below the conduction band = kT × ln($N_C$ ÷ donors)** for n-type (and similarly for p-type from the valence band). More doping → smaller distance → Fermi level closer to the band.",
+  "f2-qfl-n": "The same as the normal electron formula, but with the **electron quasi-Fermi level** instead of the Fermi level: it describes the extra electrons under light.",
+  "f2-qfl-p": "The same as the normal hole formula, with the **hole quasi-Fermi level**: it describes the holes under light.",
+  "f2-np-light": "**Electrons × holes under light = nᵢ² × e^(split of the quasi-Fermi levels ÷ kT).** No split (dark) → back to nᵢ². Bigger split → more carriers → more voltage."
+ }
+}

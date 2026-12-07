@@ -4,13 +4,14 @@ import { Tex } from '@/components/Math';
 import { Rich } from '@/components/Rich';
 import { TermScope } from '@/components/Term';
 import { foundationById, getWeek, glossary, glossaryById, weekPath } from '@/lib/content';
-import { lookupStore, useStore } from '@/lib/storage';
+import { lookupStore, settingsStore, useStore } from '@/lib/storage';
 import type { GlossaryEntry } from '@/lib/types';
 import { useTrackVisit } from '@/components/Layout';
 
 const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 
 export function GlossaryPage() {
+  const { beginner } = useStore(settingsStore);
   useTrackVisit('Glossary');
   const [q, setQ] = useState('');
   const [cat, setCat] = useState<'all' | 'course' | 'prerequisite'>('all');
@@ -74,6 +75,11 @@ export function GlossaryPage() {
                     <span className={`badge badge--${g.category}`}>{g.category === 'prerequisite' ? 'background' : 'course'}</span>
                     {lookups[g.id] ? <span className="muted small">opened {lookups[g.id]}×</span> : null}
                   </header>
+                  {beginner && g.simple && (
+                    <p className="term-card__simple">
+                      <span className="simple__label">✦ Simply put</span> {g.simple}
+                    </p>
+                  )}
                   <p className="gloss__short">{g.short}</p>
                   <Rich text={g.long} className="gloss__long" />
                   {g.example && (

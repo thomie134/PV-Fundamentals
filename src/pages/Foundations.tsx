@@ -4,8 +4,9 @@ import { SymbolCtx } from '@/components/contexts';
 import { useTrackVisit } from '@/components/Layout';
 import { QuestionCard } from '@/components/Question';
 import { Term, TermScope } from '@/components/Term';
-import { foundationById, foundations, glossaryById, loadFoundationLesson, weekPath, getWeek } from '@/lib/content';
-import { lookupStore, useStore } from '@/lib/storage';
+import { SimpleBox } from '@/components/Blocks';
+import { beginnerForFoundation, foundationById, foundations, glossaryById, loadFoundationLesson, weekPath, getWeek } from '@/lib/content';
+import { lookupStore, settingsStore, useStore } from '@/lib/storage';
 import { NotFound } from './NotFound';
 
 export function FoundationsIndex() {
@@ -43,6 +44,7 @@ export function FoundationsIndex() {
 export function FoundationPage() {
   const { id = '' } = useParams();
   const meta = foundationById.get(id);
+  const { beginner } = useStore(settingsStore);
   const loader = loadFoundationLesson(id);
   const Lesson = useMemo(() => (loader ? lazy(loader) : null), [loader]);
   useTrackVisit(meta ? `Foundations: ${meta.title}` : 'Foundations');
@@ -72,6 +74,7 @@ export function FoundationPage() {
       </header>
       <TermScope>
         <SymbolCtx.Provider value="math">
+          {beginner && beginnerForFoundation(meta.id) && <SimpleBox text={beginnerForFoundation(meta.id)!} />}
           <div className="prose">
             <Suspense fallback={<p className="muted">Loading…</p>}>{Lesson && <Lesson />}</Suspense>
           </div>

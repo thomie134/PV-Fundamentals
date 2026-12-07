@@ -1,0 +1,65 @@
+{
+ "concepts": {
+  "junction-formation": {
+   "gist": "Stick a piece of n-type silicon (lots of free electrons) against p-type silicon (lots of holes). Electrons rush over to the p side and holes to the n side, just like perfume spreading out, and they cancel each other out (recombine). But they leave behind the dopant atoms, which are fixed and now charged: **+ on the n side, − on the p side**. That thin charged zone (the **depletion region**) creates an electric field that pushes carriers back. Soon the push back exactly balances the spreading, and everything settles.",
+   "analogy": "Two rooms, one full of red balls, one full of blue balls, with an open door. Balls roll through the door and stick to each other. The doorframes get charged and start pushing new balls back. After a while the doorway is an empty 'no man's land' with a strong push in it: that's the depletion region and its field.",
+   "remember": "Diffusion builds a charged, empty zone at the junction; its field pushes back until the flows balance. That built-in field is what later separates light-generated carriers."
+  },
+  "band-diagram": {
+   "gist": "In a band diagram, the n side and the p side have their bands at different heights, because the Fermi level must be at the same height everywhere (that's what 'equilibrium' means). So across the junction the bands **bend**, like a slope or a hill. The height of that hill, divided by q, is the **built-in voltage** $V_{bi}$: about 0.8–0.9 V for silicon. Electrons on the n side would have to climb this hill to reach the p side.",
+   "analogy": "A waterfall between two lakes. The water surface (Fermi level) is the same everywhere, but the lake bottoms (the bands) are at different heights, so the riverbed slopes steeply in between. The size of that drop is the built-in voltage.",
+   "remember": "Fermi level flat, bands bend. The bend = built-in voltage ≈ 0.8–0.9 V, bigger for heavier doping."
+  },
+  "depletion-region": {
+   "gist": "Inside the depletion region there are (almost) no free carriers, only the fixed charged dopants: a block of negative charge on the p side and an equal block of positive charge on the n side. Between them is an electric field, strongest right at the junction (a triangle shape). The two blocks must hold the **same total charge**, so the side with *fewer* dopants needs a *wider* block: the depletion region spreads mostly into the lightly doped side.",
+   "analogy": "A tug of war where both teams must have the same total strength. If one team has strong people (heavy doping), it needs only a few; the team of weaker people (light doping) has to be much longer.",
+   "remember": "Equal charge on both sides → most of the width sits on the lightly doped side. Width ≈ a few tenths of a micrometre."
+  },
+  "biased-junction": {
+   "gist": "Now connect a battery. **Forward bias** (+ to the p side) lowers the hill, the depletion region shrinks, and lots of carriers can cross: a big current flows. **Reverse bias** (+ to the n side) makes the hill higher and the region wider, and almost no current flows. That's why a junction is a **diode**: a one-way street for current.",
+   "analogy": "A dam with an adjustable height. Lower it (forward) and water floods over: big current. Raise it (reverse) and only a trickle seeps through.",
+   "remember": "Forward: barrier lower, big current. Reverse: barrier higher, tiny current. A p-n junction is a one-way valve."
+  },
+  "shockley-diode": {
+   "gist": "The **diode equation** tells how much current flows for each voltage. In forward bias the current grows *exponentially*: every extra 60 mV gives 10 times more current. In reverse bias it stays at a tiny constant value, −J₀. That tiny J₀ (the **saturation current**) depends on the material quality: fewer defects → smaller J₀, and (week 5) a smaller J₀ gives the solar cell a higher voltage.",
+   "analogy": "Compound interest gone wild: every 60 mV 'step' multiplies the current by 10. In reverse it's like a locked door with a tiny leak under it: J₀ is the leak.",
+   "remember": "J = J₀ × (e^(V/0.0259) − 1). Forward: ×10 per 60 mV. Reverse: −J₀. Small J₀ is good for solar cells."
+  },
+  "review-transport": {
+   "gist": "This part is a recap: the same tools from weeks 2 and 3 (how many electrons and holes there are, what light adds, diffusion and drift currents, how far carriers get and how fast they disappear), all practised in one exercise on a p-type wafer. If any step feels shaky, jump back to that week.",
+   "analogy": "Like a warm-up before the match: nothing new, just making sure your basic moves are ready before the junction physics of week 5.",
+   "remember": "Majority ≈ doping, minority = nᵢ² ÷ doping; light adds the same amount to both; L = √(Dτ)."
+  },
+  "other-junctions": {
+   "gist": "Junctions can also be made from **two different semiconductors** (a heterojunction) or from a **metal touching a semiconductor**. Because the materials differ, the bands don't line up neatly: you get steps (offsets). A metal contact can form a barrier (a Schottky diode) or, if the barrier is small or very thin, let current pass freely both ways (an ohmic contact, which is what solar cell contacts need).",
+   "analogy": "Joining two pipes of different sizes: there's always a step where they meet. Sometimes that step blocks the flow (Schottky barrier), sometimes it's so small or thin the water just flows (ohmic contact).",
+   "remember": "Metal on semiconductor: barrier = metal work function − electron affinity. Contacts should be ohmic."
+  }
+ },
+ "diagrams": {
+  "junction-animation": "A cartoon of the junction forming: red electrons and blue holes moving around, fixed charged atoms left behind, and the field that grows between them. Watch it settle into balance.",
+  "junction-bands": "The band diagram across the junction: p side left, n side right. The bands bend in the middle; the size of the bend is the barrier. Change the voltage and watch the barrier and the empty region change.",
+  "depletion-explorer": "Three stacked graphs across the depletion region: the charge (two blocks), the electric field (a triangle) and the voltage (an S-curve). Change the doping and see the blocks get wider or narrower.",
+  "injection-profiles": "How many minority carriers there are on each side of the junction. In forward bias extra carriers are pushed across the barrier and then fade away with distance as they recombine.",
+  "shockley-jv": "The current–voltage curve of a diode: almost nothing until about 0.5 V, then shooting up. Switch to the log axis and the exponential becomes a straight line."
+ },
+ "formulas": {
+  "f4-carriers": "**On each side: majority carriers ≈ doping; minority carriers = nᵢ² ÷ doping.** With 10¹⁶ acceptors on the p side: 10¹⁶ holes and 10²⁰ ÷ 10¹⁶ = 10⁴ electrons per cm³.",
+  "f4-vbi-bands": "**Barrier height = bandgap − (how far the Fermi level is below the conduction band on the n side) − (how far it is above the valence band on the p side).** Read it straight off the band diagram.",
+  "f4-vbi": "**Built-in voltage = 0.0259 V × ln(acceptors × donors ÷ nᵢ²).** More doping on either side → a slightly bigger barrier.",
+  "f4-poisson": "**Charge makes the field change; the field makes the voltage change.** Integrate once (charge → field), integrate again (field → voltage).",
+  "f4-charge-balance": "**Acceptors × width on the p side = donors × width on the n side.** Equal charge on both sides, so the lightly doped side is the wide one.",
+  "f4-vbi-l": "The built-in voltage equals **the area under the field triangle**, written with the two widths.",
+  "f4-W": "**Width = √(2 × permittivity × built-in voltage × (1/acceptors + 1/donors) ÷ q).** Light doping → wide region. Under a bias voltage, use (built-in voltage − applied voltage).",
+  "f4-ximax": "**The strongest field, right at the junction.** Bigger voltage or heavier doping → stronger field.",
+  "f4-bias": "**Voltage across the junction = built-in voltage − applied voltage.** Forward bias (positive) makes it smaller and the region narrower; reverse bias makes it bigger and wider.",
+  "f4-law-junction": "**Minority carriers at the edge = their normal number × e^(applied voltage ÷ 0.0259 V).** Every 60 mV of forward bias pushes 10 times more minority carriers across.",
+  "f4-shockley": "**Current = J₀ × (e^(voltage ÷ 0.0259 V) − 1).** Zero at 0 V, exploding in forward bias, −J₀ in reverse.",
+  "f4-shockley-light": "**The same diode curve, minus the light-generated current.** Light shifts the whole curve down by $J_{ph}$: that's a solar cell (week 5).",
+  "f4-J0": "**J₀ = q × nᵢ² × (stuff for the p side + stuff for the n side).** Each part is 'how fast minority carriers diffuse away' ÷ doping. The lightly doped side gives the biggest part.",
+  "f4-hetero-vbi": "**Built-in voltage = difference of the two work functions.** For two different semiconductors.",
+  "f4-hetero-W": "The depletion width when the two sides are different materials. Same idea as the normal formula, with a different permittivity on each side.",
+  "f4-ms-barrier": "**Barrier for electrons = metal work function − electron affinity of the semiconductor.** Then the built-in voltage is that barrier minus the Fermi-level depth in the semiconductor.",
+  "f4-ms-W": "**Width of the empty region in a metal contact.** It sits entirely in the semiconductor, because a metal has so many electrons it needs no width at all."
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "lesson": {
+  "gist": "Most lost exam points are unit mistakes, not physics mistakes. Prefixes are just powers of 10 (milli = 10⁻³, micro = 10⁻⁶, nano = 10⁻⁹). Be extra careful with **squared and cubed units**: 1 cm² is 10⁻⁴ m², and 1 cm³ is 10⁻⁶ m³. Electron-volts (eV) are a handy small energy unit: 1 eV = 1.602 × 10⁻¹⁹ J.",
+  "analogy": "Like currencies: 1 euro = 100 cents. You can't add euros and cents without converting first. Same with cm and m, or eV and J.",
+  "remember": "Convert before calculating. cm² → m²: × 10⁻⁴. 1 mA/cm² = 10 A/m². 1 eV = 1.602 × 10⁻¹⁹ J."
+ },
+ "diagrams": {
+  "unit-converter": "Type a value, pick its unit and see it converted, with every step of the conversion shown, so you learn the reasoning, not just the answer."
+ }
+}

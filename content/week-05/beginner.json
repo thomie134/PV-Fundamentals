@@ -1,0 +1,66 @@
+{
+ "concepts": {
+  "ideal-diode-derivation": {
+   "gist": "This part explains *where* the diode equation of week 4 comes from, in three steps. **1.** The voltage decides how many minority carriers sit right at the edges of the depletion region (each 60 mV: 10 times more). **2.** Away from the edge those extra carriers spread out and slowly die off by recombination, so their number fades exponentially. **3.** The current is simply how fast they spread away from the edge. Put the three together and out comes J = J₀(e^(V/0.0259) − 1).",
+   "analogy": "A fountain (the junction edge) pumps water into a sandy field. The pump setting (voltage) sets how high the water is at the fountain; the water spreads out and soaks away into the sand (recombination). The flow out of the fountain is the current.",
+   "remember": "Voltage sets the carriers at the edge → they diffuse away and recombine → that diffusion is the diode current."
+  },
+  "illuminated-junction": {
+   "gist": "Now shine light on the junction. Light creates extra electrons and holes everywhere. For the *majority* carriers that's a drop in the ocean, but the *minority* carriers increase enormously. Minority carriers created close enough to the junction (within about one **diffusion length**) wander to the depletion region, where its field grabs them and pulls them across: electrons to the n side, holes to the p side. That flow is the **photocurrent**. Carriers created too far away recombine before they get there.",
+   "analogy": "Rain falls on a field with a river (the junction) in the middle. Drops that land close enough trickle into the river and are carried away (collected); drops that land too far away soak into the ground first (recombine). The 'catchment area' is the diffusion lengths plus the depletion region.",
+   "remember": "Light makes minority carriers; those within a diffusion length of the junction are collected: $J_{ph}$ = q × G × (Lₙ + W + Lₚ)."
+  },
+  "illuminated-jv": {
+   "gist": "A solar cell's current–voltage curve is the dark diode curve **shifted down** by the photocurrent. Three points matter. **Short-circuit current** $J_{sc}$: the current when you connect the two contacts directly (voltage zero) = the photocurrent. **Open-circuit voltage** $V_{oc}$: the voltage with nothing connected (current zero), about 0.6–0.7 V for silicon. In between is the **maximum power point**, where voltage × current is biggest. The **fill factor** says how 'square' the curve is, and the **efficiency** is the maximum power divided by the sunlight power (1000 W/m²).",
+   "analogy": "A garden hose with a tap: shut the nozzle completely and the pressure is highest but no water flows (open circuit: max voltage, no current); open it fully and lots of water flows but with no pressure (short circuit). The useful 'power' is best somewhere in between.",
+   "remember": "$J_{sc}$ = $J_{ph}$; $V_{oc}$ ≈ 0.0259 × ln($J_{ph}$ ÷ J₀); $P_{\\max}$ = FF × $J_{sc}$ × $V_{oc}$; η = $P_{\\max}$ ÷ 1000 W/m²."
+  },
+  "band-diagram-light": {
+   "gist": "The band diagram shows what light and the load do inside the cell. At **short circuit** the hill (barrier) is still its full height and the light-generated carriers roll straight down it and out. As the load voltage rises, the hill gets lower and the electron and hole 'water levels' (quasi-Fermi levels) separate. At **open circuit** no current flows; the two levels are flat and their difference is exactly the cell's voltage, $qV_{oc}$. Some hill always remains, so $V_{oc}$ is always smaller than $V_{bi}$.",
+   "analogy": "Two water tanks (electrons and holes) that the light keeps pumping apart. If you connect them with a pipe (short circuit), water flows freely and the levels stay close. Close the pipe (open circuit) and the levels separate until leaking back balances the pump: that height difference is the voltage.",
+   "remember": "Open circuit: quasi-Fermi levels split by exactly $qV_{oc}$. $V_{oc}$ is always less than $V_{bi}$."
+  },
+  "equivalent-circuit": {
+   "gist": "Engineers draw a real solar cell as a simple circuit: a **current source** (the light making current), a **diode** (the junction, which lets some of that current leak back), a **shunt resistance** Rp (unwanted leaks around the junction) and a **series resistance** Rs (the resistance of the wires, contacts and silicon). Rs should be small and Rp large. Both, when bad, make the J-V curve less square and lower the fill factor. The **ideality factor** n says how 'ideal' the diode is (1 = perfect, 2 = lots of recombination in the junction).",
+   "analogy": "A water pump (light) filling a pipe system. The diode is a pressure-relief valve that opens when the pressure (voltage) gets high. A shunt is a leak in the pipe; a series resistance is a narrow section of pipe before the tap. Leaks and narrow pipes both waste pressure or flow.",
+   "remember": "Small Rs, big Rp. Bad Rs tilts the curve near $V_{oc}$; bad Rp tilts it near $J_{sc}$. Both lower the fill factor."
+  },
+  "operating-point": {
+   "gist": "When you connect something to a solar panel (a lamp, a heater), the panel can't just pick any voltage and current: both must also fit the device. For a resistor that's the straight line I = V/R. The **operating point** is where the panel's curve crosses that line. Only one resistance makes that crossing land on the maximum power point; that's why real PV systems use an electronic box (an MPP tracker) that keeps adjusting to find it.",
+   "analogy": "Like the gears on a bike: on the wrong gear you either spin your legs wildly with no force (too little resistance) or push hard but barely move (too much). Only the right gear gives you the most power.",
+   "remember": "Operating point = crossing of the module curve and the load line. Best resistance = $V_{mpp}$ ÷ $I_{mpp}$."
+  },
+  "eqe": {
+   "gist": "The **external quantum efficiency** (EQE) answers: 'of all photons of this colour that hit the cell, what fraction ends up as an electron in the wire?' 100 % would be perfect. Real cells lose some photons to reflection, to not absorbing them (long wavelengths) and to recombination (short wavelengths, near the surface). Multiply the EQE by the sunlight photons at every wavelength and add it all up, and you get the short-circuit current.",
+   "analogy": "A goalkeeper's save percentage, but for photons and per type of shot: how many of the blue shots, green shots, red shots end up as electrons.",
+   "remember": "EQE = electrons out ÷ photons in, per wavelength. Sum EQE × sunlight photons → $J_{sc}$."
+  }
+ },
+ "diagrams": {
+  "illuminated-profiles": "How many minority carriers there are at each position across the junction, with the light on. The shaded band is the 'catchment area' where light-generated carriers can reach the junction. The vertical axis is logarithmic: each gridline is 10 times more.",
+  "illuminated-jv": "The solar cell's current–voltage curve (blue), the dark diode curve (dashed) and the power the cell delivers (green). The shaded rectangle is the maximum power; the dashed box is $J_{sc}$ × $V_{oc}$. The fill factor is how much of the box the rectangle fills.",
+  "light-bands": "The band diagram of the cell under light, for the load voltage you choose, plus a small J-V and power graph below showing where you are on the curve. Watch the barrier shrink and the two dashed quasi-Fermi levels separate as you go from short circuit to open circuit.",
+  "equivalent-circuit": "The 'electronics drawing' of a solar cell (top) and the J-V curve it produces (bottom), compared with a perfect cell (dashed). The numbers in the drawing show where the current goes: into the diode, through the leak, or out to the load.",
+  "load-line": "The I-V curve of a solar module (blue) and straight lines for resistors (dashed). Where a line crosses the blue curve, that's where the module works with that resistor. The green curve connects every voltage–current combination that would give the maximum power; it just touches the module curve at the maximum power point."
+ },
+ "formulas": {
+  "f5-edge-eq": "**Minority carriers on one side = majority carriers on the other side × e^(−barrier ÷ 0.0259 V).** Only the few carriers with enough energy to climb the hill end up on the other side.",
+  "f5-law-junction": "**Minority carriers at the edge = their normal number × e^(voltage ÷ 0.0259 V).** Lowering the hill by 60 mV lets 10 times more over.",
+  "f5-diff-eq": "**Spreading − dying + being created by light = 0.** The bookkeeping (continuity) equation of week 3 for the minority carriers next to the junction.",
+  "f5-profile-dark": "**Extra carriers = (how many the voltage puts at the edge) × e^(−distance ÷ diffusion length).** They fade away as you move away from the junction.",
+  "f5-profile-light": "Far from the junction the light keeps the minority carriers at a high, flat level (G × τ). Near the junction the level is pulled to whatever the voltage sets. In between it changes smoothly over one diffusion length.",
+  "f5-J-edges": "**Diode current = (how fast electrons spread away on the p side + how fast holes spread away on the n side) × (e^(V/0.0259) − 1).** The first bracket is J₀.",
+  "f5-jph": "**Photocurrent = charge × generation rate × width of the catchment area.** Catchment = electron diffusion length + depletion width + hole diffusion length.",
+  "f5-jv-light": "**Cell current = diode current − photocurrent.** The dark diode curve shifted down by the light. Between 0 V and $V_{oc}$ the current is negative: the cell is *delivering* power.",
+  "f5-voc": "**Open-circuit voltage = 0.0259 V × ln(photocurrent ÷ J₀).** Twice as much light only adds 0.0259 × ln 2 ≈ 18 mV. A smaller J₀ (better material) gives a higher $V_{oc}$. Use the same units for both currents!",
+  "f5-ff": "**Fill factor = (power at the best point) ÷ ($J_{sc}$ × $V_{oc}$).** How much of the 'ideal box' the real curve fills. Good silicon cells: about 0.8.",
+  "f5-ff-approx": "A shortcut to estimate the best possible fill factor from $V_{oc}$ alone. First divide $V_{oc}$ by 0.0259 V, then plug that number in.",
+  "f5-eta": "**Efficiency = maximum power out ÷ sunlight power in = $J_{sc}$ × $V_{oc}$ × FF ÷ 1000 W/m².** E.g. 400 A/m² × 0.65 V × 0.8 ÷ 1000 = 20.8 %.",
+  "f5-circuit-lecture": "**Current = diode part (with the voltage reduced by the drop over Rs) + leak through Rp − photocurrent.** The real-cell version of the solar-cell equation. Rs steals voltage, Rp steals current.",
+  "f5-circuit": "The same real-cell equation written per area (current density J instead of current I). A × J is just the current I.",
+  "f5-two-diode": "Like the one-diode version, but with **two diodes**: one perfect (n = 1) and one for recombination inside the junction (n = 2). Know the idea, no need to calculate with it.",
+  "f5-load": "**Current through a resistor = voltage ÷ resistance; power = voltage × current = voltage² ÷ resistance.** 15 V across 4 Ω: 3.75 A and 56 W.",
+  "f5-eqe": "**EQE = electrons collected per second ÷ photons arriving per second**, at one wavelength. Divide the current by q to count electrons.",
+  "f5-jsc-eqe": "**Short-circuit current = charge × add up (EQE × sunlight photons) over all wavelengths.** The minus sign only means 'delivered current is counted negative'."
+ }
+}

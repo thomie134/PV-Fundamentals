@@ -1,0 +1,76 @@
+{
+ "concepts": {
+  "energy-power": {
+   "gist": "Energy is the 'stuff' that makes things happen: it heats, moves and lights things up. You can never make it or destroy it, only change its form (sunlight → electricity → heat in your kettle). **Power** is how *fast* energy is delivered: how many joules per second. A solar cell doesn't create energy; it catches a bit of the sunlight flowing past and turns it into electricity.",
+   "analogy": "Energy is the amount of water in a bucket; power is how fast the tap fills it. A 1000 W heater and a 100 W lamp can use the same energy, the heater just does it 10 times faster.",
+   "remember": "Energy is an amount (J or kWh), power is a rate (W = J per second). Energy only changes form."
+  },
+  "photons": {
+   "gist": "Light behaves in two ways. Sometimes it acts like a **wave** (a ripple with a certain distance between the crests: the wavelength). Sometimes it acts like a stream of tiny energy packets called **photons**. The shorter the wavelength, the more energy each photon carries: blue light packets pack more punch than red ones.",
+   "analogy": "Think of light as rain. The 'wave' picture tells you the colour of the rain; the 'photon' picture counts the individual drops. Blue drops are heavy, red drops are light, infrared drops are lighter still.",
+   "remember": "Short wavelength = high photon energy. Energy of one photon in eV ≈ 1240 divided by the wavelength in nm."
+  },
+  "blackbody": {
+   "gist": "Everything warm glows. You glow too, but in infrared that your eyes can't see. A **blackbody** is an ideal object that absorbs all light and glows only because of its temperature. The hotter it is, the more it glows *and* the more its glow shifts towards blue. The Sun (about 5800 K on the outside) glows like a blackbody with its peak in visible light.",
+   "analogy": "Heat a metal rod: first it glows dull red, then orange, then yellow-white. Hotter means brighter and bluer. That's exactly what the blackbody formulas describe.",
+   "remember": "Hotter → peak moves to shorter wavelengths (Wien) and total glow grows very fast, with T to the power 4 (Stefan–Boltzmann)."
+  },
+  "solar-spectrum": {
+   "gist": "Sunlight is a mix of many colours, and the **spectrum** shows how much power arrives at each wavelength. The total power is the area under that curve (about 1000 W per m² on a clear day on Earth). A solar cell can only use photons with enough energy to free an electron: photons with an energy above the **bandgap**. Lower-energy (longer-wavelength) photons go straight through, unused.",
+   "analogy": "Picture a vending machine that only accepts coins of 1 euro or more. Every coin of 1 euro or more buys exactly one candy bar (one electron), even a 2 euro coin. Smaller coins are just rejected. The bandgap is the price of the candy bar.",
+   "remember": "Area under the spectrum = total power. Each useful photon gives at most one electron; photons below the bandgap are lost."
+  },
+  "refraction-reflection": {
+   "gist": "When light goes from one material into another (air into glass or silicon), two things happen. Part of it **bounces back** (reflection) and the rest goes in but **changes direction** (refraction). The bigger the difference in 'optical density' (refractive index n), the more light bounces back. Bare silicon reflects about a third of the sunlight: a big loss for a solar cell.",
+   "analogy": "Like a shopping cart rolling from smooth floor onto carpet at an angle: the wheel that hits the carpet first slows down and the cart turns. And if light tries to leave a dense material at a very shallow angle, it can't get out at all and reflects back completely, like a stone skimming off water.",
+   "remember": "Big jump in refractive index = lots of reflection. Bare silicon reflects ≈ 30 %, so cells need tricks to keep the light in."
+  },
+  "anti-reflection": {
+   "gist": "To reduce that 30 % reflection, cells get a thin **coating** whose refractive index sits between air and silicon. Two small steps reflect less than one big step. If the coating is also exactly a quarter of a wavelength thick, the reflections from its top and bottom cancel each other out. A rough, **textured** surface helps too: light that bounces off one little pyramid hits the next one and gets a second chance to enter.",
+   "analogy": "Walking up to a high platform: one huge step is hard (lots of 'bounce back'), two medium steps are easy. And texture is like a pinball machine: the light keeps hitting surfaces until it finally goes in.",
+   "remember": "Coating index ≈ the geometric mean of the two sides; quarter-wave thickness makes the reflections cancel; texture gives extra chances."
+  },
+  "absorption": {
+   "gist": "Once light is inside the silicon, it gets absorbed bit by bit as it goes deeper. In every micrometre the same *fraction* is swallowed, so the light fades exponentially. Blue light is absorbed almost immediately near the surface; red and infrared light can travel hundreds of micrometres. That's why silicon wafers need to be fairly thick, or need tricks to bounce the light back and forth.",
+   "analogy": "Like walking into fog: every metre you lose the same percentage of visibility. Thick fog (strong absorption, blue light) blinds you after a few steps; thin fog (weak absorption, infrared) lets you see far.",
+   "remember": "Light intensity drops exponentially with depth. The 'penetration depth' 1/α is where 37 % is left."
+  }
+ },
+ "diagrams": {
+  "blackbody-explorer": "A graph of how strongly an object glows at each wavelength (colour), for one temperature. The horizontal axis is the wavelength, the vertical axis is how much power comes out at that wavelength. Move the temperature and watch where the peak sits and how big the curve gets.",
+  "spectrum-explorer": "The sunlight spectrum: how much light arrives at each wavelength. The shaded part is the light a solar cell with the chosen bandgap can use; everything to the right of the bandgap line passes through unused. The readouts turn the usable photons into a current.",
+  "interface-optics": "A light ray hitting the boundary between two materials. You see the ray coming in, the reflected ray bouncing off and the refracted ray going in at a different angle. The graph shows what percentage is reflected for every angle.",
+  "arc-coating": "A thin layer (the coating) on top of silicon. The graph shows how much light is reflected for different coating choices. The lowest point of the curve is the best coating.",
+  "absorption-depth": "Light entering a silicon wafer from the left and fading as it goes deeper. The curve shows how much light is left at each depth. Long wavelengths fade slowly and may leave the wafer before they're absorbed."
+ },
+ "formulas": {
+  "f1-work-power": "**Work = force × distance**, and **power = how much energy changes per second**. Lifting 10 N over 2 m costs 20 J; doing that in 1 s is 20 W.",
+  "f1-photon-energy": "**Photon energy = Planck's constant × frequency = Planck's constant × speed of light ÷ wavelength.** Shorter wavelength → more energy per photon. Shortcut: energy in eV ≈ 1240 ÷ wavelength in nm, so a 620 nm red photon has 2 eV.",
+  "f1-wavelength": "**Wavelength = speed of light ÷ (refractive index × frequency).** Inside glass or silicon light slows down, so its waves get squeezed closer together; the frequency (the colour) stays the same.",
+  "f1-planck": "This big formula just gives the **shape of the glow curve** of a hot object at temperature T: how much power at each wavelength. You won't need to calculate with it; know that it gives a hill-shaped curve that gets taller and shifts left when T rises.",
+  "f1-stefan": "**Total glow power per m² = a constant (σ) × temperature to the power 4.** Twice as hot (in kelvin) means 2⁴ = 16 times as much power. Always use kelvin.",
+  "f1-wien": "**Peak wavelength × temperature = a fixed number (about 0.0029 m·K).** So hotter objects peak at shorter wavelengths. The Sun at 5800 K: 0.0029 ÷ 5800 ≈ 500 nm, green light.",
+  "f1-airmass": "**Air mass = 1 ÷ cos(angle of the Sun from straight overhead).** It says how many 'atmospheres' the light has to cross. Sun overhead: AM 1. Sun at 48° from overhead: AM 1.5 (the standard).",
+  "f1-irradiance": "**Total power per m² = the area under the spectrum curve.** Add up the power at every wavelength.",
+  "f1-irradiation": "**Energy per m² = the area under the power-versus-time curve.** Add up the power over the whole day (or year) to get the energy, often in kWh per m².",
+  "f1-spectral-flux": "**Number of photons at a wavelength = power at that wavelength ÷ energy of one photon.** Divide the power by the size of each energy packet to count the packets.",
+  "f1-flux-mono": "**Photons per m² per second = light power per m² ÷ energy of one photon.** For a single colour (a laser or LED). E.g. 1 W/m² of 2 eV photons is about 3 × 10¹⁸ photons per m² per second.",
+  "f1-cutoff": "**Longest usable wavelength = Planck's constant × speed of light ÷ bandgap energy.** Photons with longer wavelengths don't have enough energy. Silicon (1.12 eV): about 1107 nm.",
+  "f1-jph": "**Current density = electron charge × number of absorbed photons per m² per second.** Each absorbed photon gives one electron, and each electron carries a charge q.",
+  "f1-snell": "**(index 1) × sin(angle in) = (index 2) × sin(angle out).** Going into a denser material (bigger n), the ray bends towards the perpendicular line.",
+  "f1-critical": "**sin(critical angle) = smaller index ÷ bigger index.** Inside the dense material, light that hits the surface at a shallower angle than this can't escape and is completely reflected back.",
+  "f1-rs": "A **Fresnel equation**: it gives how strongly the light wave bounces back for one direction of vibration (s). Plug in both indices and both angles (get the second angle from Snell's law first).",
+  "f1-rp": "The same idea as $r_s$, for the other direction of vibration (p). Together they tell you how much light is reflected at any angle.",
+  "f1-R-unpol": "**Reflected fraction of sunlight = the average of the two squared amplitudes.** Sunlight vibrates in all directions, so you average the s and p results (square them first: power goes with amplitude squared).",
+  "f1-R-normal": "**Reflected fraction (light straight on) = ((n₁ − n₂) ÷ (n₁ + n₂)) squared.** Air (1) to glass (1.5): (0.5 ÷ 2.5)² = 0.04, so 4 % bounces back. Air to silicon (≈ 3.5): about 30 %.",
+  "f1-pathlength": "**Distance travelled through a layer = thickness ÷ cos(angle inside).** A slanted ray takes a longer route through the same layer.",
+  "f1-arc-index": "**Best coating index = square root of (index outside × index of the absorber).** It sits exactly 'in the middle' so the two reflections are equally small. Air and silicon (3.5): √3.5 ≈ 1.9.",
+  "f1-arc-rtot": "**Total reflection = reflection at the top of the coating + reflection at the bottom.** The simple course method: treat both steps separately and add them.",
+  "f1-quarter-wave": "**Coating index × thickness = a quarter of the wavelength.** Then the light reflected from the bottom of the coating is exactly out of step with the light reflected from the top, and they cancel.",
+  "f1-complex-n": "**Complex refractive index = normal index + i × extinction coefficient.** The normal part n says how much light slows down and bends; the extra part κ says how strongly it gets absorbed.",
+  "f1-alpha": "**Absorption coefficient = 4π × extinction coefficient ÷ wavelength.** It turns κ into 'how much light is absorbed per unit of depth'.",
+  "f1-lambert-beer": "**Light left at depth z = light at the surface × e to the power (−α × z).** Every bit of depth swallows the same fraction. After a depth of 1/α only 37 % is left, after 2/α only 14 %.",
+  "f1-absorptance": "**Fraction absorbed = 1 − fraction that makes it through.** If 30 % comes out the back, 70 % was absorbed.",
+  "f1-penetration": "**Penetration depth = 1 ÷ absorption coefficient.** The depth where the light has faded to 37 %. Big α (strong absorption) → shallow penetration."
+ }
+}

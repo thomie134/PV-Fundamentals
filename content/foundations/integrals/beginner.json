@@ -1,0 +1,10 @@
+{
+ "lesson": {
+  "gist": "An **integral** is just **adding up lots of thin slices**: the area under a curve. Add up the power at every wavelength of the solar spectrum and you get the total power. That's the main thing you need: whenever you see ∫, think 'add it all up'.",
+  "analogy": "Working out how far you drove by adding up 'speed × each minute' for the whole trip: lots of small slices that together give the total distance.",
+  "remember": "∫ = add up slices = area under the curve."
+ },
+ "diagrams": {
+  "riemann-spectrum": "A spectrum cut into thin vertical strips. Each strip's area is (height × width); adding all strips gives the total. Thinner strips give a more exact answer."
+ }
+}

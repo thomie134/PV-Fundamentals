@@ -63,6 +63,8 @@ export interface DiagramMeta {
   week?: number;
   concept?: string;
   tryThis: string;
+  /** Beginner mode: "What am I looking at?" in plain words (from beginner.json). Rich text. */
+  simple?: string;
 }
 
 /* ---------------- Glossary & symbols ---------------- */
@@ -88,6 +90,8 @@ export interface GlossaryEntry {
   foundation?: string;
   /** Concept anchor where it is taught, e.g. "week-01#refraction-reflection". */
   taughtIn?: string;
+  /** Beginner mode: one or two sentences a 15-year-old understands (no jargon, no maths). */
+  simple?: string;
 }
 
 export interface SymbolEntry {
@@ -140,6 +144,8 @@ export interface FormulaEntry {
   concept?: string;
   diagram?: string;
   source: string;
+  /** Beginner mode: the formula read out loud in plain words (from beginner.json). Rich text. */
+  plain?: string;
 }
 
 /* ---------------- Questions ---------------- */
@@ -282,4 +288,28 @@ export interface FoundationMeta {
   /** Terms this lesson refreshes. */
   terms: string[];
   checks: (McqQuestion | NumericQuestion)[];
+}
+
+/* ---------------- Beginner layer ---------------- */
+
+/** "Explain like I'm 15" text for one concept or Foundations lesson. All fields are rich text. */
+export interface BeginnerConcept {
+  /** The idea in everyday words, no jargon. */
+  gist: string;
+  /** A picture from daily life. */
+  analogy?: string;
+  /** The one sentence to remember. */
+  remember?: string;
+}
+
+/** content/week-NN/beginner.json and content/foundations/<id>/beginner.json */
+export interface BeginnerFile {
+  /** Week: concept id → text. */
+  concepts?: Record<string, BeginnerConcept>;
+  /** Foundations: the lesson as a whole. */
+  lesson?: BeginnerConcept;
+  /** Diagram id → "What am I looking at?". */
+  diagrams?: Record<string, string>;
+  /** Formula id → the formula in words. */
+  formulas?: Record<string, string>;
 }

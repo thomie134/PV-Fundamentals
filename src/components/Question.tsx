@@ -5,7 +5,7 @@
  */
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { findConcept, foundationById, weekPath } from '@/lib/content';
+import { beginnerForConcept, findConcept, foundationById, weekPath } from '@/lib/content';
 import { gradeNumeric, type Grade } from '@/lib/grading';
 import { fmt, sci } from '@/lib/format';
 
@@ -79,6 +79,7 @@ export function QuestionCard({ question: q, number, exam = false, onExamScore, r
             </div>
           </header>
           <Rich text={q.prompt} ctx={ctx} className="qcard__prompt" />
+          {!exam && <IdeaFirst conceptId={q.concept} />}
 
           {q.type === 'mcq' && <McqBody options={q.options} exam={exam} reveal={reveal} onResult={report} ctx={ctx} />}
           {q.type === 'numeric' && <NumericBody answer={q.answer} exam={exam} reveal={reveal} onResult={report} />}
@@ -110,6 +111,31 @@ export function QuestionCard({ question: q, number, exam = false, onExamScore, r
         </SymbolCtx.Provider>
       </TermScope>
     </article>
+  );
+}
+
+/** Beginner mode: a collapsed reminder of the idea behind the question, in plain words. */
+function IdeaFirst({ conceptId }: { conceptId: string }) {
+  const { beginner } = useStore(settingsStore);
+  const [open, setOpen] = useState(false);
+  const text = beginner ? beginnerForConcept(conceptId) : undefined;
+  if (!text) return null;
+  return (
+    <div className="idea-first">
+      <button type="button" className="why__toggle" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+        ✦ {open ? 'Hide the idea' : 'Stuck? The idea first, in plain words'}
+      </button>
+      {open && (
+        <div className="idea-first__body">
+          <Rich text={text.gist} />
+          {text.remember && (
+            <p>
+              <strong>Remember:</strong> <Rich text={text.remember} inline />
+            </p>
+          )}
+        </div>
+      )}
+    </div>
   );
 }
 

@@ -1,0 +1,68 @@
+{
+ "concepts": {
+  "drift": {
+   "gist": "Free electrons and holes are always jiggling around randomly. Put an **electric field** (a voltage) across the silicon, and on top of the jiggling they start to slowly *drift*: holes along the field, electrons the opposite way. That drift is a current. How easily a carrier drifts is its **mobility**: electrons in silicon are about three times more mobile than holes.",
+   "analogy": "A crowd milling around a square is like random motion. Tilt the whole square slightly (the field) and, while everyone keeps milling, the crowd slowly slides downhill. Mobility says how slippery the floor is.",
+   "remember": "Drift current = charge × (number of carriers × mobility) × field. More carriers or more mobility → better conductor."
+  },
+  "diffusion": {
+   "gist": "Even without any field, carriers spread out from where there are many to where there are few, just because of their random motion. That's **diffusion**, and moving charge means current. The steeper the difference (the gradient), the bigger the current. Diffusion and mobility are linked: something that drifts easily also diffuses easily (the Einstein relation).",
+   "analogy": "Spray perfume in one corner of a room: soon you smell it everywhere. Nobody pushes the perfume; its molecules just wander randomly, and more wander out of the crowded corner than back in.",
+   "remember": "Carriers flow from crowded to empty. Current ∝ how steeply the density changes. D = mobility × 0.0259 V at room temperature."
+  },
+  "generation": {
+   "gist": "When a photon with enough energy (at least the bandgap) is absorbed, it frees one electron and leaves one hole: one **electron–hole pair**. Any energy above the bandgap is quickly lost as heat. Because light fades as it goes deeper, most pairs are made near the front: blue light makes them very close to the surface, infrared light deep inside.",
+   "analogy": "Throw balls at a wall of balloons that's many rows deep. The first rows pop most often, because fewer balls reach the back. Each pop (a pair) needs a ball that's strong enough; extra strength is just wasted.",
+   "remember": "One absorbed photon (energy ≥ bandgap) = one electron–hole pair. Generation is highest at the front and fades exponentially."
+  },
+  "recombination": {
+   "gist": "Freed electrons don't stay free forever. Sooner or later an electron falls back into a hole and both disappear: **recombination**. The energy goes into light (radiative), into kicking another carrier (Auger), or into the crystal via a defect or the surface (SRH and surface recombination). For a solar cell, recombination is the enemy: every recombined pair is lost current.",
+   "analogy": "Freed electrons are like escaped balloons, holes are the hands that want them back. Defects in the crystal and dirty surfaces are 'traps' where they meet much more easily. Cleaning and coating the surface (passivation) removes many of those meeting points.",
+   "remember": "Recombination destroys pairs. Defects, surfaces and very high doping speed it up. Good cells minimise it."
+  },
+  "lifetime": {
+   "gist": "The **lifetime** τ is how long, on average, an extra carrier survives before recombining. In that time it wanders randomly over a typical distance called the **diffusion length**, L = √(Dτ). If the diffusion length is bigger than the cell is thick, almost every carrier reaches the junction and is collected. If it's short, they die on the way.",
+   "analogy": "A delivery driver with a limited fuel tank: the lifetime is how long the fuel lasts, the diffusion length how far they get (driving randomly). If the warehouse (the junction) is within reach, the package arrives.",
+   "remember": "Lifetime = how long a carrier lives; diffusion length = how far it gets. L should be larger than the cell thickness."
+  },
+  "continuity": {
+   "gist": "The **continuity equation** is just bookkeeping. The number of carriers at a spot changes because of three things: carriers flowing in or out, carriers being created (generation), and carriers disappearing (recombination). When nothing changes in time (steady state), these three exactly balance, and solving that balance gives the carrier profile through the wafer.",
+   "analogy": "Your bank account: money changes by what comes in, what goes out, your salary (generation) and your spending (recombination). If the balance stays constant, income and spending cancel exactly.",
+   "remember": "Change = inflow − outflow + generation − recombination. Steady state: all of it adds to zero."
+  },
+  "pv-operation": {
+   "gist": "A solar cell does four jobs in a row. **1.** Absorb a photon and create an electron–hole pair. **2.** Let the carriers move (diffuse) without recombining. **3.** Separate electrons from holes at the junction (weeks 4–5). **4.** Collect them at the metal contacts so they can flow through your device. Lose a carrier at any step and it doesn't count.",
+   "analogy": "A relay race: grab the baton (absorb), run without dropping it (don't recombine), hand it over at the right line (the junction sorts electrons and holes), and cross the finish (the contacts).",
+   "remember": "Absorb → transport → separate → collect. Every step must succeed."
+  }
+ },
+ "diagrams": {
+  "drift-conductivity": "How well silicon conducts for different amounts of doping, for n-type and p-type. More dopants give more carriers, but the carriers also get slower (lower mobility).",
+  "diffusion-current": "A carrier density that drops from left to right (the line) and the current that this slope produces. A steeper line means more current.",
+  "generation-profile": "How many electron–hole pairs light creates at each depth in the wafer, for the chosen wavelength. The front is on the left.",
+  "lifetime-explorer": "How long carriers survive for each recombination mechanism and for all of them together. The total lifetime is always shorter than the shortest single one.",
+  "steady-state-profiles": "The number of extra carriers at each position in a piece of silicon under light, from the bookkeeping (continuity) equation. The ends show what the surfaces do to them."
+ },
+ "formulas": {
+  "f3-vdrift": "**Drift speed = mobility × electric field.** Electrons go against the field (minus sign), holes go with it.",
+  "f3-jdrift": "**Drift current = charge × (holes × hole mobility + electrons × electron mobility) × field.** Both carriers add up, even though they move in opposite directions (opposite charge, opposite direction: same current direction).",
+  "f3-sigma": "**Conductivity = charge × (electrons × their mobility + holes × their mobility).** In doped silicon you can usually keep only the majority term.",
+  "f3-jdiff-np": "**Diffusion current = charge × diffusion coefficient × slope of the density.** For holes there's a minus sign: holes flowing to the right are a current to the right, but they flow *down* the slope.",
+  "f3-jdiff": "The total diffusion current: the electron part plus the hole part, written for three dimensions (∇ just means 'the slope in every direction').",
+  "f3-einstein": "**Diffusion coefficient ÷ mobility = kT/q = 0.0259 V at room temperature.** So D = 0.0259 × μ. Mobility 1350 cm²/Vs gives D ≈ 35 cm²/s.",
+  "f3-jtotal": "**Total current = drift current + diffusion current.** Carriers can be pushed by a field and spread by diffusion at the same time.",
+  "f3-continuity": "**How fast the density changes = (net inflow) − recombination + generation.** Bookkeeping for electrons and for holes separately.",
+  "f3-steady": "**Spreading out (diffusion) − dying (recombination) + being created (generation) = 0.** The balance in steady state. Solving it gives the shape of the carrier profile.",
+  "f3-poisson": "**How the field changes = charge ÷ permittivity.** Charges create electric fields; this links them. Needed in week 4 for the junction.",
+  "f3-phi0": "**Photons = power ÷ energy per photon.** Same idea as in week 1: count the energy packets.",
+  "f3-G": "**Pairs made at depth x = photon flux × absorption coefficient × e^(−α × depth).** Most at the front, fading deeper in (Lambert–Beer again).",
+  "f3-Rd": "**Recombination rate = number of extra carriers ÷ their lifetime.** If there are 10¹⁴ extra and they live 1 ms, 10¹⁷ disappear per cm³ every second.",
+  "f3-decay": "After the light goes off, **the extra carriers fade away exponentially** with time constant τ: after one lifetime 37 % is left.",
+  "f3-tautot": "**1 ÷ total lifetime = sum of (1 ÷ each lifetime).** Several ways to die at once: the total lifetime is shorter than any single one. Two mechanisms of 1 ms each give 0.5 ms.",
+  "f3-L": "**Diffusion length = square root of (diffusion coefficient × lifetime).** How far a carrier wanders before it recombines. D = 30 cm²/s and τ = 1 ms gives about 1.7 mm.",
+  "f3-srh": "**Defect recombination rate = (capture constant × number of defects) × extra carriers.** More defects → faster recombination → shorter lifetime.",
+  "f3-auger": "**Auger rate grows with density cubed**: three carriers are involved. It only matters at very high doping or very strong light.",
+  "f3-surface": "**Surface recombination ∝ number of surface defects.** S (in cm/s) tells how 'hungry' a surface is for carriers. Passivation makes S small.",
+  "f3-np-current": "**Current = density × mobility × slope of the quasi-Fermi level.** A flat quasi-Fermi level means no current; a tilted one means current flows."
+ }
+}

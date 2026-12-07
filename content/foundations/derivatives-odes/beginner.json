@@ -1,0 +1,10 @@
+{
+ "lesson": {
+  "gist": "A **derivative** is just a **slope**: how fast something changes when you move a little bit. A steep slope in carrier density means lots of diffusion current. The 'second derivative' is how the slope itself changes: whether the curve bends up or down. A **differential equation** is a rule about slopes; solving it gives the curve. In week 3 two simple rules produce every carrier profile: straight lines/parabolas and exponentials.",
+  "analogy": "Driving: your position is the curve, your speed is its slope (first derivative), and pressing the gas or brake changes your speed (second derivative).",
+  "remember": "Derivative = slope. Flat curve = zero slope = no diffusion current."
+ },
+ "diagrams": {
+  "slope-explorer": "A curve with a line touching it at one point. The steepness of that touching line is the derivative there. Move the point and watch the slope change."
+ }
+}

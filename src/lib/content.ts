@@ -6,6 +6,8 @@ import type { ComponentType } from 'react';
 import glossaryData from '@content/glossary.json';
 import symbolsData from '@content/symbols.json';
 import type {
+  BeginnerConcept,
+  BeginnerFile,
   DiagramMeta,
   FoundationMeta,
   FormulaEntry,
@@ -30,6 +32,7 @@ const intuitionFiles = import.meta.glob<{ default: ComponentType }>('/content/we
 const conceptFiles = import.meta.glob<{ default: ComponentType }>('/content/week-*/concepts.mdx');
 const foundationMetaFiles = import.meta.glob<FoundationMetaFile>('/content/foundations/*/meta.json', { eager: true, import: 'default' });
 const foundationLessonFiles = import.meta.glob<{ default: ComponentType }>('/content/foundations/*/lesson.mdx');
+const beginnerFiles = import.meta.glob<BeginnerFile>(['/content/week-*/beginner.json', '/content/foundations/*/beginner.json'], { eager: true, import: 'default' });
 const diagramFiles = import.meta.glob<{ default: ComponentType<{ meta: DiagramMeta }> }>([
   '/content/week-*/diagrams/*.tsx',
   '/content/foundations/*/diagrams/*.tsx',
@@ -51,14 +54,31 @@ const q = byFolder(questionFiles);
 const f = byFolder(formulaFiles);
 const ex = byFolder(exampleFiles);
 const mis = byFolder(misconceptionFiles);
+const beg = byFolder(beginnerFiles);
+/* Beginner layer (beginner.json): merged into formulas and diagrams, looked up for concepts. */
+const beginnerFormula = new Map<string, string>();
+const beginnerDiagram = new Map<string, string>();
+const beginnerConcept = new Map<string, BeginnerConcept>();
+for (const b of Object.values(beginnerFiles)) {
+  for (const [k, v] of Object.entries(b.formulas ?? {})) beginnerFormula.set(k, v);
+  for (const [k, v] of Object.entries(b.diagrams ?? {})) beginnerDiagram.set(k, v);
+  for (const [k, v] of Object.entries(b.concepts ?? {})) beginnerConcept.set(k, v);
+}
+/** Plain-words text of a concept (week) for beginner mode. */
+export const beginnerForConcept = (id: string) => beginnerConcept.get(id);
+/** Plain-words text of a Foundations lesson for beginner mode. */
+export const beginnerForFoundation = (id: string) => beg[`/content/foundations/${id}`]?.lesson;
+
 export const questionsForWeek = (n: number): Question[] => q[weekFolder(n)] ?? [];
-export const formulasForWeek = (n: number): FormulaEntry[] => f[weekFolder(n)] ?? [];
+export const formulasForWeek = (n: number): FormulaEntry[] => (f[weekFolder(n)] ?? []).map((x) => (beginnerFormula.has(x.id) ? { ...x, plain: beginnerFormula.get(x.id) } : x));
 export const examplesForWeek = (n: number): WorkedExample[] => ex[weekFolder(n)] ?? [];
 export const misconceptionsForWeek = (n: number): Misconception[] => mis[weekFolder(n)] ?? [];
 
 export const allQuestions: Question[] = weeks.flatMap((w) => questionsForWeek(w.week));
 export const allFormulas: FormulaEntry[] = weeks.flatMap((w) => formulasForWeek(w.week));
 export const questionById = new Map(allQuestions.map((x) => [x.id, x]));
+/** Formulas that belong to a concept (formulas.json `concept`), in sheet order. */
+export const formulasForConcept = (conceptId: string) => allFormulas.filter((x) => x.concept === conceptId);
 
 export function loadIntuition(n: number) {
   return intuitionFiles[`${weekFolder(n)}/intuition.mdx`];
@@ -102,8 +122,8 @@ export const loadFoundationLesson = (id: string) => foundationLessonFiles[`/cont
 /* ---------------- Diagrams ---------------- */
 
 const diagramMetaIndex = new Map<string, DiagramMeta>();
-for (const w of weeks) for (const d of w.diagrams ?? []) diagramMetaIndex.set(d.id, { ...d, week: w.week });
-for (const fm of foundations) for (const d of fm.diagrams ?? []) diagramMetaIndex.set(d.id, d);
+for (const w of weeks) for (const d of w.diagrams ?? []) diagramMetaIndex.set(d.id, { ...d, week: w.week, simple: beginnerDiagram.get(d.id) });
+for (const fm of foundations) for (const d of fm.diagrams ?? []) diagramMetaIndex.set(d.id, { ...d, simple: beginnerDiagram.get(d.id) });
 export const diagramMeta = (id: string) => diagramMetaIndex.get(id);
 export const allDiagramIds = () => [...diagramMetaIndex.keys()];
 

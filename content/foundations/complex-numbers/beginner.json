@@ -1,0 +1,10 @@
+{
+ "lesson": {
+  "gist": "A complex number is just **two ordinary numbers packed together**: a 'real' part and an 'imaginary' part (the one with i). For light in a material, ñ = n + iκ: the first number n says how much the light slows down and bends, the second number κ says how fast it gets absorbed (fades). That's all you need it for in this course.",
+  "analogy": "Like a GPS location that needs two numbers (north and east) to describe one place: ñ needs two numbers to describe what a material does to light.",
+  "remember": "Real part n: speed and bending. Imaginary part κ: fading (absorption)."
+ },
+ "diagrams": {
+  "decaying-wave": "A light wave travelling through a material. n sets how squeezed the waves are; κ sets how quickly their height fades away."
+ }
+}

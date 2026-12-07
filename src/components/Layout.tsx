@@ -94,7 +94,7 @@ export function Layout() {
               type="button"
               className={`tool-btn ${settings.beginner ? 'is-on' : ''}`}
               aria-pressed={settings.beginner}
-              title="Beginner mode: more inline hints, 'why' steps open by default, Foundations links after mistakes"
+              title="Beginner mode: everything explained in plain words: an 'In plain words' box per section, what every letter in a formula means, formulas read out loud, simple glossary pop-ups, 'What am I looking at?' for diagrams, the idea behind each question"
               onClick={() => settingsStore.set((s) => ({ ...s, beginner: !s.beginner }))}
             >
               <span aria-hidden>✦</span> <span className="tool-btn__text">Beginner</span>

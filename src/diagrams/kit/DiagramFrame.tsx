@@ -6,7 +6,9 @@
 import { useState, type ReactNode } from 'react';
 import { SymbolCtx } from '@/components/contexts';
 import { Formula } from '@/components/Formula';
+import { Rich } from '@/components/Rich';
 import { TermScope } from '@/components/Term';
+import { settingsStore, useStore } from '@/lib/storage';
 import type { DiagramMeta, SymbolContext } from '@/lib/types';
 
 export interface FrameFormula {
@@ -30,7 +32,8 @@ export interface DiagramFrameProps {
 }
 
 export function DiagramFrame({ meta, ctx, controls, readouts, formulas, notice, caption, legend, children, layout = 'side' }: DiagramFrameProps) {
-  const [open, setOpen] = useState(false);
+  const { beginner } = useStore(settingsStore);
+  const [open, setOpen] = useState(beginner);
   return (
     <TermScope>
       <SymbolCtx.Provider value={ctx}>
@@ -40,6 +43,12 @@ export function DiagramFrame({ meta, ctx, controls, readouts, formulas, notice, 
             <h4 id={`diagram-${meta.id}-title`} className="diagram__title">
               {meta.title}
             </h4>
+            {beginner && meta.simple && (
+              <div className="diagram__simple">
+                <span className="simple__label">✦ What am I looking at?</span>
+                <Rich text={meta.simple} ctx={ctx} />
+              </div>
+            )}
             <p className="diagram__try">
               <span className="diagram__try-icon" aria-hidden>
                 ✦

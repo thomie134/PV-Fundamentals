@@ -1,0 +1,10 @@
+{
+ "lesson": {
+  "gist": "**Sine** and **cosine** turn an angle into a number between −1 and 1. In optics, angles are always measured from the **normal**: the line that stands straight up from the surface. **arcsin** goes the other way: from a number back to an angle. If a calculation asks for arcsin of something bigger than 1, there is no angle: in optics that means the light is totally reflected.",
+  "analogy": "A ladder against a wall: the angle of the ladder decides how high it reaches (sine) and how far its foot is from the wall (cosine).",
+  "remember": "Angles from the normal. sin and cos are always between −1 and 1. Check: calculator in degrees!"
+ },
+ "diagrams": {
+  "unit-circle": "A circle of radius 1 with an arrow at an angle. Its height is the sine and its horizontal distance is the cosine of that angle."
+ }
+}

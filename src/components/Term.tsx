@@ -27,7 +27,7 @@ import {
 import { Children, isValidElement, useContext, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { Link } from 'react-router-dom';
 import { findTerm, foundationById, glossaryById } from '@/lib/content';
-import { recordLookup } from '@/lib/storage';
+import { recordLookup, settingsStore, useStore } from '@/lib/storage';
 import type { GlossaryEntry } from '@/lib/types';
 import { TermRegistry, TermScopeCtx } from './contexts';
 import { Tex } from './Math';
@@ -146,6 +146,7 @@ function TermTrigger({ entry, children, active, innerRef }: { entry: GlossaryEnt
 export function TermCard({ initialId, onClose, startExpanded = false }: { initialId: string; onClose?: () => void; startExpanded?: boolean }) {
   const [stack, setStack] = useState<string[]>([initialId]);
   const [expanded, setExpanded] = useState(startExpanded);
+  const { beginner } = useStore(settingsStore);
   const entry = glossaryById.get(stack[stack.length - 1]);
   if (!entry) return null;
   const foundation = entry.foundation ? foundationById.get(entry.foundation) : undefined;
@@ -172,6 +173,11 @@ export function TermCard({ initialId, onClose, startExpanded = false }: { initia
         {entry.unit && <span className="badge">{entry.unit}</span>}
         <span className={`badge badge--${entry.category}`}>{entry.category === 'prerequisite' ? 'background' : 'course'}</span>
       </div>
+      {beginner && entry.simple && (
+        <p className="term-card__simple">
+          <span className="simple__label">✦ Simply put</span> {entry.simple}
+        </p>
+      )}
       <p className="term-card__short">{entry.short}</p>
 
       {expanded && (

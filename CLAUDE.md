@@ -31,7 +31,7 @@ content/                    ← all course content (no app code changes needed t
   data/                     reference datasets (+ raw/ sources, build with `npm run data`)
   foundations/<id>/         meta.json (+ checks), lesson.mdx, diagrams/*.tsx, verify.ts
   week-NN/                  meta.json, intuition.mdx, concepts.mdx, formulas.json, questions.json,
-                            examples.json, misconceptions.json, verify.ts, diagrams/*.tsx
+                            examples.json, misconceptions.json, beginner.json, verify.ts, diagrams/*.tsx
 src/
   lib/                      types.ts (content schema!), content.ts (glob loader), latexSymbols.ts,
                             grading.ts, storage.ts (localStorage), format.ts
@@ -69,6 +69,12 @@ that no typical-mistake value falls inside the tolerance. Numbers in solution te
 
 **Worked examples (`examples.json`)**: from the instruction session, `steps[] {title, body, why?}` + `answer` +
 `note` (errata, rounding differences). **Misconceptions**: `{wrong, right, tip?, concept?, foundation?}`.
+**Beginner mode (`beginner.json`, mandatory)**: "explain like I'm 15" layer, shown only when Beginner is on.
+`concepts {<id>: {gist, analogy?, remember?}}` (box at the top of each Concept; questions show it as "The idea first"),
+`diagrams {<id>: "What am I looking at?"}`, `formulas {<id>: the formula read out loud + tiny example}`; Foundations:
+`{lesson: {gist, analogy, remember}, diagrams}`; glossary entries get `simple` (one jargon-free sentence, plain text).
+Everyday words, short sentences, a picture from daily life; no new physics, numbers checked. Every displayed formula
+automatically gets a "Letters:" key from `symbols.json` in beginner mode. `npm run check` warns about anything missing.
 **Formulas (`formulas.json`)**: `sheet: true` only if on the official equation sheet; `eq` = book number;
 `when`, `note`, links to `concept`/`diagram`.
 
