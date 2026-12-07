@@ -1,0 +1,126 @@
+{
+  "id": "circuits",
+  "title": "Circuits: Ohm's law, power and I-V curves",
+  "summary": "Voltage, current and resistance; P = VI and who delivers power; the I-V curves of a resistor, a diode and a current source; parallel and series connections; reading an operating point. Everything week 5's equivalent circuit and load line need.",
+  "order": 9,
+  "context": "cell",
+  "weeks": [5],
+  "terms": [
+    "ohms-law",
+    "current-source",
+    "iv-curve",
+    "kirchhoff-current-law",
+    "load-line",
+    "operating-point"
+  ],
+  "diagrams": [
+    {
+      "id": "iv-elements",
+      "title": "I-V curves of circuit elements",
+      "tryThis": "Look at the resistor, the diode and the current source one by one; then pick the solar cell (source + diode in parallel) and find where the power becomes negative."
+    }
+  ],
+  "checks": [
+    {
+      "id": "fc-ohm",
+      "type": "numeric",
+      "week": 0,
+      "topic": "Ohm's law",
+      "concept": "operating-point",
+      "difficulty": 1,
+      "prerequisites": [],
+      "prompt": "A voltage of 12 V is applied across a 4 Ω resistor. What current flows through it?",
+      "answer": {
+        "value": 3,
+        "unit": "A",
+        "tolerance": 0.01,
+        "errors": [
+          {
+            "value": 48,
+            "feedback": "You multiplied. Ohm's law is $V = IR$, so $I = V/R$."
+          }
+        ]
+      },
+      "hints": [
+        "Which law links voltage, current and resistance?",
+        "$V = IR$",
+        "Solve for $I$: divide the voltage by the resistance."
+      ],
+      "solution": [
+        "$I = V/R = 12\\ \\mathrm{V} / 4\\ \\mathrm{\\Omega} = 3$ A."
+      ]
+    },
+    {
+      "id": "fc-power",
+      "type": "numeric",
+      "week": 0,
+      "topic": "Power in a resistor",
+      "concept": "operating-point",
+      "difficulty": 1,
+      "prerequisites": [],
+      "prompt": "A PV module drives a current of 3.0 A through a 5 Ω heating resistor. How much power does the resistor turn into heat?",
+      "answer": {
+        "value": 45,
+        "unit": "W",
+        "tolerance": 0.01,
+        "errors": [
+          {
+            "value": 15,
+            "feedback": "That is $I \\times R$, which is a voltage (15 V). The power is $P = VI = I^2R$."
+          }
+        ]
+      },
+      "hints": [
+        "Power is voltage times current.",
+        "$P = VI$ and $V = IR$, so $P = I^2R$.",
+        "First find the voltage across the resistor: $V = 3.0 \\times 5$."
+      ],
+      "solution": [
+        "$V = IR = 3.0 \\times 5 = 15$ V.",
+        "$P = VI = 15 \\times 3.0 = 45$ W (or directly $I^2R = 9 \\times 5 = 45$ W)."
+      ]
+    },
+    {
+      "id": "fc-parallel",
+      "type": "mcq",
+      "week": 0,
+      "topic": "Currents in parallel branches",
+      "concept": "equivalent-circuit",
+      "difficulty": 2,
+      "prerequisites": [],
+      "prompt": "A current source delivers 40 mA into three parallel branches: a diode takes 30 mA and a shunt resistor 4 mA. How much current flows into the third branch, the load?",
+      "options": [
+        {
+          "id": "a",
+          "text": "6 mA",
+          "correct": true,
+          "feedback": "Right: at a node the currents in equal the currents out (Kirchhoff's current law): 40 − 30 − 4 = 6 mA. This is exactly how a solar cell's photocurrent is shared."
+        },
+        {
+          "id": "b",
+          "text": "40 mA, because parallel branches all carry the same current",
+          "feedback": "Parallel branches share the same **voltage**; their currents add up to the total."
+        },
+        {
+          "id": "c",
+          "text": "74 mA",
+          "feedback": "You added all three. The diode and shunt currents are taken *out* of the source current; only the rest reaches the load."
+        },
+        {
+          "id": "d",
+          "text": "13.3 mA, one third of the source current",
+          "feedback": "Currents divide according to the branches, not equally."
+        }
+      ],
+      "hints": [
+        "What is conserved at a junction of wires?",
+        "Current in = current out (Kirchhoff's current law).",
+        "40 mA in; 30 mA and 4 mA leave through two branches."
+      ],
+      "solution": [
+        "Charge cannot pile up at a node: the source current splits over the branches, $I_{ph} = I_d + I_{sh} + I_{load}$.",
+        "$I_{load} = 40 - 30 - 4 = 6$ mA."
+      ]
+    }
+  ]
+}

@@ -4,7 +4,7 @@
   "summary": "SI prefixes, squared and cubed units, eV ↔ J, nm ↔ m, mA/cm² ↔ A/m²: the conversions behind most lost exam points.",
   "order": 1,
   "context": "general",
-  "weeks": [1,  2,  3,  4],
+  "weeks": [1,  2,  3,  4,  5],
   "terms": [
     "si-prefixes",
     "scientific-notation",

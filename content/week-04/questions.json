@@ -264,7 +264,7 @@
   "concept": "biased-junction",
   "difficulty": 2,
   "prerequisites": [],
-  "source": "Book exercise 8.5 (self-derived, not official)",
+  "source": "Book exercise 8.5 (official: answer book ch. 8, answer A)",
   "prompt": "The width of the space-charge region of a p-n junction is reduced by applying a voltage. Which statement is correct?",
   "options": [
    {
@@ -809,7 +809,7 @@
   "concept": "review-transport",
   "difficulty": 1,
   "prerequisites": [],
-  "source": "Book exercise 8.7(e) (instruction 4; self-derived, not official)",
+  "source": "Book exercise 8.7(e) (instruction 4; official: answer book ch. 8, 57 µm)",
   "prompt": "Room temperature, electron mobility in p-type c-Si $\\mu_n \\approx 1250$ cm²/Vs, $\\tau_n = 10^{-6}$ s. Calculate the electron diffusion length in µm.",
   "answer": {
    "value": 56.846,
@@ -840,7 +840,7 @@
   "concept": "review-transport",
   "difficulty": 1,
   "prerequisites": [],
-  "source": "Book exercise 8.7(f) (instruction 4; self-derived, not official)",
+  "source": "Book exercise 8.7(f) (instruction 4; official: answer book ch. 8, 7.81 × 10¹⁶ cm⁻³)",
   "prompt": "A drift current density of 120 A/cm² is required in p-type c-Si (hole mobility 480 cm²/Vs) with an applied field of 20 V/cm. What acceptor concentration is needed?",
   "answer": {
    "value": 7.8019e+16,
@@ -872,7 +872,7 @@
   "prerequisites": [
    "exp-log"
   ],
-  "source": "Book exercise 8.7(g) (instruction 4; self-derived, not official)",
+  "source": "Book exercise 8.7(g) (instruction 4; official: answer book ch. 8, 6.70 × 10¹⁴ cm⁻³)",
   "prompt": "Excess electrons ($10^{15}$ cm⁻³) were generated in p-type c-Si; the excess-carrier lifetime is 10 µs. The generation stops at $t = 0$. What is the excess electron density at $t = 4$ µs?",
   "answer": {
    "value": 670320000000000.0,
@@ -906,7 +906,7 @@
   "concept": "other-junctions",
   "difficulty": 3,
   "prerequisites": [],
-  "source": "Book exercise 8.9(a) (self-derived, not official)",
+  "source": "Book exercise 8.9(a) (official: answer book ch. 8, V_bi = 0.43 V)",
   "prompt": "Cu (work function 4.65 V) contacts n-type Si (electron affinity 4.01 eV, $N_D = 10^{16}$ cm⁻³, $N_C = 3.22 \\times 10^{19}$ cm⁻³) at 300 K. What is the built-in voltage $V_{bi}$ of this Schottky barrier?",
   "answer": {
    "value": 0.43119,
@@ -1098,8 +1098,8 @@
    "units"
   ],
   "points": 18,
-  "source": "Book exercise 8.7 (instruction 4; self-derived, not official)",
-  "prompt": "A p-doped c-Si wafer at room temperature: $n_i = 1.1 \\times 10^{10}$ cm⁻³, $N_A = 3 \\times 10^{16}$ cm⁻³. Take $N_C = 3.22 \\times 10^{19}$ cm⁻³ (sheet). **Self-derived, not official** (instruction 4 has no answers yet).",
+  "source": "Book exercise 8.7 (instruction 4; official: answer book ch. 8)",
+  "prompt": "A p-doped c-Si wafer at room temperature: $n_i = 1.1 \\times 10^{10}$ cm⁻³, $N_A = 3 \\times 10^{16}$ cm⁻³. Take $N_C = 3.22 \\times 10^{19}$ cm⁻³ (sheet). Checked against the official answer book (ch. 8); part (g) is an extra, self-derived reading.",
   "hints": [
    "Majority = doping, minority from mass action; under light add Δ.",
    "Diffusion: $J = qD\\,\\mathrm{d}n/\\mathrm{d}x$; drift: $J = qn\\mu\\xi$; $L = \\sqrt{D\\tau}$ with $D = \\mu k_BT/q$.",
@@ -1241,7 +1241,7 @@
     },
     "solution": [
      "$\\xi = 749/(1.602 \\times 10^{-19} \\times 10^{15} \\times 1350) = 3.47 \\times 10^3$ V/cm (official ex. 6.15: 3468 V/cm).",
-     "$V = \\xi \\times 2\\ \\mu\\mathrm{m} = 3468 \\times 2 \\times 10^{-4} = 0.69$ V."
+     "$V = \\xi \\times 2\\ \\mu\\mathrm{m} = 3468 \\times 2 \\times 10^{-4} = 0.69$ V. This is the official answer (answer book ch. 8)."
     ]
    },
    {
@@ -1263,7 +1263,7 @@
     },
     "solution": [
      "$\\xi(x) = \\frac{D_n}{\\mu_n}\\frac{1}{n}\\frac{\\mathrm{d}n}{\\mathrm{d}x}$, so $V = \\int\\xi\\,\\mathrm{d}x = \\frac{D_n}{\\mu_n}\\ln\\frac{n_1}{n_2} = \\frac{36}{1350}\\ln 27 = 0.088$ V.",
-     "The same relation gives $V_{bi}$ of a p-n junction. See the flag on this page: the exercise is ambiguous."
+     "The same relation gives $V_{bi}$ of a p-n junction. Self-derived, not official: the answer book gives 0.69 V (part f). See the flag on this page."
     ]
    },
    {
@@ -1367,8 +1367,8 @@
    "units"
   ],
   "points": 13,
-  "source": "Book exercise 8.6 (a)–(d) plus $J_0$ (self-derived, not official)",
-  "prompt": "A c-Si p-n junction cell, 1 × 1 cm², 180 µm thick. $N_A = 5 \\times 10^{16}$ cm⁻³ (p side), $N_D = 9 \\times 10^{18}$ cm⁻³ (n side). p side: $\\tau_n = 150$ µs, $D_n = 18$ cm²/s; n side: $\\tau_p = 70$ µs, $D_p = 6$ cm²/s. 300 K, all dopants ionised, ideal Shockley diode. Use the sheet constants: $n_i = 9.5 \\times 10^9$ cm⁻³ (from $N_C$, $N_V$, $E_G$), $N_C = 3.22 \\times 10^{19}$ cm⁻³. **Self-derived, not official.**",
+  "source": "Book exercise 8.6 (a)–(d) (official: answer book ch. 8) plus $J_0$ (self-derived, not official)",
+  "prompt": "A c-Si p-n junction cell, 1 × 1 cm², 180 µm thick. $N_A = 5 \\times 10^{16}$ cm⁻³ (p side), $N_D = 9 \\times 10^{18}$ cm⁻³ (n side). p side: $\\tau_n = 150$ µs, $D_n = 18$ cm²/s; n side: $\\tau_p = 70$ µs, $D_p = 6$ cm²/s. 300 K, all dopants ionised, ideal Shockley diode. No $n_i$ is given: use $n_i = 1.5 \\times 10^{10}$ cm⁻³ (as the answer book does) and the sheet $N_C = 3.22 \\times 10^{19}$ cm⁻³. Parts (a)–(d) checked against the official answer book; the $J_0$ part is self-derived, not official.",
   "hints": [
    "Minority densities and Fermi levels as in week 2.",
    "$V_{bi}$ and $W$ from the sheet (eqs. 8.16, 8.18).",
@@ -1385,12 +1385,12 @@
     "prompt": "Minority-carrier density in the p region (cm⁻³).",
     "points": 1,
     "answer": {
-     "value": 1803.7,
+     "value": 4500.0,
      "unit": "cm⁻³",
      "tolerance": 0.03
     },
     "solution": [
-     "$n_{p0} = n_i^2/N_A = (9.50 \\times 10^9)^2/5 \\times 10^{16} = 1.8 \\times 10^3$ cm⁻³ (n side: $p_{n0} = 10$ cm⁻³)."
+     "$n_{p0} = n_i^2/N_A = (1.5 \\times 10^{10})^2/5 \\times 10^{16} = 4.5 \\times 10^3$ cm⁻³ (n side: $p_{n0} = 25$ cm⁻³). Official: same."
     ]
    },
    {
@@ -1400,13 +1400,13 @@
     "prompt": "$E_F - E_C$ in the p-type quasi-neutral region (eV).",
     "points": 2,
     "answer": {
-     "value": -0.96741,
+     "value": -0.94377,
      "unit": "eV",
      "tolerance": 0,
      "absTolerance": 0.012
     },
     "solution": [
-     "$E_F - E_C = -0.02585\\ln(3.22 \\times 10^{19}/1.80 \\times 10^3) = -0.967$ eV. (n side: $-0.02585\\ln(3.22 \\times 10^{19}/9 \\times 10^{18}) = -0.033$ eV.)"
+     "$E_F - E_C = -0.02585\\ln(3.22 \\times 10^{19}/4.5 \\times 10^3) = -0.944$ eV (official −0.943 eV). (n side: $-0.02585\\ln(3.22 \\times 10^{19}/9 \\times 10^{18}) = -0.033$ eV; the answer book prints −0.034 eV.)"
     ]
    },
    {
@@ -1416,12 +1416,12 @@
     "prompt": "Built-in voltage (V).",
     "points": 2,
     "answer": {
-     "value": 0.93445,
+     "value": 0.91082,
      "unit": "V",
      "tolerance": 0.015
     },
     "solution": [
-     "$V_{bi} = 0.02585\\ln(5 \\times 10^{16} \\times 9 \\times 10^{18}/(9.50 \\times 10^9)^2) = 0.934$ V. (With $n_i = 1.5 \\times 10^{10}$: 0.911 V.)"
+     "$V_{bi} = 0.02585\\ln(5 \\times 10^{16} \\times 9 \\times 10^{18}/(1.5 \\times 10^{10})^2) = 0.911$ V. The answer book prints 0.909 V (its own numbers give 0.911 V). With the sheet $n_i = 9.5 \\times 10^9$ you would get 0.934 V."
     ]
    },
    {
@@ -1431,12 +1431,12 @@
     "prompt": "Width of the depletion region (µm).",
     "points": 2,
     "answer": {
-     "value": 0.15589,
+     "value": 0.15391,
      "unit": "µm",
      "tolerance": 0.03
     },
     "solution": [
-     "$W = \\sqrt{1.29 \\times 10^7 \\times 0.934 \\times (1/5 \\times 10^{16} + 1/9 \\times 10^{18})} = 1.56 \\times 10^{-5}$ cm = 0.156 µm."
+     "$W = \\sqrt{1.29 \\times 10^7 \\times 0.911 \\times (1/5 \\times 10^{16} + 1/9 \\times 10^{18})} = 1.54 \\times 10^{-5}$ cm = 0.154 µm (official 0.153 µm)."
     ]
    },
    {
@@ -1446,12 +1446,12 @@
     "prompt": "Depletion width as a percentage of the 180 µm wafer (%).",
     "points": 1,
     "answer": {
-     "value": 0.086607,
+     "value": 0.085504,
      "unit": "%",
      "tolerance": 0.03
     },
     "solution": [
-     "$0.156/180 \\times 100 = 0.087$ %. The doping is high enough that a thin layer of ions already holds enough charge for $V_{bi}$; the rest of the wafer is quasi-neutral."
+     "$0.154/180 \\times 100 = 0.085$ % (official 0.085 %). The doping is high enough that a thin layer of ions already holds enough charge for $V_{bi}$; the rest of the wafer is quasi-neutral. With $L_n = 520$ µm and $L_p = 205$ µm (official) carriers reach the junction by diffusion."
     ]
    },
    {
@@ -1461,19 +1461,19 @@
     "prompt": "Saturation current density $J_0$ (A/cm²).",
     "points": 3,
     "answer": {
-     "value": 1.0058e-13,
+     "value": 2.5093e-13,
      "unit": "A/cm²",
      "tolerance": 0.04,
      "errors": [
       {
-       "value": 1.9495e-12,
+       "value": 4.8638e-12,
        "feedback": "You used $L = D\\tau$. The diffusion length is $\\sqrt{D\\tau}$."
       }
      ]
     },
     "solution": [
-     "$L_n = \\sqrt{18 \\times 150 \\times 10^{-6}} = 0.052$ cm, $L_p = \\sqrt{6 \\times 70 \\times 10^{-6}} = 0.0205$ cm.",
-     "$J_0 = 1.602 \\times 10^{-19} \\times (9.50 \\times 10^9)^2 \\times \\left(\\frac{18}{0.052 \\times 5 \\times 10^{16}} + \\frac{6}{0.0205 \\times 9 \\times 10^{18}}\\right) = 1.0 \\times 10^{-13}$ A/cm²; 99.5 % from the p side."
+     "$L_n = \\sqrt{18 \\times 150 \\times 10^{-6}} = 0.052$ cm, $L_p = \\sqrt{6 \\times 70 \\times 10^{-6}} = 0.0205$ cm (official 519 µm and 205 µm).",
+     "$J_0 = 1.602 \\times 10^{-19} \\times (1.5 \\times 10^{10})^2 \\times \\left(\\frac{18}{0.052 \\times 5 \\times 10^{16}} + \\frac{6}{0.0205 \\times 9 \\times 10^{18}}\\right) = 2.5 \\times 10^{-13}$ A/cm²; 99.5 % from the p side. Self-derived, not official (the answer book does not ask for $J_0$)."
     ]
    },
    {

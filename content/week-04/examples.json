@@ -39,7 +39,7 @@
  {
   "id": "ex-8-7",
   "title": "Weeks 2–3 review in a p-type wafer",
-  "source": "Instruction 4 · Book exercise 8.7 (self-derived)",
+  "source": "Instruction 4 · Book exercise 8.7 (official: answer book ch. 8)",
   "concept": "review-transport",
   "context": "transport",
   "prompt": "p-type c-Si, $n_i = 1.1 \\times 10^{10}$, $N_A = 3 \\times 10^{16}$ cm⁻³. (a) n, p and $E_F - E_C$; (b) n and p under light with $\\Delta n = \\Delta p = 10^{14}$ cm⁻³; (c) diffusion current for $D = 36$ cm²/s and n falling linearly from $2.7 \\times 10^{16}$ to $10^{15}$ cm⁻³ over 2 µm, and its direction; (d) the voltage over the 2 µm that compensates it by drift ($\\mu_n = 1350$); (e) $L_n$ for $\\mu_n = 1250$, $\\tau_n = 1$ µs; (f) doping for $J_{drift} = 120$ A/cm² with $\\mu_p = 480$ and ξ = 20 V/cm; (g) Δn(t) and (h) R(t) for $\\Delta n_0 = 10^{15}$ cm⁻³, τ = 10 µs at 0, 1 and 4 µs.",
@@ -80,13 +80,13 @@
     "why": "Without generation $\\mathrm{d}\\Delta n/\\mathrm{d}t = -\\Delta n/\\tau$: exponential decay, and the rate falls with the density."
    }
   ],
-  "answer": "(a) $n = 4.0 \\times 10^3$, $p = 3 \\times 10^{16}$ cm⁻³, $E_F - E_C \\approx -0.95$ eV; (b) $n \\approx 10^{14}$, $p = 3.01 \\times 10^{16}$ cm⁻³; (c) 750 A/cm²; (d) 0.69 V (uniform field from n = 10¹⁵) or 0.088 V (local balance); (e) 56.8 µm; (f) $7.8 \\times 10^{16}$ cm⁻³; (g) $10^{15}$, $9.05 \\times 10^{14}$, $6.70 \\times 10^{14}$ cm⁻³; (h) $10^{20}$, $9.05 \\times 10^{19}$, $6.70 \\times 10^{19}$ cm⁻³s⁻¹.",
-  "note": "Self-derived, not official: instruction 4 has no official answers yet. Every number was computed with scripts (content/week-04/verify.ts). Parts (c) and (d) reuse the data of book ex. 6.14/6.15, whose official answers are 749 A/cm² and 3468 V/cm. Part (d) is ambiguous; see the flag on this page."
+  "answer": "(a) $n = 4.0 \\times 10^3$, $p = 3 \\times 10^{16}$ cm⁻³, $E_F - E_C \\approx -0.95$ eV; (b) $n \\approx 10^{14}$, $p = 3.01 \\times 10^{16}$ cm⁻³; (c) 750 A/cm²; (d) 0.69 V (official: uniform field from n = 10¹⁵; local balance would give 0.088 V) (local balance); (e) 56.8 µm; (f) $7.8 \\times 10^{16}$ cm⁻³; (g) $10^{15}$, $9.05 \\times 10^{14}$, $6.70 \\times 10^{14}$ cm⁻³; (h) $10^{20}$, $9.05 \\times 10^{19}$, $6.70 \\times 10^{19}$ cm⁻³s⁻¹.",
+  "note": "Checked against the official answer book (ch. 8): (a) $n_0 = 4.0 \\times 10^3$ cm⁻³, $E_F - E_C = -0.946$ eV; (b) $n \\approx 10^{14}$ cm⁻³; (c) 749 A/cm²; (d) 0.69 V; (e) 57 µm; (f) $7.81 \\times 10^{16}$ cm⁻³; (g) $9.05 \\times 10^{14}$ and $6.70 \\times 10^{14}$ cm⁻³; (h) $R_n = 6.70 \\times 10^{19}$ cm⁻³s⁻¹ at 4 µs. The local-balance value 0.088 V in (d) is self-derived, not official. Every number was computed with scripts (content/week-04/verify.ts)."
  },
  {
   "id": "ex-8-9a",
   "title": "A copper–silicon Schottky barrier",
-  "source": "Book exercise 8.9(a) (self-derived; book §8.3, not in lecture 4)",
+  "source": "Book exercise 8.9(a) (official: answer book ch. 8; book §8.3, not in lecture 4)",
   "concept": "other-junctions",
   "context": "junction",
   "prompt": "Cu (work function 4.65 V) on n-type Si (electron affinity 4.01 eV, $N_D = 10^{16}$ cm⁻³). Sketch the band diagram under a forward bias of 0.25 V and give the potential barrier for electrons in the conduction band.",
@@ -108,6 +108,6 @@
    }
   ],
   "answer": "Barrier from the metal: 0.64 V; from the semiconductor: $V_{bi} = 0.43$ V at 0 V, 0.18 V at 0.25 V forward bias.",
-  "note": "Self-derived, not official. Uses the sheet $N_C$ (not given in the exercise). Book §8.3 was not covered in lecture 4."
+  "note": "Matches the official answer book: $\\varphi_{Bn} = 0.64$ V, $\\varphi_n = 0.21$ V, $V_{bi} = 0.43$ V, and under 0.25 V forward bias $q(V_{bi} - V_a) = 0.18$ eV. Part (b) of the answer book gives W = 0.153 µm at 0.25 V. Uses the sheet $N_C$ (not given in the exercise). Book §8.3 was not covered in lecture 4."
  }
 ]

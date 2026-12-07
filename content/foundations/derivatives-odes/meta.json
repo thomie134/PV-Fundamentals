@@ -4,7 +4,7 @@
   "summary": "A derivative is a slope; a gradient drives diffusion; and two equations, y'' = −c and y'' = y/L², produce every carrier profile in week 3.",
   "order": 8,
   "context": "math",
-  "weeks": [3, 4],
+  "weeks": [3,  4,  5],
   "terms": ["derivative", "differential-equation", "boundary-condition"],
   "diagrams": [
     {

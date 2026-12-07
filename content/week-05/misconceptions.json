@@ -1,0 +1,76 @@
+[
+ {
+  "id": "m5-light-majority",
+  "wrong": "Light mainly increases the majority-carrier density.",
+  "right": "Light adds the **same amount** to both, but relative to the dark densities only the **minority** density changes much (by many orders of magnitude). That is what matters for the photocurrent and the voltage.",
+  "concept": "illuminated-junction"
+ },
+ {
+  "id": "m5-all-collected",
+  "wrong": "Every photogenerated carrier in the cell contributes to the current.",
+  "right": "Only carriers generated within about one **diffusion length** of the depletion region (or inside it) are collected: $J_{ph} = qG(L_n + W + L_p)$. The rest recombine.",
+  "concept": "illuminated-junction"
+ },
+ {
+  "id": "m5-field-everywhere",
+  "wrong": "The built-in field pulls the photogenerated carriers through the whole wafer.",
+  "right": "The field exists only in the thin depletion region. In the quasi-neutral wafer carriers move by **diffusion**; the field only separates them once they reach the junction.",
+  "concept": "illuminated-junction"
+ },
+ {
+  "id": "m5-voc-linear",
+  "wrong": "Half the light gives half the open-circuit voltage.",
+  "right": "$V_{oc}$ depends **logarithmically** on $J_{ph}$: half the light costs only about 18 mV. The current (and power) halves.",
+  "concept": "illuminated-jv",
+  "foundation": "exp-log"
+ },
+ {
+  "id": "m5-pmax-vocisc",
+  "wrong": "The maximum power of a cell is V_oc × I_sc.",
+  "right": "At $V_{oc}$ the current is zero and at $I_{sc}$ the voltage is zero. The maximum power is $V_{mpp}I_{mpp} = \\mathit{FF} \\cdot V_{oc}I_{sc}$, with FF ≈ 0.8.",
+  "concept": "illuminated-jv"
+ },
+ {
+  "id": "m5-units-voc",
+  "wrong": "In V_oc = (k_BT/q) ln(J_ph/J_0) the units of J_ph and J_0 do not matter, because of the logarithm.",
+  "right": "The ratio $J_{ph}/J_0$ must be dimensionless: put both in A/cm² (or both in A/m²). Mixing mA/cm² with A/cm² shifts $V_{oc}$ by $k_BT\\ln(1000)/q = 0.18$ V.",
+  "concept": "illuminated-jv",
+  "foundation": "units"
+ },
+ {
+  "id": "m5-sc-barrier",
+  "wrong": "At short circuit the photocurrent removes the barrier at the junction.",
+  "right": "At short circuit the voltage across the junction is zero, so the barrier is still $qV_{bi}$. It is the **load voltage** that lowers it, to $q(V_{bi} - V)$.",
+  "concept": "band-diagram-light"
+ },
+ {
+  "id": "m5-voc-vbi",
+  "wrong": "The open-circuit voltage equals the built-in voltage.",
+  "right": "$V_{oc}$ is the **quasi-Fermi-level splitting** under light, always smaller than $V_{bi}$ (0.69 V vs 0.94 V in instruction Q2). A barrier $q(V_{bi} - V_{oc})$ remains at open circuit.",
+  "concept": "band-diagram-light"
+ },
+ {
+  "id": "m5-rs-voc",
+  "wrong": "A higher series resistance lowers the open-circuit voltage.",
+  "right": "At open circuit no current flows, so $R_s$ drops no voltage: $V_{oc}$ is unchanged. $R_s$ tilts the curve **near** $V_{oc}$ and lowers the FF.",
+  "concept": "equivalent-circuit"
+ },
+ {
+  "id": "m5-rp-small",
+  "wrong": "The shunt resistance should be as small as possible, like the series resistance.",
+  "right": "A shunt is a leak parallel to the diode: it should be as **large** as possible. Small $R_p$ steals photocurrent and lowers FF (and $V_{oc}$).",
+  "concept": "equivalent-circuit"
+ },
+ {
+  "id": "m5-load-any",
+  "wrong": "A module delivers its rated (peak) power into any load.",
+  "right": "Only a load whose line passes through the **maximum power point** gets $P_{\\max}$. Other loads get less: 17 W instead of 57 W for the 1 Ω resistor in instruction Q1.",
+  "concept": "operating-point"
+ },
+ {
+  "id": "m5-eta-isc",
+  "wrong": "Efficiency = V_oc · I_sc / P_in.",
+  "right": "$\\eta = P_{\\max}/P_{in} = V_{oc}I_{sc}\\mathit{FF}/P_{in}$. Forgetting FF overestimates η by about 20–40 %.",
+  "concept": "illuminated-jv"
+ }
+]

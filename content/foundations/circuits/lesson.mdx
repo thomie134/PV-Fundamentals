@@ -1,0 +1,52 @@
+## Why this matters
+
+Week 5 turns the p-n junction into an electrical component: a solar cell is a current source with a diode and two resistors, connected to a load. To read that equivalent circuit you need only a handful of circuit rules. This lesson collects them.
+
+## Voltage, current, resistance
+
+- **Current** $I$ (ampere, A): charge per second through a wire. Per area it becomes a current density $J$ (A/m² or mA/cm²).
+- **Voltage** $V$ (volt, V): energy per charge between two points. For electrons it is the difference in (quasi-)Fermi level divided by $q$; that is what a voltmeter measures.
+- **Resistance** $R$ (ohm, Ω): how much voltage it takes to push a current through a component.
+
+<Term id="ohms-law">Ohm's law</Term> links them for a resistor:
+
+$$
+V = IR \qquad \Leftrightarrow \qquad I = \frac{V}{R}
+$$
+
+## Power, and who delivers it
+
+The power converted in a component is
+
+$$
+P = VI \qquad \left(= I^2R = \frac{V^2}{R}\ \text{for a resistor}\right)
+$$
+
+Sign convention of the course: measure $V$ and $I$ so that a component that **absorbs** power (a resistor, a diode in the dark) has $P = VI$ positive. A component that **delivers** power then has $P$ negative. That is why the lecture's solar-cell current $J = J_0[\exp(qV/k_BT) - 1] - J_{ph}$ is negative between 0 V and $V_{oc}$: the cell is a source there.
+
+## I-V curves of the elements
+
+An <Term id="iv-curve" /> shows which currents and voltages a component allows:
+
+| Element | I-V curve | In the solar-cell circuit |
+|---|---|---|
+| Resistor | straight line through the origin, slope $1/R$ | series resistance, shunt resistance, the load |
+| Diode | almost zero, then exponential: $I = I_0[\exp(qV/nk_BT) - 1]$ | the dark p-n junction |
+| <Term id="current-source" /> | horizontal line: the same current at every voltage | the photocurrent $I_{ph}$ |
+
+<Diagram id="iv-elements" />
+
+## Series and parallel
+
+- Components in **series** carry the **same current**; their voltages add.
+- Components in **parallel** share the **same voltage**; their currents add.
+
+At every junction of wires, the current flowing in equals the current flowing out (<Term id="kirchhoff-current-law" />). In a solar cell the photocurrent splits at one node: part flows back through the diode, part through the shunt, the rest to the load: $I_{load} = I_{ph} - I_d - I_{sh}$.
+
+## Operating point
+
+Connect two components (a solar module and a resistor) and both must agree on the current and the voltage. Draw both I-V curves in one graph; the crossing is the <Term id="operating-point" />. For a resistor the curve is the straight <Term id="load-line" /> $I = V/R$. Week 5's instruction question 1 is exactly this exercise.
+
+<KeyIdea>
+Series: same current. Parallel: same voltage. Node: currents add up. Two connected components: find the crossing of their I-V curves.
+</KeyIdea>

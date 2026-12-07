@@ -239,7 +239,7 @@ $$
 $J_0$ is set by the **minority carriers**, and the **lightly doped side dominates**, because its minority density $n_i^2/N$ is largest. In a solar cell $J_0$ should be as small as possible: longer diffusion lengths (cleaner material, fewer defects) lower it. Next week you will see that a smaller $J_0$ means a higher open-circuit voltage.
 </KeyIdea>
 
-For example, book ex. 8.6 (self-derived, sheet $n_i = 9.5 \times 10^9$ cm⁻³): $N_A = 5 \times 10^{16}$, $D_n = 18$ cm²/s, $\tau_n = 150$ µs on the p side and $N_D = 9 \times 10^{18}$, $D_p = 6$ cm²/s, $\tau_p = 70$ µs on the n side. Then $L_n = 520$ µm, $L_p = 205$ µm and $J_0 = 1.0 \times 10^{-13}$ A/cm²: 99.5 % of it from the electrons in the p side.
+For example, book ex. 8.6 (with $n_i = 1.5 \times 10^{10}$ cm⁻³ as in the answer book; $J_0$ is self-derived, not official): $N_A = 5 \times 10^{16}$, $D_n = 18$ cm²/s, $\tau_n = 150$ µs on the p side and $N_D = 9 \times 10^{18}$, $D_p = 6$ cm²/s, $\tau_p = 70$ µs on the n side. Then $L_n = 520$ µm, $L_p = 205$ µm and $J_0 = 2.5 \times 10^{-13}$ A/cm²: 99.5 % of it from the electrons in the p side.
 
 <Diagram id="shockley-jv" />
 
@@ -255,7 +255,7 @@ The Shockley equation assumes the Boltzmann approximation, an abrupt depletion r
 
 <Concept id="review-transport">
 
-The second exercise of instruction 4, **book ex. 8.7**, repeats the tools from weeks 2 and 3 for a p-type wafer with $n_i = 1.1 \times 10^{10}$ and $N_A = 3 \times 10^{16}$ cm⁻³. All answers here are **self-derived, not official**; the step-by-step versions are in the worked examples below.
+The second exercise of instruction 4, **book ex. 8.7**, repeats the tools from weeks 2 and 3 for a p-type wafer with $n_i = 1.1 \times 10^{10}$ and $N_A = 3 \times 10^{16}$ cm⁻³. All answers here match the **official answer book** (ch. 8); the step-by-step versions are in the worked examples below.
 
 - **(a)** $p = N_A = 3 \times 10^{16}$, $n = n_i^2/N_A = 4.0 \times 10^3$ cm⁻³. With the sheet's $N_C$: $E_F - E_C = -k_BT\ln(N_C/n) = -0.95$ eV.
 - **(b)** Under light: $n = 4.0 \times 10^3 + 10^{14} \approx 1.0 \times 10^{14}$ cm⁻³ (the minority density rises by ten orders of magnitude), $p = 3.01 \times 10^{16}$ cm⁻³ (hardly changes). This is <Term id="low-injection" />.
@@ -266,8 +266,8 @@ The second exercise of instruction 4, **book ex. 8.7**, repeats the tools from w
 - **(g)** $\Delta n(t) = \Delta n_0e^{-t/\tau}$: $10^{15}$, $9.05 \times 10^{14}$ and $6.70 \times 10^{14}$ cm⁻³ at 0, 1 and 4 µs.
 - **(h)** $R = \Delta n/\tau$: $1.0 \times 10^{20}$, $9.05 \times 10^{19}$ and $6.70 \times 10^{19}$ cm⁻³s⁻¹.
 
-<Flag title="Ex. 8.7(d): two readings, two answers">
-The official answer to the identical ex. 6.15 computes one field from the lowest density: $\xi = 749/(q \times 10^{15} \times 1350) = 3468$ V/cm, which over 2 µm is **0.69 V**. But the density changes across the zone, and the field that balances diffusion at *every* point is $\xi = (D/\mu)(1/n)\,\mathrm{d}n/\mathrm{d}x$. Integrating gives $V = (D/\mu)\ln(n_1/n_2) = (36/1350)\ln 27 =$ **0.088 V**. The second is the physically consistent answer, and it is exactly the relation behind $V_{bi}$ (Go deeper in the first concept). In an exam, state which assumption you make.
+<Flag title="Ex. 8.7(d): two readings; the official answer is 0.69 V">
+The official answer (answer book ch. 8, and the identical ex. 6.15) computes one field from the lowest density: $\xi = 749/(q \times 10^{15} \times 1350) = 3468$ V/cm, which over 2 µm is **0.69 V**. But the density changes across the zone, and the field that balances diffusion at *every* point is $\xi = (D/\mu)(1/n)\,\mathrm{d}n/\mathrm{d}x$. Integrating gives $V = (D/\mu)\ln(n_1/n_2) = (36/1350)\ln 27 =$ **0.088 V** (self-derived, not official). The second is the physically consistent answer, and it is exactly the relation behind $V_{bi}$ (Go deeper in the first concept). In an exam give the official 0.69 V, and state the assumption (one field from the lowest density).
 </Flag>
 
 </Concept>
@@ -301,6 +301,6 @@ with $\varphi_n$ the distance between $E_C$ and $E_F$ in the semiconductor. The 
 - A large barrier gives a rectifying <Term id="schottky-barrier" />: current by thermionic emission of *majority* carriers, $J = J_s[\exp(qV/k_BT) - 1]$ (eq. 8.51).
 - A small barrier, or a very thin one (heavy doping under the contact, so carriers tunnel through), gives an <Term id="ohmic-contact" />: what solar-cell contacts need.
 
-**Book ex. 8.9(a)** (self-derived, not official): Cu ($\varphi_m = 4.65$ V) on n-Si ($\chi = 4.01$ eV, $N_D = 10^{16}$ cm⁻³). $\varphi_{Bn} = 4.65 - 4.01 = 0.64$ V; $\varphi_n = 0.02585\ln(3.22 \times 10^{19}/10^{16}) = 0.21$ V, so $V_{bi} = 0.43$ V. Under 0.25 V forward bias the barrier seen from the semiconductor drops to $0.43 - 0.25 = 0.18$ V; from the metal side it stays 0.64 V.
+**Book ex. 8.9(a)** (matches the official answer book): Cu ($\varphi_m = 4.65$ V) on n-Si ($\chi = 4.01$ eV, $N_D = 10^{16}$ cm⁻³). $\varphi_{Bn} = 4.65 - 4.01 = 0.64$ V; $\varphi_n = 0.02585\ln(3.22 \times 10^{19}/10^{16}) = 0.21$ V, so $V_{bi} = 0.43$ V. Under 0.25 V forward bias the barrier seen from the semiconductor drops to $0.43 - 0.25 = 0.18$ V; from the metal side it stays 0.64 V.
 
 </Concept>

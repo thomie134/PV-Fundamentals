@@ -651,7 +651,9 @@
       "contexts": [
         "energy",
         "general",
-        "cell"
+        "cell",
+        "math",
+        "junction"
       ],
       "name": "power",
       "unit": "W = J s⁻¹",
@@ -1037,7 +1039,10 @@
       "latex": "I",
       "contexts": [
         "energy",
-        "cell"
+        "cell",
+        "math",
+        "junction",
+        "general"
       ],
       "name": "electric current",
       "unit": "A"
@@ -2703,6 +2708,428 @@
       "name": "acceptor density in the P-type material (heterojunction)",
       "unit": "cm⁻³",
       "glossary": "acceptor"
+    },
+    {
+      "id": "sym-R-cell",
+      "latex": "R",
+      "contexts": [
+        "cell",
+        "math",
+        "energy"
+      ],
+      "name": "resistance (of a load or resistor)",
+      "unit": "Ω",
+      "glossary": "ohms-law"
+    },
+    {
+      "id": "sym-Rs-cell",
+      "latex": "R_s",
+      "contexts": [
+        "cell",
+        "junction",
+        "general"
+      ],
+      "name": "series resistance",
+      "unit": "Ω (area-normalised: Ω cm²)",
+      "typical": "≈ 0.5–1 Ω cm² for a good c-Si cell",
+      "glossary": "series-resistance"
+    },
+    {
+      "id": "sym-Rp-cell",
+      "latex": "R_p",
+      "contexts": [
+        "cell",
+        "junction",
+        "general"
+      ],
+      "name": "shunt (parallel) resistance",
+      "unit": "Ω (area-normalised: Ω cm²)",
+      "typical": "> 1000 Ω cm² for a good cell",
+      "glossary": "shunt-resistance"
+    },
+    {
+      "id": "sym-Rsh",
+      "latex": "R_{sh}",
+      "contexts": [
+        "*"
+      ],
+      "name": "shunt resistance (same as R_p)",
+      "unit": "Ω",
+      "glossary": "shunt-resistance"
+    },
+    {
+      "id": "sym-Ropt",
+      "latex": "R_{opt}",
+      "contexts": [
+        "*"
+      ],
+      "name": "optimal load resistance, V_mpp/I_mpp",
+      "unit": "Ω",
+      "glossary": "maximum-power-point"
+    },
+    {
+      "id": "sym-Rload",
+      "latex": "R_{load}",
+      "contexts": [
+        "*"
+      ],
+      "name": "load resistance",
+      "unit": "Ω",
+      "glossary": "load-line"
+    },
+    {
+      "id": "sym-n-ideal",
+      "latex": "n",
+      "contexts": [
+        "cell"
+      ],
+      "name": "diode ideality factor",
+      "unit": "– (1 to 2)",
+      "typical": "1 ideal diode, ≈ 2 depletion-region recombination",
+      "glossary": "ideality-factor"
+    },
+    {
+      "id": "sym-A-cell",
+      "latex": "A",
+      "contexts": [
+        "cell",
+        "junction"
+      ],
+      "name": "cell (or module) area",
+      "unit": "m² or cm²",
+      "typical": "1 cm² test cell; 1.6 m² module"
+    },
+    {
+      "id": "sym-I0-cell",
+      "latex": "I_0",
+      "contexts": [
+        "cell",
+        "junction",
+        "general",
+        "math"
+      ],
+      "name": "saturation (dark) current, A·J_0",
+      "unit": "A",
+      "typical": "≈ 10⁻¹² A for a 1 cm² c-Si cell",
+      "glossary": "saturation-current-density"
+    },
+    {
+      "id": "sym-Iph",
+      "latex": "I_{ph}",
+      "contexts": [
+        "*"
+      ],
+      "name": "photocurrent (light-generated current)",
+      "unit": "A",
+      "typical": "≈ 40 mA for a 1 cm² c-Si cell at STC",
+      "glossary": "photocurrent-density"
+    },
+    {
+      "id": "sym-Iill",
+      "latex": "I_{ill}",
+      "contexts": [
+        "*"
+      ],
+      "name": "illumination (photo)current (lecture notation for I_ph)",
+      "unit": "A",
+      "glossary": "photocurrent-density"
+    },
+    {
+      "id": "sym-Id",
+      "latex": "I_d",
+      "contexts": [
+        "*"
+      ],
+      "name": "current through the diode",
+      "unit": "A",
+      "glossary": "equivalent-circuit"
+    },
+    {
+      "id": "sym-Ish",
+      "latex": "I_{sh}",
+      "contexts": [
+        "*"
+      ],
+      "name": "current through the shunt resistance",
+      "unit": "A",
+      "glossary": "shunt-resistance"
+    },
+    {
+      "id": "sym-Iload",
+      "latex": "I_{load}",
+      "contexts": [
+        "*"
+      ],
+      "name": "current delivered to the load",
+      "unit": "A",
+      "glossary": "load-line"
+    },
+    {
+      "id": "sym-Iin",
+      "latex": "I_{in}",
+      "contexts": [
+        "*"
+      ],
+      "name": "incident irradiance (book notation)",
+      "unit": "W m⁻² (mW cm⁻²)",
+      "typical": "1000 W m⁻² = 100 mW cm⁻² at STC",
+      "glossary": "irradiance"
+    },
+    {
+      "id": "sym-Jsc",
+      "latex": "J_{sc}",
+      "contexts": [
+        "*"
+      ],
+      "name": "short-circuit current density",
+      "unit": "A m⁻² (often mA cm⁻²)",
+      "typical": "≈ 35–42 mA cm⁻² for c-Si",
+      "glossary": "short-circuit-current"
+    },
+    {
+      "id": "sym-Vmpp",
+      "latex": "V_{mpp}",
+      "contexts": [
+        "*"
+      ],
+      "name": "voltage at the maximum power point",
+      "unit": "V",
+      "typical": "≈ 0.6 V for c-Si",
+      "glossary": "maximum-power-point"
+    },
+    {
+      "id": "sym-Jmpp",
+      "latex": "J_{mpp}",
+      "contexts": [
+        "*"
+      ],
+      "name": "current density at the maximum power point",
+      "unit": "A m⁻² (often mA cm⁻²)",
+      "glossary": "maximum-power-point"
+    },
+    {
+      "id": "sym-Impp",
+      "latex": "I_{mpp}",
+      "contexts": [
+        "*"
+      ],
+      "name": "current at the maximum power point",
+      "unit": "A",
+      "glossary": "maximum-power-point"
+    },
+    {
+      "id": "sym-VMPP",
+      "latex": "V_{MPP}",
+      "contexts": [
+        "*"
+      ],
+      "name": "voltage at the maximum power point",
+      "unit": "V",
+      "glossary": "maximum-power-point"
+    },
+    {
+      "id": "sym-JMPP",
+      "latex": "J_{MPP}",
+      "contexts": [
+        "*"
+      ],
+      "name": "current density at the maximum power point",
+      "unit": "A m⁻²",
+      "glossary": "maximum-power-point"
+    },
+    {
+      "id": "sym-voc-norm",
+      "latex": "v_{oc}",
+      "contexts": [
+        "*"
+      ],
+      "name": "normalised open-circuit voltage, qV_oc/(nk_BT)",
+      "unit": "–",
+      "typical": "≈ 26 for c-Si",
+      "glossary": "fill-factor"
+    },
+    {
+      "id": "sym-Vocnew",
+      "latex": "V_{oc,new}",
+      "contexts": [
+        "*"
+      ],
+      "name": "open-circuit voltage after the change",
+      "unit": "V",
+      "glossary": "open-circuit-voltage"
+    },
+    {
+      "id": "sym-Vj",
+      "latex": "V_j",
+      "contexts": [
+        "*"
+      ],
+      "name": "voltage across the junction (diode), V − IR_s",
+      "unit": "V",
+      "glossary": "series-resistance"
+    },
+    {
+      "id": "sym-Vload",
+      "latex": "V_{load}",
+      "contexts": [
+        "*"
+      ],
+      "name": "voltage across the load (= applied voltage V_a for the junction)",
+      "unit": "V",
+      "glossary": "load-line"
+    },
+    {
+      "id": "sym-LN",
+      "latex": "L_N",
+      "contexts": [
+        "*"
+      ],
+      "name": "electron diffusion length (book notation)",
+      "unit": "µm or cm",
+      "glossary": "diffusion-length"
+    },
+    {
+      "id": "sym-LP",
+      "latex": "L_P",
+      "contexts": [
+        "*"
+      ],
+      "name": "hole diffusion length (book notation)",
+      "unit": "µm or cm",
+      "glossary": "diffusion-length"
+    },
+    {
+      "id": "sym-npa",
+      "latex": "n_{pa}",
+      "contexts": [
+        "*"
+      ],
+      "name": "electron density at the p-side depletion edge under voltage V_a",
+      "unit": "cm⁻³",
+      "glossary": "law-of-the-junction",
+      "note": "Law of the junction: n_pa = n_p0 exp(qV_a/k_BT)."
+    },
+    {
+      "id": "sym-pna",
+      "latex": "p_{na}",
+      "contexts": [
+        "*"
+      ],
+      "name": "hole density at the n-side depletion edge under voltage V_a",
+      "unit": "cm⁻³",
+      "glossary": "law-of-the-junction",
+      "note": "Law of the junction: p_na = p_n0 exp(qV_a/k_BT)."
+    },
+    {
+      "id": "sym-EFNn",
+      "latex": "E_{FN\\text{-}n}",
+      "contexts": [
+        "*"
+      ],
+      "name": "electron quasi-Fermi level in the n region (lecture 5 notation)",
+      "unit": "eV",
+      "glossary": "quasi-fermi-level"
+    },
+    {
+      "id": "sym-EFPp",
+      "latex": "E_{FP\\text{-}p}",
+      "contexts": [
+        "*"
+      ],
+      "name": "hole quasi-Fermi level in the p region (lecture 5 notation)",
+      "unit": "eV",
+      "glossary": "quasi-fermi-level"
+    },
+    {
+      "id": "sym-Jnpdiff",
+      "latex": "J^{\\mathrm{diff}}_{np}",
+      "contexts": [
+        "*"
+      ],
+      "name": "electron (minority) diffusion current from the p side",
+      "unit": "A/cm²",
+      "glossary": "diffusion"
+    },
+    {
+      "id": "sym-Jpndiff",
+      "latex": "J^{\\mathrm{diff}}_{pn}",
+      "contexts": [
+        "*"
+      ],
+      "name": "hole (minority) diffusion current from the n side",
+      "unit": "A/cm²",
+      "glossary": "diffusion"
+    },
+    {
+      "id": "sym-Psi-phlambda",
+      "latex": "\\Psi_{\\mathrm{ph},\\lambda}",
+      "contexts": [
+        "*"
+      ],
+      "name": "incident photon flux at wavelength λ (photons per second)",
+      "unit": "s⁻¹",
+      "glossary": "external-quantum-efficiency"
+    },
+    {
+      "id": "sym-Psi",
+      "latex": "\\Psi",
+      "contexts": [
+        "cell"
+      ],
+      "name": "incident photon flux (photons per second)",
+      "unit": "s⁻¹",
+      "glossary": "photon-flux"
+    },
+    {
+      "id": "sym-Gopt",
+      "latex": "G_{opt}",
+      "contexts": [
+        "*"
+      ],
+      "name": "optical generation rate",
+      "unit": "cm⁻³ s⁻¹",
+      "glossary": "generation-rate"
+    },
+    {
+      "id": "sym-Omega",
+      "latex": "\\Omega",
+      "contexts": [
+        "*"
+      ],
+      "name": "ohm, the unit of resistance",
+      "unit": "V/A",
+      "glossary": "ohms-law"
+    },
+    {
+      "id": "sym-EQE",
+      "latex": "\\mathrm{EQE}",
+      "contexts": [
+        "*"
+      ],
+      "name": "external quantum efficiency",
+      "unit": "– (0 to 1)",
+      "typical": "> 0.9 for c-Si at 500–900 nm",
+      "glossary": "external-quantum-efficiency"
+    },
+    {
+      "id": "sym-Rs-tr",
+      "latex": "R_s",
+      "contexts": [
+        "transport"
+      ],
+      "name": "surface recombination rate",
+      "unit": "cm⁻² s⁻¹",
+      "glossary": "surface-recombination"
+    },
+    {
+      "id": "sym-Rp-tr",
+      "latex": "R_p",
+      "contexts": [
+        "transport"
+      ],
+      "name": "net recombination rate of holes",
+      "unit": "cm⁻³ s⁻¹",
+      "glossary": "recombination"
     }
   ]
 }

@@ -1,0 +1,1629 @@
+[
+ {
+  "id": "w5-assumptions",
+  "type": "mcq",
+  "week": 5,
+  "topic": "Ideal diode",
+  "concept": "ideal-diode-derivation",
+  "difficulty": 1,
+  "prerequisites": [],
+  "source": "Lecture 5 slide 7; book App. B.1",
+  "prompt": "Which of these is **not** one of the assumptions behind the ideal (Shockley) diode equation?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Recombination inside the depletion region carries most of the current.",
+    "feedback": "Right: the ideal diode assumes *no* recombination or generation in the depletion region, so the current is constant across it. Recombination there is what an ideality factor of 2 describes.",
+    "correct": true
+   },
+   {
+    "id": "b",
+    "text": "Low injection: the excess minority density stays far below the majority density.",
+    "feedback": "This is an assumption (slide 7): it keeps the majority density, and so the field-free quasi-neutral regions, unchanged."
+   },
+   {
+    "id": "c",
+    "text": "No electric field in the quasi-neutral regions, so carriers there only diffuse.",
+    "feedback": "This is an assumption (slide 7): it reduces the continuity equation to a pure diffusion equation."
+   },
+   {
+    "id": "d",
+    "text": "The Boltzmann approximation holds and the depletion region is abrupt.",
+    "feedback": "Both are assumptions (slide 7)."
+   }
+  ],
+  "hints": [
+   "Look at slide 7: five assumptions.",
+   "Which statement would make the current change across the depletion region?",
+   "Recombination in the depletion region gives a current ∝ exp(qV/2k_BT)."
+  ],
+  "solution": [
+   "The ideal diode assumes: Boltzmann approximation, abrupt depletion region, low injection, no field and no generation in the quasi-neutral regions, and **no** recombination or generation in the depletion region (slide 7).",
+   "With those, the current equals the sum of the two minority diffusion currents at the depletion edges."
+  ]
+ },
+ {
+  "id": "w5-law-junction",
+  "type": "mcq",
+  "week": 5,
+  "topic": "Law of the junction",
+  "concept": "ideal-diode-derivation",
+  "difficulty": 2,
+  "prerequisites": [],
+  "source": "Lecture 5 slides 12–14; book eq. B.1",
+  "prompt": "A forward voltage $V_a$ is applied. What is the electron density at the edge of the depletion region on the p side?",
+  "options": [
+   {
+    "id": "a",
+    "text": "$n_{p0}\\exp(qV_a/k_BT)$",
+    "feedback": "Right: the barrier drops by $qV_a$, so the Boltzmann factor grows by $\\exp(qV_a/k_BT)$ (slide 14).",
+    "correct": true
+   },
+   {
+    "id": "b",
+    "text": "$n_{p0}$, unchanged",
+    "feedback": "That is the value in equilibrium (or at short circuit under light). Forward bias injects electrons."
+   },
+   {
+    "id": "c",
+    "text": "$N_D\\exp(-qV_a/k_BT)$",
+    "feedback": "The density depends on the barrier $q(V_{bi} - V_a)$: $N_D\\exp(-q(V_{bi} - V_a)/k_BT)$. You dropped $V_{bi}$ and flipped the sign."
+   },
+   {
+    "id": "d",
+    "text": "$n_{p0} + qV_a/k_BT$",
+    "feedback": "The dependence is exponential, not linear."
+   }
+  ],
+  "hints": [
+   "How high is the barrier under forward bias?",
+   "$n_{pa} = n_{n0}\\exp(-q(V_{bi} - V_a)/k_BT)$",
+   "Split the exponential: $n_{n0}e^{-qV_{bi}/k_BT} = n_{p0}$."
+  ],
+  "solution": [
+   "$n_{pa} = n_{n0}\\exp\\left(-\\frac{q(V_{bi} - V_a)}{k_BT}\\right) = n_{n0}e^{-qV_{bi}/k_BT}\\,e^{qV_a/k_BT} = n_{p0}\\exp\\left(\\frac{qV_a}{k_BT}\\right)$ (slide 14)."
+  ]
+ },
+ {
+  "id": "w5-j0-meaning",
+  "type": "mcq",
+  "week": 5,
+  "topic": "Saturation current",
+  "concept": "ideal-diode-derivation",
+  "difficulty": 2,
+  "prerequisites": [],
+  "source": "Lecture 5 slide 24",
+  "prompt": "Two otherwise identical cells differ only in their p-side lifetime: cell A has τ_n = 100 µs, cell B has τ_n = 10 µs. Which statement is correct?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Cell B has the larger $J_0$ and the lower $V_{oc}$.",
+    "feedback": "Right: shorter lifetime → shorter $L_n$ → larger $J_0 \\propto 1/L_n$ → lower $V_{oc}$. More recombination, larger $J_0$ (slide 24).",
+    "correct": true
+   },
+   {
+    "id": "b",
+    "text": "Cell B has the smaller $J_0$ because fewer carriers survive.",
+    "feedback": "$J_0$ measures recombination: *more* recombination gives a *larger* $J_0$."
+   },
+   {
+    "id": "c",
+    "text": "Both have the same $J_0$: it depends only on doping and $n_i$.",
+    "feedback": "$J_0 = qn_i^2(D_n/(L_nN_A) + \\dots)$ contains the diffusion length."
+   },
+   {
+    "id": "d",
+    "text": "Cell B has the larger $J_0$ and therefore the higher $V_{oc}$.",
+    "feedback": "$V_{oc} = (k_BT/q)\\ln(J_{ph}/J_0 + 1)$: a larger $J_0$ *lowers* $V_{oc}$."
+   }
+  ],
+  "hints": [
+   "How does τ enter $J_0$?",
+   "$L_n = \\sqrt{D_n\\tau_n}$ and $J_0 \\propto D_n/(L_nN_A)$.",
+   "Then use $V_{oc} = (k_BT/q)\\ln(J_{ph}/J_0 + 1)$."
+  ],
+  "solution": [
+   "$L_n$ drops by $\\sqrt{10}$, so the (dominant) p-side part of $J_0$ grows by $\\sqrt{10} = 3.2$.",
+   "$V_{oc}$ falls by about $(k_BT/q)\\ln 3.2 = 30$ mV. Slide 24: “a diode with a larger recombination will have a larger $J_0$”."
+  ]
+ },
+ {
+  "id": "w5-light-minority",
+  "type": "mcq",
+  "week": 5,
+  "topic": "Illumination",
+  "concept": "illuminated-junction",
+  "difficulty": 1,
+  "prerequisites": [],
+  "source": "Lecture 5 slides 29–32",
+  "prompt": "A p-type region ($N_A = 10^{16}$ cm⁻³) is illuminated uniformly, giving an excess $\\Delta n = \\Delta p = 10^{13}$ cm⁻³. What happens?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The electron density rises by many orders of magnitude; the hole density changes by only 0.1 %.",
+    "feedback": "Right: minority carriers are hugely affected, majority carriers hardly (low injection).",
+    "correct": true
+   },
+   {
+    "id": "b",
+    "text": "Both densities rise by the same factor.",
+    "feedback": "They rise by the same *amount* (Δn = Δp), not the same factor. For the majority carriers $10^{13}$ is tiny compared with $10^{16}$."
+   },
+   {
+    "id": "c",
+    "text": "The hole density rises most, because holes are the majority.",
+    "feedback": "The added amount is the same; relative to $10^{16}$ holes it is negligible."
+   },
+   {
+    "id": "d",
+    "text": "Nothing changes: in steady state generation equals recombination.",
+    "feedback": "Steady state means constant densities, but at a higher level: $\\Delta n = G\\tau$."
+   }
+  ],
+  "hints": [
+   "Compare the excess with the dark densities.",
+   "Dark: $p \\approx 10^{16}$, $n \\approx n_i^2/N_A \\approx 10^4$ cm⁻³.",
+   "Δn = Δp = $10^{13}$."
+  ],
+  "solution": [
+   "$n$: from ≈ $10^4$ to ≈ $10^{13}$ cm⁻³, a factor $10^9$. $p$: from $10^{16}$ to $1.001 \\times 10^{16}$ cm⁻³.",
+   "Light changes the minority density, and that is what matters for the photocurrent and the quasi-Fermi level splitting."
+  ]
+ },
+ {
+  "id": "w5-collection",
+  "type": "mcq",
+  "week": 5,
+  "topic": "Photocurrent",
+  "concept": "illuminated-junction",
+  "difficulty": 2,
+  "prerequisites": [],
+  "source": "Lecture 5 slides 33, 50–51; book eq. 8.34",
+  "prompt": "Under uniform generation, which photogenerated carriers contribute to the photocurrent of an ideal p-n junction?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Those generated in the depletion region or within about one diffusion length of it.",
+    "feedback": "Right: $J_{ph} = qG(L_n + W + L_p)$. Further away they recombine before reaching the field.",
+    "correct": true
+   },
+   {
+    "id": "b",
+    "text": "All carriers generated anywhere in the wafer.",
+    "feedback": "Only if the diffusion lengths are much longer than the wafer. In general carriers further than about L recombine."
+   },
+   {
+    "id": "c",
+    "text": "Only those generated inside the depletion region, where the field is.",
+    "feedback": "The quasi-neutral regions contribute too: minority carriers *diffuse* to the depletion edge first."
+   },
+   {
+    "id": "d",
+    "text": "Only the majority carriers, because there are more of them.",
+    "feedback": "The photocurrent is a flow of minority carriers across the junction."
+   }
+  ],
+  "hints": [
+   "How does a carrier generated outside the depletion region get to the junction?",
+   "Diffusion over a typical distance L before recombination.",
+   "$J_{ph} = qG(L_n + W + L_p)$"
+  ],
+  "solution": [
+   "Minority carriers diffuse about one diffusion length before they recombine. Those that reach the depletion edge are swept across by the field (slide 33).",
+   "So the collection region is $L_n + W + L_p$ and $J_{ph} = qG(L_n + W + L_p)$ (eq. 8.34)."
+  ]
+ },
+ {
+  "id": "w5-superposition",
+  "type": "mcq",
+  "week": 5,
+  "topic": "Illuminated J-V",
+  "concept": "illuminated-jv",
+  "difficulty": 1,
+  "prerequisites": [],
+  "source": "Lecture 5 slide 51; book Fig. 8.10",
+  "prompt": "How is the J-V curve of an ideal illuminated diode related to its dark curve?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It is the dark curve shifted down by $J_{ph}$.",
+    "feedback": "Right: $J = J_0[\\exp(qV/k_BT) - 1] - J_{ph}$, superposition (book Fig. 8.10).",
+    "correct": true
+   },
+   {
+    "id": "b",
+    "text": "It is the dark curve shifted to the right by $V_{oc}$.",
+    "feedback": "The shift is in current, not voltage."
+   },
+   {
+    "id": "c",
+    "text": "It is the dark curve multiplied by $J_{ph}/J_0$.",
+    "feedback": "The photocurrent is *added* (with a minus sign), not multiplied."
+   },
+   {
+    "id": "d",
+    "text": "It has a completely different shape, because light changes the junction.",
+    "feedback": "In the ideal model the junction behaves the same; the photocurrent simply adds."
+   }
+  ],
+  "hints": [
+   "Write down eq. 8.33.",
+   "Compare it with the dark Shockley equation.",
+   "What does the term $-J_{ph}$ do to a graph?"
+  ],
+  "solution": [
+   "Eq. 8.33 is the dark Shockley equation plus a constant $-J_{ph}$.",
+   "A constant subtracted from a function shifts its graph down: the illuminated curve is the dark one shifted down by $J_{ph}$."
+  ]
+ },
+ {
+  "id": "w5-voc-light",
+  "type": "mcq",
+  "week": 5,
+  "topic": "Open-circuit voltage",
+  "concept": "illuminated-jv",
+  "difficulty": 2,
+  "prerequisites": [],
+  "source": "Book eq. 9.1",
+  "prompt": "A cell has $V_{oc} = 0.65$ V at one sun (300 K). A cloud halves the irradiance, so $J_{ph}$ halves. What is the new $V_{oc}$, approximately?",
+  "options": [
+   {
+    "id": "a",
+    "text": "0.63 V",
+    "feedback": "Right: $\\Delta V_{oc} = (k_BT/q)\\ln(1/2) = -18$ mV.",
+    "correct": true
+   },
+   {
+    "id": "b",
+    "text": "0.325 V",
+    "feedback": "$V_{oc}$ depends on the *logarithm* of $J_{ph}$, not linearly."
+   },
+   {
+    "id": "c",
+    "text": "0.46 V",
+    "feedback": "That would be a factor $1/\\sqrt 2$; the dependence is logarithmic."
+   },
+   {
+    "id": "d",
+    "text": "0.65 V, because $V_{oc}$ does not depend on the light",
+    "feedback": "It does, but only weakly (logarithmically)."
+   }
+  ],
+  "hints": [
+   "How does $V_{oc}$ depend on $J_{ph}$?",
+   "$V_{oc} \\approx \\frac{k_BT}{q}\\ln\\frac{J_{ph}}{J_0}$",
+   "$\\ln(x/2) = \\ln x - \\ln 2$."
+  ],
+  "solution": [
+   "$V_{oc,new} - V_{oc} = \\frac{k_BT}{q}\\ln\\frac{1}{2} = -0.02585 \\times 0.693 = -0.018$ V.",
+   "So $V_{oc} \\approx 0.632$ V. The current halves, the voltage barely moves: the power roughly halves."
+  ]
+ },
+ {
+  "id": "w5-sc-band",
+  "type": "mcq",
+  "week": 5,
+  "topic": "Band diagram under light",
+  "concept": "band-diagram-light",
+  "difficulty": 2,
+  "prerequisites": [],
+  "source": "Lecture 5 slides 57–59; book Fig. 8.9b",
+  "prompt": "An illuminated p-n junction is short-circuited. What does its band diagram show?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The band step is still $qV_{bi}$; in the quasi-neutral regions the minority quasi-Fermi levels split off from the majority ones.",
+    "feedback": "Right (slide 59): no voltage at the contacts, so the barrier is unchanged, but light raises the minority densities.",
+    "correct": true
+   },
+   {
+    "id": "b",
+    "text": "Flat quasi-Fermi levels split by $qV_{oc}$.",
+    "feedback": "That is the open-circuit picture."
+   },
+   {
+    "id": "c",
+    "text": "One flat Fermi level, exactly as in the dark.",
+    "feedback": "Light creates excess carriers, so the junction is not in equilibrium: two quasi-Fermi levels."
+   },
+   {
+    "id": "d",
+    "text": "The band step disappears because the photocurrent flows.",
+    "feedback": "The barrier only changes with the voltage across the junction, which is zero here."
+   }
+  ],
+  "hints": [
+   "What is the voltage across the junction at short circuit?",
+   "Barrier $= q(V_{bi} - V)$.",
+   "Is the cell in equilibrium under light?"
+  ],
+  "solution": [
+   "At short circuit $V = 0$, so the barrier stays $qV_{bi}$ (slide 59, book p. 98).",
+   "The excess minority carriers split the quasi-Fermi levels in the bulk; near the junction they slope back, and that slope carries the photocurrent."
+  ]
+ },
+ {
+  "id": "w5-oc-qfl",
+  "type": "mcq",
+  "week": 5,
+  "topic": "Open circuit",
+  "concept": "band-diagram-light",
+  "difficulty": 2,
+  "prerequisites": [],
+  "source": "Lecture 5 slides 61–63; book eqs. 8.31–8.32",
+  "prompt": "Why are the quasi-Fermi levels flat in an illuminated cell at open circuit?",
+  "options": [
+   {
+    "id": "a",
+    "text": "No net current flows, and a current needs a gradient in a quasi-Fermi level ($J_n = \\mu_nn\\,\\mathrm{d}E_{Fn}/\\mathrm{d}x$).",
+    "feedback": "Right (eqs. 8.30–8.32). Their splitting is $qV_{oc}$.",
+    "correct": true
+   },
+   {
+    "id": "b",
+    "text": "Because the cell is in thermal equilibrium at open circuit.",
+    "feedback": "Not equilibrium: light keeps generating carriers, so there are two quasi-Fermi levels, split by $qV_{oc}$."
+   },
+   {
+    "id": "c",
+    "text": "Because the depletion region disappears at open circuit.",
+    "feedback": "A barrier $q(V_{bi} - V_{oc})$ remains."
+   },
+   {
+    "id": "d",
+    "text": "Because generation stops at open circuit.",
+    "feedback": "Generation continues; it is balanced by recombination."
+   }
+  ],
+  "hints": [
+   "What links current and quasi-Fermi levels?",
+   "$J_n = \\mu_nn\\,\\frac{\\mathrm{d}E_{Fn}}{\\mathrm{d}x}$",
+   "At open circuit, $J = 0$."
+  ],
+  "solution": [
+   "With $J = 0$ everywhere, both $\\mathrm{d}E_{Fn}/\\mathrm{d}x$ and $\\mathrm{d}E_{Fp}/\\mathrm{d}x$ vanish (eq. 8.32).",
+   "The two flat levels are separated by $qV_{oc} = E_{FN\\text{-}n} - E_{FP\\text{-}p}$ (slide 72): that is what the voltmeter reads."
+  ]
+ },
+ {
+  "id": "w5-rs-effect",
+  "type": "mcq",
+  "week": 5,
+  "topic": "Series resistance",
+  "concept": "equivalent-circuit",
+  "difficulty": 2,
+  "prerequisites": [],
+  "source": "Lecture 5 slide 79; book Fig. 9.4a",
+  "prompt": "The series resistance of a cell increases (all else equal). Which statement is correct?",
+  "options": [
+   {
+    "id": "a",
+    "text": "$V_{oc}$ stays the same, but the curve tilts near $V_{oc}$ and the fill factor drops.",
+    "feedback": "Right: at open circuit $I = 0$, so $IR_s = 0$. Near the MPP the drop $IR_s$ lowers the voltage.",
+    "correct": true
+   },
+   {
+    "id": "b",
+    "text": "$I_{sc}$ stays the same and $V_{oc}$ drops.",
+    "feedback": "It is the other way round: $R_s$ leaves $V_{oc}$ unchanged; only a very large $R_s$ lowers $I_{sc}$."
+   },
+   {
+    "id": "c",
+    "text": "The curve tilts near $I_{sc}$.",
+    "feedback": "That is the signature of a small shunt resistance."
+   },
+   {
+    "id": "d",
+    "text": "Nothing changes, because the series resistance is outside the cell.",
+    "feedback": "$R_s$ is part of the cell (bulk, contacts, metal fingers) and carries the full current."
+   }
+  ],
+  "hints": [
+   "What current flows through $R_s$ at open circuit?",
+   "$V_j = V - IR_s$",
+   "Where on the curve is $I$ largest?"
+  ],
+  "solution": [
+   "At open circuit $I = 0$: no drop over $R_s$, so $V_{oc}$ is unchanged.",
+   "At the MPP and below, $IR_s$ lowers the junction voltage: the curve leans over near $V_{oc}$ (slide 79) and FF drops."
+  ]
+ },
+ {
+  "id": "w5-rp-effect",
+  "type": "mcq",
+  "week": 5,
+  "topic": "Shunt resistance",
+  "concept": "equivalent-circuit",
+  "difficulty": 2,
+  "prerequisites": [],
+  "source": "Lecture 5 slide 80; book §9.3",
+  "prompt": "What causes a **low** shunt resistance $R_p$, and what does it do?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Leakage paths (edges, crystal defects, pinholes); the curve tilts near $I_{sc}$ and FF drops.",
+    "feedback": "Right (slide 80).",
+    "correct": true
+   },
+   {
+    "id": "b",
+    "text": "Resistance of the metal fingers; the curve tilts near $V_{oc}$.",
+    "feedback": "Those cause series resistance."
+   },
+   {
+    "id": "c",
+    "text": "A high doping level; $I_{sc}$ doubles.",
+    "feedback": "A shunt cannot add current; it steals photocurrent."
+   },
+   {
+    "id": "d",
+    "text": "A thick wafer; $V_{oc}$ rises.",
+    "feedback": "Unrelated. A low $R_p$ lowers FF and, if very low, $V_{oc}$."
+   }
+  ],
+  "hints": [
+   "A shunt is a leak in parallel with the diode.",
+   "At V = 0 no current goes through it; at higher V more and more does.",
+   "Slide 80 lists the causes."
+  ],
+  "solution": [
+   "$R_p$ results from leakage across the junction around the edges, crystal defects, pinholes and impurity precipitates (slide 80).",
+   "A small $R_p$ draws $V/R_p$ from the photocurrent: the curve tilts near $I_{sc}$ and the FF drops. $R_p$ should be as large as possible."
+  ]
+ },
+ {
+  "id": "w5-book-9-5b",
+  "type": "mcq",
+  "week": 5,
+  "topic": "Equivalent circuit",
+  "concept": "equivalent-circuit",
+  "difficulty": 3,
+  "prerequisites": [],
+  "source": "Book exercise 9.5(b) (self-derived, not official)",
+  "prompt": "Which statement about a non-ideal J-V curve is true?",
+  "options": [
+   {
+    "id": "a",
+    "text": "The inverse of the slope of the curve at $V = V_{oc}$ is approximately the series resistance.",
+    "feedback": "Right: at $V_{oc}$ the diode conducts strongly, so the curve is steep and its inverse slope is dominated by $R_s$.",
+    "correct": true
+   },
+   {
+    "id": "b",
+    "text": "The inverse of the slope at $V = V_{oc}$ is approximately the shunt resistance.",
+    "feedback": "The shunt shows up at $V = 0$ (near $J_{sc}$), where the diode is off."
+   },
+   {
+    "id": "c",
+    "text": "An increase in shunt resistance decreases the fill factor.",
+    "feedback": "A larger shunt resistance means less leakage: the FF *increases*."
+   },
+   {
+    "id": "d",
+    "text": "A large current through the shunt branch increases the efficiency.",
+    "feedback": "Shunt current is photocurrent lost inside the cell: it lowers the efficiency."
+   }
+  ],
+  "hints": [
+   "Which element dominates the slope at $V_{oc}$, which at $V = 0$?",
+   "At $V_{oc}$ the diode is a near-short; at $V = 0$ it is off.",
+   "Inverse slope = dV/dI."
+  ],
+  "solution": [
+   "At $V_{oc}$ the diode is strongly forward biased (tiny dynamic resistance), so $\\mathrm{d}V/\\mathrm{d}I \\approx R_s$ (+ diode). At $V = 0$, $\\mathrm{d}V/\\mathrm{d}I \\approx R_p$.",
+   "A larger $R_p$ raises FF; shunt current lowers η. Self-derived, not official."
+  ]
+ },
+ {
+  "id": "w5-ideality",
+  "type": "mcq",
+  "week": 5,
+  "topic": "Ideality factor",
+  "concept": "equivalent-circuit",
+  "difficulty": 2,
+  "prerequisites": [],
+  "source": "Book §9.1.4, Fig. 9.1",
+  "prompt": "A cell has an ideality factor $n = 2$ instead of 1 (same $V_{oc}$). What happens to the maximum fill factor?",
+  "options": [
+   {
+    "id": "a",
+    "text": "It drops: the knee of the J-V curve becomes softer.",
+    "feedback": "Right: $v_{oc} = V_{oc}/(nk_BT/q)$ halves, and FF from eq. 9.3 falls (0.83 → 0.72 at 0.6 V).",
+    "correct": true
+   },
+   {
+    "id": "b",
+    "text": "It rises, because more recombination makes the curve steeper.",
+    "feedback": "The exponential $\\exp(qV/nk_BT)$ becomes *less* steep with larger n."
+   },
+   {
+    "id": "c",
+    "text": "It stays the same: FF depends only on $R_s$ and $R_p$.",
+    "feedback": "Even without resistances FF depends on $v_{oc} = qV_{oc}/nk_BT$."
+   },
+   {
+    "id": "d",
+    "text": "It doubles.",
+    "feedback": "FF can never exceed 1; it drops."
+   }
+  ],
+  "hints": [
+   "Where does n appear?",
+   "$\\exp(qV/nk_BT)$ and $v_{oc} = qV_{oc}/(nk_BT)$",
+   "Put a smaller $v_{oc}$ into eq. 9.3."
+  ],
+  "solution": [
+   "With n = 2 the diode current rises half as steeply (in log scale). The normalised voltage halves.",
+   "Eq. 9.3: FF(0.6 V, n = 1) = 0.83, FF(0.6 V, n = 2) = 0.72. A high n also signals strong recombination, so $V_{oc}$ tends to be lower too (book p. 115–116)."
+  ]
+ },
+ {
+  "id": "w5-eqe",
+  "type": "mcq",
+  "week": 5,
+  "topic": "External quantum efficiency",
+  "concept": "eqe",
+  "difficulty": 2,
+  "prerequisites": [],
+  "source": "Book exercise 9.6 (self-derived, not official)",
+  "prompt": "Which statement about the external quantum efficiency (EQE) is **false**?",
+  "options": [
+   {
+    "id": "a",
+    "text": "Photons with an energy below the bandgap increase the EQE of the solar cell.",
+    "feedback": "Right, this is false: sub-bandgap photons are not absorbed by the absorber, so they create no collected carriers. EQE is zero there.",
+    "correct": true
+   },
+   {
+    "id": "b",
+    "text": "The EQE depends on both the absorption of light and the collection of charge carriers.",
+    "feedback": "True: EQE counts collected electrons per incident photon, so optical and electrical losses both lower it."
+   },
+   {
+    "id": "c",
+    "text": "The EQE of a crystalline silicon solar cell cannot be larger than 1.",
+    "feedback": "True for c-Si: one photon creates at most one collected electron-hole pair here."
+   },
+   {
+    "id": "d",
+    "text": "A short-circuit current density can be obtained by integrating EQE times the AM1.5 photon flux.",
+    "feedback": "True: eq. 9.9 (sheet 9.10)."
+   }
+  ],
+  "hints": [
+   "What is EQE a ratio of?",
+   "$\\mathrm{EQE}(\\lambda) = I_{ph}(\\lambda)/(q\\Psi_{\\mathrm{ph},\\lambda})$",
+   "Can a photon with $E \\lt E_G$ create an electron-hole pair?"
+  ],
+  "solution": [
+   "EQE = collected electrons per incident photon at one wavelength (eq. 9.6).",
+   "Photons below the bandgap are not absorbed in the absorber: they contribute nothing. Book §9.2 is not in lecture 5; self-derived, not official."
+  ]
+ },
+ {
+  "id": "w5-voc-calc",
+  "type": "numeric",
+  "week": 5,
+  "topic": "Open-circuit voltage",
+  "concept": "illuminated-jv",
+  "difficulty": 1,
+  "prerequisites": [
+   "exp-log",
+   "units"
+  ],
+  "source": "Book eq. 9.1",
+  "prompt": "An ideal c-Si cell at 300 K has $J_0 = 1.0 \\times 10^{-13}$ A/cm² and $J_{ph} = 38$ mA/cm². Calculate its open-circuit voltage.",
+  "answer": {
+   "value": 0.6893,
+   "unit": "V",
+   "tolerance": 0.01,
+   "errors": [
+    {
+     "value": 0.29936,
+     "feedback": "You used $\\log_{10}$. Eq. 9.1 needs the natural logarithm."
+    },
+    {
+     "value": 0.86788,
+     "feedback": "You divided 38 (mA/cm²) by $J_0$ in A/cm². Put both in the same unit: $J_{ph} = 0.038$ A/cm²."
+    }
+   ]
+  },
+  "hints": [
+   "Set $J = 0$ in the illuminated diode equation.",
+   "$V_{oc} = \\frac{k_BT}{q}\\ln\\left(\\frac{J_{ph}}{J_0} + 1\\right)$",
+   "Same units: 38 mA/cm² = 0.038 A/cm²."
+  ],
+  "solution": [
+   "$J_{ph}/J_0 = 0.038/10^{-13} = 3.8 \\times 10^{11}$, $\\ln(\\dots) = 26.7$.",
+   "$V_{oc} = 0.02585 \\times 26.7 = 0.689$ V."
+  ]
+ },
+ {
+  "id": "w5-ff-91",
+  "type": "numeric",
+  "week": 5,
+  "topic": "Fill factor",
+  "concept": "illuminated-jv",
+  "difficulty": 1,
+  "prerequisites": [],
+  "source": "Book exercise 9.1 (self-derived, not official)",
+  "prompt": "A solar cell has $P_{\\max} = 1.5$ W, $V_{oc} = 0.6$ V and $I_{sc} = 2.8$ A. What is its fill factor?",
+  "answer": {
+   "value": 0.89286,
+   "unit": "",
+   "tolerance": 0.01,
+   "errors": [
+    {
+     "value": 1.12,
+     "feedback": "You inverted the fraction. FF = $P_{\\max}/(V_{oc}I_{sc})$ is always below 1."
+    }
+   ]
+  },
+  "hints": [
+   "FF compares the maximum power with an ideal rectangle.",
+   "$\\mathit{FF} = \\frac{P_{\\max}}{V_{oc}I_{sc}}$",
+   "$V_{oc}I_{sc} = 0.6 \\times 2.8$."
+  ],
+  "solution": [
+   "$\\mathit{FF} = \\frac{1.5}{0.6 \\times 2.8} = \\frac{1.5}{1.68} = 0.893$. (High for silicon; the book exercise uses round numbers.) Self-derived, not official."
+  ]
+ },
+ {
+  "id": "w5-eta-92",
+  "type": "numeric",
+  "week": 5,
+  "topic": "Efficiency",
+  "concept": "illuminated-jv",
+  "difficulty": 1,
+  "prerequisites": [],
+  "source": "Book exercise 9.2 (self-derived, not official)",
+  "prompt": "A silicon cell has $J_{sc} = 42.2$ mA/cm², $V_{oc} = 706$ mV and FF = 0.828. What is its efficiency at STC (100 mW/cm²), in %?",
+  "answer": {
+   "value": 24.669,
+   "unit": "%",
+   "tolerance": 0.01,
+   "errors": [
+    {
+     "value": 29.793,
+     "feedback": "You forgot the fill factor: $J_{sc}V_{oc}$ is not the maximum power."
+    }
+   ]
+  },
+  "hints": [
+   "Efficiency = maximum power / incident power.",
+   "$\\eta = \\frac{J_{sc}V_{oc}\\mathit{FF}}{I_{in}}$",
+   "Keep mA/cm² with mW/cm²: mA × V = mW."
+  ],
+  "solution": [
+   "$\\eta = \\frac{42.2 \\times 0.706 \\times 0.828}{100} = 24.7$ %. Self-derived, not official."
+  ]
+ },
+ {
+  "id": "w5-ex93-ff",
+  "type": "numeric",
+  "week": 5,
+  "topic": "Fill factor",
+  "concept": "illuminated-jv",
+  "difficulty": 1,
+  "prerequisites": [],
+  "source": "Book exercise 9.3 (self-derived, not official)",
+  "prompt": "A 12 cm × 12 cm cell at STC has $V_{oc} = 0.8$ V, $I_{sc} = 3$ A, $V_{mpp} = 0.75$ V and $I_{mpp} = 2.5$ A. Calculate the fill factor.",
+  "answer": {
+   "value": 0.78125,
+   "unit": "",
+   "tolerance": 0.01,
+   "errors": [
+    {
+     "value": 1.28,
+     "feedback": "You inverted the fraction: FF = $V_{mpp}I_{mpp}/(V_{oc}I_{sc})$."
+    }
+   ]
+  },
+  "hints": [
+   "Use the MPP values and the two extreme points.",
+   "$\\mathit{FF} = \\frac{V_{mpp}I_{mpp}}{V_{oc}I_{sc}}$",
+   "$V_{mpp}I_{mpp} = 1.875$ W."
+  ],
+  "solution": [
+   "$\\mathit{FF} = \\frac{0.75 \\times 2.5}{0.8 \\times 3} = \\frac{1.875}{2.4} = 0.781$. Self-derived, not official."
+  ]
+ },
+ {
+  "id": "w5-ex93-eta",
+  "type": "numeric",
+  "week": 5,
+  "topic": "Efficiency",
+  "concept": "illuminated-jv",
+  "difficulty": 2,
+  "prerequisites": [
+   "units"
+  ],
+  "source": "Book exercise 9.3 (self-derived, not official)",
+  "prompt": "Same cell (12 cm × 12 cm, $V_{mpp} = 0.75$ V, $I_{mpp} = 2.5$ A, $V_{oc} = 0.8$ V, $I_{sc} = 3$ A) at STC. What is its efficiency, in %?",
+  "answer": {
+   "value": 13.021,
+   "unit": "%",
+   "tolerance": 0.01,
+   "errors": [
+    {
+     "value": 16.667,
+     "feedback": "You used $V_{oc}I_{sc}$ as the output power. The cell delivers $V_{mpp}I_{mpp}$."
+    }
+   ]
+  },
+  "hints": [
+   "What is the incident power on the cell?",
+   "$P_{in} = 1000\\ \\mathrm{W/m^2} \\times A$, $\\eta = P_{\\max}/P_{in}$",
+   "$A = 0.12 \\times 0.12 = 0.0144$ m²."
+  ],
+  "solution": [
+   "$P_{in} = 1000 \\times 0.0144 = 14.4$ W; $P_{\\max} = 0.75 \\times 2.5 = 1.875$ W.",
+   "$\\eta = 1.875/14.4 = 13.0$ %. Self-derived, not official."
+  ]
+ },
+ {
+  "id": "w5-jph-uniform",
+  "type": "numeric",
+  "week": 5,
+  "topic": "Photocurrent",
+  "concept": "illuminated-junction",
+  "difficulty": 2,
+  "prerequisites": [
+   "units"
+  ],
+  "source": "Book eq. 8.34; lecture slide 51",
+  "prompt": "Uniform generation $G = 10^{19}$ cm⁻³s⁻¹ in a junction with $L_n = 200$ µm, $W = 0.3$ µm and $L_p = 10$ µm. What is the photocurrent density, in mA/cm²?",
+  "answer": {
+   "value": 33.694,
+   "unit": "mA/cm²",
+   "tolerance": 0.02,
+   "errors": [
+    {
+     "value": 32.044,
+     "feedback": "You used only $L_n$. The depletion region and $L_p$ collect carriers too (small here, but part of the formula)."
+    },
+    {
+     "value": 336940.0,
+     "feedback": "Convert µm to cm before multiplying: 1 µm = $10^{-4}$ cm."
+    }
+   ]
+  },
+  "hints": [
+   "Which region collects the carriers?",
+   "$J_{ph} = qG(L_n + W + L_p)$",
+   "$L_n + W + L_p = 210.3$ µm $= 2.103 \\times 10^{-2}$ cm."
+  ],
+  "solution": [
+   "$J_{ph} = 1.602 \\times 10^{-19} \\times 10^{19} \\times 2.103 \\times 10^{-2} = 3.37 \\times 10^{-2}$ A/cm² = 33.7 mA/cm²."
+  ]
+ },
+ {
+  "id": "w5-voc-j0",
+  "type": "numeric",
+  "week": 5,
+  "topic": "Open-circuit voltage",
+  "concept": "illuminated-jv",
+  "difficulty": 2,
+  "prerequisites": [
+   "exp-log"
+  ],
+  "source": "Book eq. 9.1",
+  "prompt": "Worse material makes $J_0$ ten times larger, with the same $J_{ph}$ (300 K). By how many **mV** does $V_{oc}$ drop?",
+  "answer": {
+   "value": 59.526,
+   "unit": "mV",
+   "tolerance": 0.02,
+   "errors": [
+    {
+     "value": 25.852,
+     "feedback": "That is $k_BT/q$ itself. The change is $(k_BT/q)\\ln 10$."
+    }
+   ]
+  },
+  "hints": [
+   "Write $V_{oc}$ for both cases and subtract.",
+   "$V_{oc} \\approx \\frac{k_BT}{q}\\ln\\frac{J_{ph}}{J_0}$",
+   "$\\ln(x/10) = \\ln x - \\ln 10$."
+  ],
+  "solution": [
+   "$\\Delta V_{oc} = \\frac{k_BT}{q}\\ln 10 = 0.02585 \\times 2.303 = 59.5$ mV.",
+   "The same 60 mV per decade as in the dark diode: $V_{oc}$ is a logarithmic measure of recombination."
+  ]
+ },
+ {
+  "id": "w5-ff-approx",
+  "type": "numeric",
+  "week": 5,
+  "topic": "Ideal fill factor",
+  "concept": "illuminated-jv",
+  "difficulty": 2,
+  "prerequisites": [
+   "exp-log"
+  ],
+  "source": "Book eq. 9.3 (not on the sheet)",
+  "prompt": "Estimate the maximum fill factor of an ideal cell with $V_{oc} = 0.65$ V at 300 K, using $\\mathit{FF} = \\frac{v_{oc} - \\ln(v_{oc} + 0.72)}{v_{oc} + 1}$.",
+  "answer": {
+   "value": 0.83733,
+   "unit": "",
+   "tolerance": 0.005,
+   "errors": [
+    {
+     "value": 0.20315,
+     "feedback": "You put $V_{oc}$ in volts into the formula. First normalise: $v_{oc} = V_{oc}/(k_BT/q)$."
+    }
+   ]
+  },
+  "hints": [
+   "$v_{oc}$ is a normalised, dimensionless voltage.",
+   "$v_{oc} = \\frac{qV_{oc}}{k_BT}$",
+   "$v_{oc} = 0.65/0.02585 = 25.1$."
+  ],
+  "solution": [
+   "$v_{oc} = 25.1$; $\\mathit{FF} = \\frac{25.1 - \\ln 25.9}{26.1} = 0.837$."
+  ]
+ },
+ {
+  "id": "w5-q1-eta",
+  "type": "numeric",
+  "week": 5,
+  "topic": "Module efficiency",
+  "concept": "operating-point",
+  "difficulty": 2,
+  "prerequisites": [
+   "units"
+  ],
+  "source": "Instruction 5 Q1(c) = book ex. 9.10(c) (self-derived, not official)",
+  "prompt": "A 40 × 80 cm² module at STC has a maximum power of 57 W (at 15 V, 3.8 A); $V_{oc} = 22$ V, $I_{sc} = 4.2$ A. What is its efficiency, in %?",
+  "answer": {
+   "value": 17.812,
+   "unit": "%",
+   "tolerance": 0.03,
+   "errors": [
+    {
+     "value": 28.875,
+     "feedback": "You used $V_{oc}I_{sc}$ (92 W) as the output. The module delivers at most $P_{\\max}$."
+    }
+   ]
+  },
+  "hints": [
+   "Efficiency = maximum power / incident power.",
+   "$\\eta = P_{\\max}/(I_{in}A)$",
+   "$A = 0.40 \\times 0.80 = 0.32$ m²."
+  ],
+  "solution": [
+   "$P_{in} = 1000 \\times 0.32 = 320$ W.",
+   "$\\eta = 57/320 = 17.8$ %. Self-derived, not official."
+  ]
+ },
+ {
+  "id": "w5-rs-drop",
+  "type": "numeric",
+  "week": 5,
+  "topic": "Series resistance",
+  "concept": "equivalent-circuit",
+  "difficulty": 1,
+  "prerequisites": [
+   "units"
+  ],
+  "source": "Lecture 5 slides 78–79",
+  "prompt": "A cell with series resistance $R_s = 0.5$ Ω·cm² operates at 35 mA/cm². How large is the voltage loss over $R_s$, in **mV**?",
+  "answer": {
+   "value": 17.5,
+   "unit": "mV",
+   "tolerance": 0.01,
+   "errors": [
+    {
+     "value": 17500.0,
+     "feedback": "Convert mA to A before multiplying: 35 mA = 0.035 A."
+    }
+   ]
+  },
+  "hints": [
+   "Ohm's law for the series resistor.",
+   "$\\Delta V = JR_s$ (area-normalised)",
+   "$0.5\\ \\mathrm{\\Omega}\\,\\mathrm{cm^2} \\times 0.035\\ \\mathrm{A/cm^2}$."
+  ],
+  "solution": [
+   "$\\Delta V = 0.5 \\times 0.035 = 0.0175$ V = 17.5 mV, about 3 % of a 0.6 V operating voltage: already a visible FF loss."
+  ]
+ },
+ {
+  "id": "w5-slide31",
+  "type": "numeric",
+  "week": 5,
+  "topic": "Excess carriers",
+  "concept": "illuminated-junction",
+  "difficulty": 1,
+  "prerequisites": [],
+  "source": "Lecture 5 slides 31–32",
+  "prompt": "Uniform generation $G = 10^{20}$ cm⁻³s⁻¹ and lifetime τ = $10^{-4}$ s. What is the steady-state excess carrier density?",
+  "answer": {
+   "value": 1e+16,
+   "unit": "cm⁻³",
+   "tolerance": 0.01,
+   "errors": [
+    {
+     "value": 1e+24,
+     "feedback": "You divided by τ. In steady state generation balances recombination $\\Delta n/\\tau$, so $\\Delta n = G\\tau$."
+    }
+   ]
+  },
+  "hints": [
+   "In steady state, generation = recombination.",
+   "$G = \\Delta n/\\tau$",
+   "$\\Delta n = G\\tau$."
+  ],
+  "solution": [
+   "$\\Delta n = G\\tau = 10^{20} \\times 10^{-4} = 10^{16}$ cm⁻³ (slide 31).",
+   "Note: that equals $N_A = 10^{16}$ cm⁻³ of the lecture junction, so the p side is not in low injection here (see the flag)."
+  ]
+ },
+ {
+  "id": "w5-exam-q2",
+  "type": "multi",
+  "week": 5,
+  "topic": "A c-Si solar cell from doping to band diagram (instruction 5 Q2)",
+  "concept": "band-diagram-light",
+  "difficulty": 3,
+  "prerequisites": [
+   "exp-log",
+   "units"
+  ],
+  "points": 23,
+  "source": "Instruction 5, exam-level question 2 (variant of book ex. 9.12; self-derived, not official)",
+  "prompt": "A c-Si p-n junction cell, 1 × 1 cm², 220 µm thick. $N_A = 6.0 \\times 10^{16}$ cm⁻³ (p), $N_D = 8.0 \\times 10^{18}$ cm⁻³ (n). p side: $\\tau_n = 170$ µs, $\\mu_n = 0.08$ m²V⁻¹s⁻¹; n side: $\\tau_p = 80$ µs, $\\mu_p = 0.03$ m²V⁻¹s⁻¹. $I_{ph} = 0.037$ A at STC. All dopants ionised, ideal Shockley diode, 300 K. The question gives no $n_i$: use the sheet value $n_i = 9.50 \\times 10^9$ cm⁻³ (from $N_C$, $N_V$, $E_G$) and $N_C = 3.22 \\times 10^{19}$ cm⁻³. **Self-derived, not official.**",
+  "hints": [
+   "Minority densities from $np = n_i^2$; Fermi level from $E_C - E_F = k_BT\\ln(N_C/n)$.",
+   "$D = \\mu k_BT/q$, $L = \\sqrt{D\\tau}$, then $J_0$ (eq. 8.25) and $V_{oc}$ (eq. 9.1).",
+   "$V_{bi}$ (eq. 8.16) and $W$ (eq. 8.18) for the junction in equilibrium."
+  ],
+  "solution": [
+   "See the solution under each part."
+  ],
+  "parts": [
+   {
+    "id": "a",
+    "label": "(a1)",
+    "kind": "numeric",
+    "prompt": "Minority-carrier (electron) density in the p region (cm⁻³).",
+    "points": 1,
+    "answer": {
+     "value": 1503.1,
+     "unit": "cm⁻³",
+     "tolerance": 0.02,
+     "errors": [
+      {
+       "value": 1.5828e-07,
+       "feedback": "Square $n_i$: $n_{p0} = n_i^2/N_A$."
+      }
+     ]
+    },
+    "solution": [
+     "$n_{p0} = (9.50 \\times 10^9)^2/6 \\times 10^{16} = 1500.0$ cm⁻³."
+    ]
+   },
+   {
+    "id": "b",
+    "label": "(a2)",
+    "kind": "numeric",
+    "prompt": "Minority-carrier (hole) density in the n region (cm⁻³).",
+    "points": 1,
+    "answer": {
+     "value": 11.273,
+     "unit": "cm⁻³",
+     "tolerance": 0.02
+    },
+    "solution": [
+     "$p_{n0} = (9.50 \\times 10^9)^2/8 \\times 10^{18} = 11.3$ cm⁻³."
+    ]
+   },
+   {
+    "id": "c",
+    "label": "(a3)",
+    "kind": "numeric",
+    "prompt": "$E_F - E_C$ in the p-type quasi-neutral region (eV).",
+    "points": 2,
+    "answer": {
+     "value": -0.97212,
+     "unit": "eV",
+     "tolerance": 0,
+     "absTolerance": 0.012,
+     "errors": [
+      {
+       "value": -0.14788,
+       "feedback": "That is $-(E_F - E_V)$. Measure from the conduction band: $E_F - E_C = -k_BT\\ln(N_C/n_{p0})$."
+      }
+     ]
+    },
+    "solution": [
+     "$E_F - E_C = -0.02585\\ln(3.22 \\times 10^{19}/1.50 \\times 10^3) = -0.972$ eV.",
+     "Check via the valence band: $E_F - E_V = 0.02585\\ln(1.83 \\times 10^{19}/6 \\times 10^{16}) = 0.148$ eV, and $0.148 - 1.12 = -0.972$ eV. With the sheet $n_i$ both routes agree exactly."
+    ]
+   },
+   {
+    "id": "d",
+    "label": "(a4)",
+    "kind": "numeric",
+    "prompt": "$E_F - E_C$ in the n-type quasi-neutral region (eV).",
+    "points": 1,
+    "answer": {
+     "value": -0.036,
+     "unit": "eV",
+     "tolerance": 0,
+     "absTolerance": 0.006
+    },
+    "solution": [
+     "$E_F - E_C = -0.02585\\ln(3.22 \\times 10^{19}/8 \\times 10^{18}) = -0.036$ eV: the Fermi level sits just below $E_C$ (heavy doping, still non-degenerate)."
+    ]
+   },
+   {
+    "id": "e",
+    "label": "(b1)",
+    "kind": "numeric",
+    "prompt": "Saturation current density $J_0$ (A/cm²).",
+    "points": 3,
+    "answer": {
+     "value": 8.4558e-14,
+     "unit": "A/cm²",
+     "tolerance": 0.04,
+     "errors": [
+      {
+       "value": 5.2591e-13,
+       "feedback": "You used the mobility as diffusion coefficient. First $D = \\mu k_BT/q$ (with µ in cm²/Vs)."
+      },
+      {
+       "value": 1.4392e-12,
+       "feedback": "You used $L = D\\tau$. The diffusion length is $\\sqrt{D\\tau}$."
+      }
+     ]
+    },
+    "solution": [
+     "$\\mu_n = 800$, $\\mu_p = 300$ cm²/Vs; $D_n = 800 \\times 0.02585 = 20.7$ cm²/s, $D_p = 7.76$ cm²/s.",
+     "$L_n = \\sqrt{20.7 \\times 170 \\times 10^{-6}} = 0.0593$ cm (593 µm, longer than the wafer; the ideal model ignores that), $L_p = 0.0249$ cm.",
+     "$J_0 = 1.602 \\times 10^{-19} \\times (9.50 \\times 10^9)^2 \\left(\\frac{20.7}{0.0593 \\times 6 \\times 10^{16}} + \\frac{7.76}{0.0249 \\times 8 \\times 10^{18}}\\right) = 8.46e-14$ A/cm², 99.3 % from the p side."
+    ]
+   },
+   {
+    "id": "f",
+    "label": "(b2)",
+    "kind": "numeric",
+    "prompt": "Open-circuit voltage (V).",
+    "points": 2,
+    "answer": {
+     "value": 0.69295,
+     "unit": "V",
+     "tolerance": 0.015,
+     "errors": [
+      {
+       "value": 0.30094,
+       "feedback": "Natural logarithm, not $\\log_{10}$."
+      },
+      {
+       "value": 0.6457,
+       "feedback": "Your $J_0$ is too large: did you convert µ to D with the Einstein relation?"
+      }
+     ]
+    },
+    "solution": [
+     "$J_{ph} = 0.037$ A/cm² (1 cm²). $V_{oc} = 0.02585\\ln(0.037/8.46 \\times 10^{-14} + 1) = 0.693$ V."
+    ]
+   },
+   {
+    "id": "g",
+    "label": "(c)",
+    "kind": "numeric",
+    "prompt": "Built-in voltage (V).",
+    "points": 2,
+    "answer": {
+     "value": 0.93612,
+     "unit": "V",
+     "tolerance": 0.015,
+     "errors": [
+      {
+       "value": 0.40655,
+       "feedback": "Use ln, not log₁₀."
+      }
+     ]
+    },
+    "solution": [
+     "$V_{bi} = 0.02585\\ln\\left(\\frac{6 \\times 10^{16} \\times 8 \\times 10^{18}}{(9.50 \\times 10^9)^2}\\right) = 0.936$ V. (With $n_i = 1.5 \\times 10^{10}$: 0.912 V.)"
+    ]
+   },
+   {
+    "id": "h",
+    "label": "(d)",
+    "kind": "open",
+    "prompt": "When p-type and n-type semiconductors are brought together a depletion region forms. Explain why and how.",
+    "points": 3,
+    "solution": [
+     "The concentration differences are huge (electrons: $8 \\times 10^{18}$ vs $1.5 \\times 10^3$ cm⁻³), so electrons diffuse from n to p and holes from p to n, where they recombine with majority carriers.",
+     "Near the interface the mobile carriers are gone and the fixed ionised dopants are uncovered: positive donors on the n side, negative acceptors on the p side. This space charge creates an electric field from n to p.",
+     "The field drives a drift current opposite to diffusion. The region grows until drift and diffusion cancel for each carrier type: equilibrium, with a flat Fermi level and a band step $qV_{bi}$ (week 4)."
+    ]
+   },
+   {
+    "id": "i",
+    "label": "(e)",
+    "kind": "numeric",
+    "prompt": "Width of the depletion region (µm), junction in equilibrium.",
+    "points": 2,
+    "answer": {
+     "value": 0.14257,
+     "unit": "µm",
+     "tolerance": 0.03,
+     "errors": [
+      {
+       "value": 1.4257,
+       "feedback": "Ten times too large: use $\\epsilon_0 = 8.854 \\times 10^{-14}$ F/cm with densities in cm⁻³."
+      }
+     ]
+    },
+    "solution": [
+     "$W = \\sqrt{\\frac{2 \\times 11.7 \\times 8.854 \\times 10^{-14}}{1.602 \\times 10^{-19}} \\times 0.936 \\times \\left(\\frac{1}{6 \\times 10^{16}} + \\frac{1}{8 \\times 10^{18}}\\right)} = 0.143$ µm, almost entirely in the p side ($l_n \\approx 1$ nm).",
+     "At open circuit the junction voltage is only $V_{bi} - V_{oc}$ and W shrinks to 0.073 µm."
+    ]
+   },
+   {
+    "id": "j",
+    "label": "(f1)",
+    "kind": "numeric",
+    "prompt": "For the band diagram at open circuit: how large is the remaining band step (barrier) between the p and n sides (eV)?",
+    "points": 2,
+    "answer": {
+     "value": 0.24317,
+     "unit": "eV",
+     "tolerance": 0.03,
+     "errors": [
+      {
+       "value": 0.93612,
+       "feedback": "That is the step at short circuit (or in the dark). At open circuit the junction is forward biased by $V_{oc}$."
+      }
+     ]
+    },
+    "solution": [
+     "Barrier $= q(V_{bi} - V_{oc}) = 0.936 - 0.693 = 0.243$ eV."
+    ]
+   },
+   {
+    "id": "k",
+    "label": "(f2)",
+    "kind": "open",
+    "prompt": "Draw the band diagram under illumination at short circuit and at open circuit, with all relevant values.",
+    "points": 3,
+    "solution": [
+     "**Short circuit:** $E_C$ and $E_V$ step down from p to n by $qV_{bi} = 0.936$ eV over W = 0.14 µm. Majority levels at the contacts aligned: $E_{Fp}$ at 0.148 eV above $E_V$ on the p side, $E_{Fn}$ at 0.036 eV below $E_C$ on the n side. In the bulk the minority quasi-Fermi levels split off ($E_{Fn}$ well above $E_{Fp}$ on the p side) and bend back towards the junction: the photocurrent flows.",
+     "**Open circuit:** both quasi-Fermi levels flat through the whole device, split by $qV_{oc} = 0.693$ eV. The band step is reduced to $q(V_{bi} - V_{oc}) = 0.243$ eV, W = 0.073 µm. Check: $E_G = 0.243 + 0.036 + 0.693 + 0.148 = 1.12$ eV.",
+     "Compare with lecture 5 slides 59 and 61–63, and the band-diagram interactive on this page."
+    ]
+   },
+   {
+    "id": "l",
+    "label": "(extra)",
+    "kind": "numeric",
+    "prompt": "Extra (book ex. 9.12a asks this): estimate the fill factor with eq. 9.3.",
+    "points": 1,
+    "answer": {
+     "value": 0.84481,
+     "unit": "",
+     "tolerance": 0.01
+    },
+    "solution": [
+     "$v_{oc} = 0.693/0.02585 = 26.8$; $\\mathit{FF} = (26.8 - \\ln 27.5)/27.8 = 0.845$ (an exact MPP search gives the same: $V_{mpp} = 0.610$ V, $J_{mpp} = 35.5$ mA/cm², η = 21.7 %)."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w5-exam-q1",
+  "type": "multi",
+  "week": 5,
+  "topic": "A PV module heating a resistor (instruction 5 Q1)",
+  "concept": "operating-point",
+  "difficulty": 2,
+  "prerequisites": [
+   "units"
+  ],
+  "points": 9,
+  "source": "Instruction 5, exam-level question 1 = book ex. 9.10 (self-derived, not official)",
+  "prompt": "A PV module of 40 × 80 cm² at STC (25 °C, 1000 W/m²) and four resistors: 1, 2, 5 and 10 Ω. The module current runs through one resistor, used as a heating element. I-V table of the module: (0 V, 4.2 A), (5 V, 4.1 A), (10 V, 4.0 A), (15 V, 3.8 A), (20 V, 2.1 A), (22 V, 0.0 A). Read values from a sketch: answers within about 5 % count. **Self-derived, not official.**",
+  "hints": [
+   "A resistor is a straight line $I = V/R$ through the origin.",
+   "The operating point is the intersection with the module curve.",
+   "$P = VI$ at that point; $\\eta = P_{\\max}/(1000\\ \\mathrm{W/m^2} \\times A)$."
+  ],
+  "solution": [
+   "See the solution under each part."
+  ],
+  "parts": [
+   {
+    "id": "a",
+    "label": "(a)",
+    "kind": "open",
+    "prompt": "Sketch the I-V curve of the module and of each resistor in one graph.",
+    "points": 2,
+    "solution": [
+     "Module: plot the six points and connect them: nearly flat (4.2 → 3.8 A) up to 15 V, then a steep drop to 0 A at 22 V.",
+     "Resistors: straight lines through the origin, $I = V/R$: 1 Ω reaches 4.2 A at 4.2 V (steep), 10 Ω reaches only 2.2 A at 22 V (flat). The load-line interactive on this page draws exactly this."
+    ]
+   },
+   {
+    "id": "b1",
+    "label": "(b1)",
+    "kind": "numeric",
+    "prompt": "Power generated with the 1 Ω resistor (W).",
+    "points": 1,
+    "answer": {
+     "value": 16.955,
+     "unit": "W",
+     "tolerance": 0.06
+    },
+    "solution": [
+     "Intersection near 4.12 V, 4.12 A (the module curve is almost flat there).",
+     "$P = VI \\approx 17.0$ W ≈ 17 W."
+    ]
+   },
+   {
+    "id": "b2",
+    "label": "(b2)",
+    "kind": "numeric",
+    "prompt": "… with the 2 Ω resistor (W).",
+    "points": 1,
+    "answer": {
+     "value": 32.618,
+     "unit": "W",
+     "tolerance": 0.06
+    },
+    "solution": [
+     "Intersection ≈ 8.1 V, 4.04 A: $P \\approx 32.6$ W ≈ 33 W."
+    ]
+   },
+   {
+    "id": "b3",
+    "label": "(b3)",
+    "kind": "numeric",
+    "prompt": "… with the 5 Ω resistor (W).",
+    "points": 1,
+    "answer": {
+     "value": 54.328,
+     "unit": "W",
+     "tolerance": 0.06,
+     "errors": [
+      {
+       "value": 88.2,
+       "feedback": "You used $I_{sc}^2R$: the current at the operating point is lower than $I_{sc}$ (the line crosses on the steep part, near 16.5 V)."
+      }
+     ]
+    },
+    "solution": [
+     "Intersection on the segment 15–20 V: $V/5 = 3.8 - 0.34(V - 15)$ gives V = 16.5 V, I = 3.30 A, $P \\approx 54.3$ W ≈ 54 W."
+    ]
+   },
+   {
+    "id": "b4",
+    "label": "(b4)",
+    "kind": "numeric",
+    "prompt": "… with the 10 Ω resistor (W).",
+    "points": 1,
+    "answer": {
+     "value": 40.349,
+     "unit": "W",
+     "tolerance": 0.06,
+     "errors": [
+      {
+       "value": 48.4,
+       "feedback": "You used $V_{oc}^2/R$: at the operating point the voltage is below 22 V."
+      }
+     ]
+    },
+    "solution": [
+     "Intersection ≈ 20.1 V, 2.01 A: $P \\approx 40.3$ W ≈ 40 W."
+    ]
+   },
+   {
+    "id": "b5",
+    "label": "(b5)",
+    "kind": "mcq",
+    "prompt": "Which resistor is the best heating element?",
+    "points": 1,
+    "options": [
+     {
+      "id": "a",
+      "text": "5 Ω: its load line passes closest to the maximum power point (R_opt = 15/3.8 ≈ 3.9 Ω).",
+      "feedback": "Right.",
+      "correct": true
+     },
+     {
+      "id": "b",
+      "text": "1 Ω: the largest current.",
+      "feedback": "Large current, but only about 4 V: P ≈ 17 W."
+     },
+     {
+      "id": "c",
+      "text": "10 Ω: the largest voltage.",
+      "feedback": "The current collapses on the steep part of the curve: P ≈ 40 W."
+     },
+     {
+      "id": "d",
+      "text": "All give the same power: the module delivers a fixed power.",
+      "feedback": "The power depends on where the operating point lies."
+     }
+    ],
+    "solution": [
+     "Power is largest when the load line goes through the MPP (15 V, 3.8 A), i.e. $R \\approx 3.9$ Ω. Of the four, 5 Ω is closest: ≈ 54 W."
+    ]
+   },
+   {
+    "id": "c",
+    "label": "(c)",
+    "kind": "numeric",
+    "prompt": "Approximate power conversion efficiency of the module (%).",
+    "points": 2,
+    "answer": {
+     "value": 17.812,
+     "unit": "%",
+     "tolerance": 0.06,
+     "errors": [
+      {
+       "value": 28.875,
+       "feedback": "You used $V_{oc}I_{sc}$ as the output power; the module can only deliver $P_{\\max}$."
+      },
+      {
+       "value": 0.0017812,
+       "feedback": "Convert the area: 40 × 80 cm² = 0.32 m², not 3200 m²."
+      }
+     ]
+    },
+    "solution": [
+     "Maximum power from the table: 15 V × 3.8 A = 57 W (a smooth sketch gives slightly more).",
+     "$P_{in} = 1000 \\times 0.32 = 320$ W, so $\\eta \\approx 57/320 = 17.8$ % ≈ 18 %."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w5-exam-95",
+  "type": "multi",
+  "week": 5,
+  "topic": "Reading a J-V and P-V plot (book ex. 9.5)",
+  "concept": "illuminated-jv",
+  "difficulty": 2,
+  "prerequisites": [],
+  "points": 8,
+  "source": "Instruction 5, book exercise 9.5a (+ 9.5b) (self-derived, not official)",
+  "prompt": "The figure in instruction 5 (book Fig. 9.8) shows the J-V and P-V curves of an ideal (blue) and a non-ideal (green) cell at STC. Read-off values: both cells $J_{sc} \\approx 350$ A/m², $V_{oc} \\approx 0.52$ V; MPP of the ideal cell at ≈ (0.45 V, 333 A/m²), of the non-ideal cell at ≈ (0.37 V, 313 A/m²). Graph readings: answers within about 5 % count. **Self-derived, not official.**",
+  "hints": [
+   "FF = $J_{mpp}V_{mpp}/(J_{sc}V_{oc})$.",
+   "$\\eta = J_{mpp}V_{mpp}/I_{in}$ with $I_{in} = 1000$ W/m².",
+   "The dashed lines in the figure mark the MPPs."
+  ],
+  "solution": [
+   "See the solution under each part."
+  ],
+  "parts": [
+   {
+    "id": "a",
+    "label": "(a-i)",
+    "kind": "numeric",
+    "prompt": "Fill factor of the ideal cell.",
+    "points": 2,
+    "answer": {
+     "value": 0.82335,
+     "unit": "",
+     "tolerance": 0.05
+    },
+    "solution": [
+     "$\\mathit{FF} = \\frac{0.45 \\times 333}{350 \\times 0.52} = \\frac{150}{182} = 0.823$."
+    ]
+   },
+   {
+    "id": "b",
+    "label": "(a-ii)",
+    "kind": "numeric",
+    "prompt": "Fill factor of the non-ideal cell.",
+    "points": 2,
+    "answer": {
+     "value": 0.63632,
+     "unit": "",
+     "tolerance": 0.06
+    },
+    "solution": [
+     "$\\mathit{FF} = \\frac{0.37 \\times 313}{350 \\times 0.52} = \\frac{116}{182} = 0.636$."
+    ]
+   },
+   {
+    "id": "c",
+    "label": "(a-iii)",
+    "kind": "numeric",
+    "prompt": "Efficiency of the ideal cell (%).",
+    "points": 1,
+    "answer": {
+     "value": 14.985,
+     "unit": "%",
+     "tolerance": 0.05,
+     "errors": [
+      {
+       "value": 18.2,
+       "feedback": "You used $J_{sc}V_{oc}$; the cell delivers $J_{mpp}V_{mpp}$ (or include the FF)."
+      }
+     ]
+    },
+    "solution": [
+     "$\\eta = 150/1000 = 15.0$ % (the peak of the blue dotted power curve)."
+    ]
+   },
+   {
+    "id": "d",
+    "label": "(a-iv)",
+    "kind": "numeric",
+    "prompt": "Efficiency of the non-ideal cell (%).",
+    "points": 1,
+    "answer": {
+     "value": 11.581,
+     "unit": "%",
+     "tolerance": 0.06
+    },
+    "solution": [
+     "$\\eta = 116/1000 = 11.6$ %. (The book lists ‘ideal’ twice in (a); (iv) means the non-ideal curve.)"
+    ]
+   },
+   {
+    "id": "e",
+    "label": "(b)",
+    "kind": "mcq",
+    "prompt": "Which statement is true?",
+    "points": 2,
+    "options": [
+     {
+      "id": "a",
+      "text": "The inverse of the slope of the non-ideal curve at $V = V_{oc}$ is approximately the series resistance.",
+      "feedback": "Right: at $V_{oc}$ the diode conducts strongly and $R_s$ dominates the slope.",
+      "correct": true
+     },
+     {
+      "id": "b",
+      "text": "The inverse of the slope at $V = V_{oc}$ is approximately the shunt resistance.",
+      "feedback": "The shunt shows at $V = 0$."
+     },
+     {
+      "id": "c",
+      "text": "An increase in shunt resistance decreases the fill factor.",
+      "feedback": "A larger shunt resistance means less leakage: FF rises."
+     },
+     {
+      "id": "d",
+      "text": "A large current in the shunt branch increases the efficiency.",
+      "feedback": "Shunt current is lost photocurrent: η drops."
+     }
+    ],
+    "solution": [
+     "Near $V_{oc}$: $\\mathrm{d}V/\\mathrm{d}J \\approx R_s$; near $J_{sc}$: $\\approx R_p$. The non-ideal curve leans over near $V_{oc}$ and sags slightly near $J_{sc}$: mostly series resistance."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w5-exam-bookex",
+  "type": "multi",
+  "week": 5,
+  "topic": "Book example: from material data to efficiency",
+  "concept": "illuminated-jv",
+  "difficulty": 2,
+  "prerequisites": [
+   "exp-log",
+   "units"
+  ],
+  "points": 8,
+  "source": "Book §9.1.5 worked example, p. 116–117 (official numbers)",
+  "prompt": "A c-Si cell: $J_{ph} = 35$ mA/cm² = 350 A/m². $N_A = 10^{17}$ cm⁻³ (wafer), $N_D = 10^{19}$ cm⁻³ (emitter). Minority diffusion lengths $L_N = 500$ µm (p side), $L_P = 10$ µm (n side). $n_i = 1.5 \\times 10^{10}$ cm⁻³, $\\mu_n = 1000$ cm²V⁻¹s⁻¹ (p side), $\\mu_p = 100$ cm²V⁻¹s⁻¹ (n side). Ideal diode; use $k_BT/q = 0.0258$ V as the book does.",
+  "hints": [
+   "$D = \\mu k_BT/q$; then $V_{bi}$ (eq. 8.16) and $J_0$ (eq. 8.25).",
+   "$V_{oc}$ from eq. 9.1, FF from eq. 9.3.",
+   "$\\eta = J_{sc}V_{oc}\\mathit{FF}/I_{in}$."
+  ],
+  "solution": [
+   "See the solution under each part."
+  ],
+  "parts": [
+   {
+    "id": "a",
+    "label": "(a)",
+    "kind": "numeric",
+    "prompt": "Built-in voltage (V).",
+    "points": 1,
+    "answer": {
+     "value": 0.92959,
+     "unit": "V",
+     "tolerance": 0.01,
+     "errors": [
+      {
+       "value": 0.40371,
+       "feedback": "Natural log, not log₁₀."
+      }
+     ]
+    },
+    "solution": [
+     "$V_{bi} = 0.0258\\ln(10^{17} \\times 10^{19}/(1.5 \\times 10^{10})^2) = 0.93$ V (book)."
+    ]
+   },
+   {
+    "id": "b",
+    "label": "(b)",
+    "kind": "numeric",
+    "prompt": "Saturation current density $J_0$, in **A/m²**.",
+    "points": 2,
+    "answer": {
+     "value": 1.9531e-09,
+     "unit": "A/m²",
+     "tolerance": 0.02,
+     "errors": [
+      {
+       "value": 1.8694e-09,
+       "feedback": "That is the book's printed substitution with $L_P = 100$ µm. The data say 10 µm, and the book's own result (1.95 × 10⁻⁹) uses 10 µm."
+      }
+     ]
+    },
+    "solution": [
+     "$D_N = 0.0258 \\times 1000 = 25.8$ cm²/s, $D_P = 2.58$ cm²/s.",
+     "$J_0 = 1.602 \\times 10^{-19} \\times (1.5 \\times 10^{10})^2\\left(\\frac{25.8}{0.05 \\times 10^{17}} + \\frac{2.58}{10^{-3} \\times 10^{19}}\\right) = 1.95 \\times 10^{-13}$ A/cm² = $1.95 \\times 10^{-9}$ A/m² (book)."
+    ]
+   },
+   {
+    "id": "c",
+    "label": "(c)",
+    "kind": "numeric",
+    "prompt": "Open-circuit voltage (V).",
+    "points": 2,
+    "answer": {
+     "value": 0.66852,
+     "unit": "V",
+     "tolerance": 0.01,
+     "errors": [
+      {
+       "value": 0.60912,
+       "feedback": "Units mixed: 35 (mA/cm²) divided by $J_0$ in A/m². Use 350 A/m²."
+      }
+     ]
+    },
+    "solution": [
+     "$V_{oc} = 0.0258\\ln(350/1.95 \\times 10^{-9} + 1) = 0.67$ V (book)."
+    ]
+   },
+   {
+    "id": "d",
+    "label": "(d)",
+    "kind": "numeric",
+    "prompt": "Fill factor from eq. 9.3.",
+    "points": 2,
+    "answer": {
+     "value": 0.84088,
+     "unit": "",
+     "tolerance": 0.01
+    },
+    "solution": [
+     "$v_{oc} = 0.67/0.0258 = 26.0$ (the book prints 26.8, a slip); $\\mathit{FF} = (26.0 - \\ln 26.7)/27.0 = 0.84$ (book)."
+    ]
+   },
+   {
+    "id": "e",
+    "label": "(e)",
+    "kind": "numeric",
+    "prompt": "Conversion efficiency at STC (%).",
+    "points": 1,
+    "answer": {
+     "value": 19.698,
+     "unit": "%",
+     "tolerance": 0.02,
+     "errors": [
+      {
+       "value": 23.45,
+       "feedback": "You left out the fill factor."
+      }
+     ]
+    },
+    "solution": [
+     "$\\eta = 350 \\times 0.67 \\times 0.84/1000 = 19.7$ % (book)."
+    ]
+   }
+  ]
+ }
+]

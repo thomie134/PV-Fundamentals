@@ -1,0 +1,165 @@
+[
+ {
+  "id": "ex-9-5a",
+  "title": "Fill factor and efficiency from a J-V plot",
+  "source": "Instruction 5 · Book exercise 9.5a (self-derived)",
+  "concept": "illuminated-jv",
+  "context": "cell",
+  "prompt": "The figure (book Fig. 9.8) shows the J-V and P-V curves of an ideal (blue) and a non-ideal (green) cell. Assuming STC, give approximate values of the fill factor and the efficiency of both cells.",
+  "steps": [
+   {
+    "title": "Read the extreme points",
+    "body": "Both curves start at $J_{sc} \\approx 350$ A/m² and end at $V_{oc} \\approx 0.52$ V.",
+    "why": "$J_{sc}$ is where the curve crosses V = 0, $V_{oc}$ where it crosses J = 0. The non-ideal cell has the same end points: its problem is the shape."
+   },
+   {
+    "title": "Read the maximum power points",
+    "body": "The dashed lines: ideal at $V_{mpp} \\approx 0.45$ V, $J_{mpp} \\approx 333$ A/m²; non-ideal at ≈ 0.37 V, ≈ 313 A/m². Check with the power curves: their peaks are at ≈ 150 and ≈ 116 W/m².",
+    "why": "At the MPP the product J·V is largest: that is the top of the dotted power curve, at the same voltage."
+   },
+   {
+    "title": "Fill factors",
+    "body": "Ideal: $\\mathit{FF} = \\frac{0.45 \\times 333}{350 \\times 0.52} = \\frac{150}{182} = 0.82$. Non-ideal: $\\frac{0.37 \\times 313}{182} = \\frac{116}{182} = 0.64$.",
+    "why": "FF is the fraction of the $J_{sc} \\times V_{oc}$ rectangle that the MPP rectangle fills."
+   },
+   {
+    "title": "Efficiencies",
+    "body": "$\\eta = P_{\\max}/I_{in}$ with $I_{in} = 1000$ W/m²: ideal 150/1000 = 15.0 %, non-ideal 116/1000 = 11.6 %.",
+    "why": "At STC the irradiance is 1000 W/m², so the peak power density in W/m² divided by 10 is the efficiency in %."
+   }
+  ],
+  "answer": "Ideal: FF ≈ 0.82, η ≈ 15.0 %. Non-ideal: FF ≈ 0.64, η ≈ 11.6 %.",
+  "note": "Self-derived, not official (no answer book for chapter 9). Values read from the figure and cross-checked against its pixel positions; expect slightly different readings (±0.02 in FF, ±0.5 % in η). The book version lists ‘ideal’ twice in part (a)."
+ },
+ {
+  "id": "ex-9-10",
+  "title": "Which resistor makes the best heater?",
+  "source": "Instruction 5 · Exam question 1 = book exercise 9.10 (self-derived)",
+  "concept": "operating-point",
+  "context": "cell",
+  "prompt": "A 40 × 80 cm² module at STC and resistors of 1, 2, 5 and 10 Ω. Module I-V table: (0 V, 4.2 A), (5, 4.1), (10, 4.0), (15, 3.8), (20, 2.1), (22, 0.0). (a) Sketch the module curve and the resistor lines; (b) estimate the power for each resistor; (c) estimate the module efficiency.",
+  "steps": [
+   {
+    "title": "(a) Sketch",
+    "body": "Plot the six points and join them: a flat top up to 15 V, then a steep fall to 22 V. Each resistor is a line $I = V/R$ through the origin: the larger R, the flatter the line.",
+    "why": "Module and resistor carry the same current at the same voltage, so the operating point must lie on both curves."
+   },
+   {
+    "title": "(b) 1 Ω and 2 Ω",
+    "body": "On the flat top ($I \\approx 4.2 - 0.02V$): 1 Ω crosses at 4.12 V, 4.12 A → P ≈ 17 W; 2 Ω at 8.08 V, 4.04 A → P ≈ 33 W.",
+    "why": "Steep load lines cross near short circuit: almost $I_{sc}$, but a small voltage."
+   },
+   {
+    "title": "(b) 5 Ω and 10 Ω",
+    "body": "On the 15–20 V segment ($I = 3.8 - 0.34(V - 15)$): $V/5 = 3.8 - 0.34(V - 15)$ gives 16.5 V, 3.30 A → P ≈ 54 W. On the 20–22 V segment: 10 Ω crosses at 20.1 V, 2.01 A → P ≈ 40 W.",
+    "why": "Solving the two straight lines replaces reading the sketch; a hand sketch gives similar numbers."
+   },
+   {
+    "title": "Best resistor",
+    "body": "5 Ω gives the most heat. The ideal load passes through the MPP: $R_{opt} = V_{mpp}/I_{mpp} = 15/3.8 = 3.9$ Ω.",
+    "why": "Power $V^2/R$ along the module curve peaks at the MPP; a fixed resistor only matches it by luck. That is what MPP trackers fix."
+   },
+   {
+    "title": "(c) Efficiency",
+    "body": "Maximum power from the table: 15 V × 3.8 A = 57 W. Incident power: 0.32 m² × 1000 W/m² = 320 W. $\\eta \\approx 57/320 = 17.8$ %.",
+    "why": "Efficiency uses the maximum power, not the power in one of the resistors, and not $V_{oc}I_{sc}$."
+   }
+  ],
+  "answer": "(b) 1 Ω ≈ 17 W, 2 Ω ≈ 33 W, 5 Ω ≈ 54 W, 10 Ω ≈ 40 W; (c) η ≈ 18 % (57 W of 320 W).",
+  "note": "Self-derived, not official. Straight lines between the table points; a sketch with a rounded knee gives a slightly higher maximum power (and efficiency)."
+ },
+ {
+  "id": "ex-instr5-q2",
+  "title": "A c-Si cell from doping to band diagram",
+  "source": "Instruction 5 · Exam question 2 (variant of book ex. 9.12; self-derived)",
+  "concept": "band-diagram-light",
+  "context": "junction",
+  "prompt": "c-Si cell, 1 × 1 cm², 220 µm. $N_A = 6.0 \\times 10^{16}$, $N_D = 8.0 \\times 10^{18}$ cm⁻³; p side τ_n = 170 µs, µ_n = 0.08 m²V⁻¹s⁻¹; n side τ_p = 80 µs, µ_p = 0.03 m²V⁻¹s⁻¹; $I_{ph} = 0.037$ A; ideal Shockley diode, 300 K. (a) minority densities and $E_F - E_C$ on both sides; (b) $V_{oc}$; (c) $V_{bi}$; (d) why a depletion region forms; (e) W; (f) band diagrams at short and open circuit.",
+  "steps": [
+   {
+    "title": "Choose n_i",
+    "body": "No $n_i$ is given. Use the value from the sheet constants: $n_i = \\sqrt{N_CN_V}\\exp(-E_G/2k_BT) = 9.50 \\times 10^9$ cm⁻³ at 300 K.",
+    "why": "Then the two routes to the Fermi level (via $N_C$ or via $E_G$ and $N_V$) agree exactly. State the value you use in an exam."
+   },
+   {
+    "title": "(a) Minority densities",
+    "body": "$n_{p0} = n_i^2/N_A = 1.50 \\times 10^3$ cm⁻³; $p_{n0} = n_i^2/N_D = 11.3$ cm⁻³.",
+    "why": "Law of mass action in each quasi-neutral region; majority = doping."
+   },
+   {
+    "title": "(a) Fermi levels",
+    "body": "p side: $E_F - E_C = -k_BT\\ln(N_C/n_{p0}) = -0.02585\\ln(3.22 \\times 10^{19}/1.50 \\times 10^3) = -0.972$ eV. n side: $-0.02585\\ln(3.22 \\times 10^{19}/8 \\times 10^{18}) = -0.036$ eV.",
+    "why": "Check on the p side: $E_F - E_V = k_BT\\ln(N_V/N_A) = 0.148$ eV, and $0.148 - 1.12 = -0.972$ eV."
+   },
+   {
+    "title": "(b) Diffusion lengths",
+    "body": "µ in cm²/Vs: 800 and 300. $D_n = 800 \\times 0.02585 = 20.7$ cm²/s, $D_p = 7.76$ cm²/s. $L_n = \\sqrt{20.7 \\times 170 \\times 10^{-6}} = 593$ µm, $L_p = \\sqrt{7.76 \\times 80 \\times 10^{-6}} = 249$ µm.",
+    "why": "The question gives mobilities, not diffusion lengths (its wording says otherwise). $L_n$ exceeds the wafer thickness; the ideal (long-base) model ignores that."
+   },
+   {
+    "title": "(b) J₀ and V_oc",
+    "body": "$J_0 = qn_i^2\\left(\\frac{D_n}{L_nN_A} + \\frac{D_p}{L_pN_D}\\right) = 8.46 \\times 10^{-14}$ A/cm² (99.3 % from the p side). $V_{oc} = 0.02585\\ln(0.037/8.46 \\times 10^{-14} + 1) = 0.693$ V.",
+    "why": "$J_{ph} = I_{ph}/A = 0.037$ A/cm². The lightly doped p side dominates $J_0$."
+   },
+   {
+    "title": "(c) Built-in voltage",
+    "body": "$V_{bi} = 0.02585\\ln\\left(\\frac{6 \\times 10^{16} \\times 8 \\times 10^{18}}{(9.50 \\times 10^9)^2}\\right) = 0.936$ V.",
+    "why": "Equivalently $E_G - 0.036 - 0.148 = 0.936$ eV from the band diagram."
+   },
+   {
+    "title": "(d) Depletion region",
+    "body": "Electrons diffuse from n to p and holes from p to n, where they recombine. Fixed ionised dopants are left behind (+ on the n side, − on the p side); their field drives a drift current against the diffusion until both balance.",
+    "why": "See week 4, junction formation."
+   },
+   {
+    "title": "(e) Width",
+    "body": "$W = \\sqrt{\\frac{2\\epsilon_r\\epsilon_0}{q}V_{bi}\\left(\\frac{1}{N_A} + \\frac{1}{N_D}\\right)} = 0.143$ µm, nearly all on the p side.",
+    "why": "Thermal equilibrium as the question says; at open circuit (junction voltage $V_{bi} - V_{oc} = 0.243$ V) it would be 0.073 µm."
+   },
+   {
+    "title": "(f) Band diagrams",
+    "body": "Short circuit: step $qV_{bi} = 0.936$ eV; minority quasi-Fermi levels split off in the bulk and bend back towards the junction. Open circuit: flat $E_{Fn}$ and $E_{Fp}$, split by $qV_{oc} = 0.693$ eV; step $q(V_{bi} - V_{oc}) = 0.243$ eV. Check: $0.243 + 0.036 + 0.693 + 0.148 = 1.12$ eV.",
+    "why": "Lecture 5 slides 59 and 61–63; book Fig. 8.9."
+   }
+  ],
+  "answer": "(a) $n_{p0} = 1.50 \\times 10^3$, $p_{n0} = 11.3$ cm⁻³; $E_F - E_C = -0.972$ eV (p), −0.036 eV (n). (b) $V_{oc} = 0.693$ V. (c) $V_{bi} = 0.936$ V. (e) W = 0.143 µm. (f) barrier 0.936 eV at short circuit, 0.243 eV at open circuit with a 0.693 eV quasi-Fermi-level splitting.",
+  "note": "Self-derived, not official. Uses the sheet $n_i = 9.50 \\times 10^9$ cm⁻³ (not given in the question). With $n_i = 1.5 \\times 10^{10}$: V_oc = 0.669 V, V_bi = 0.912 V, W = 0.141 µm. All numbers computed in content/week-05/verify.ts."
+ },
+ {
+  "id": "ex-9-book-p116",
+  "title": "From material data to efficiency (book example)",
+  "source": "Book §9.1.5, example p. 116–117 (official)",
+  "concept": "illuminated-jv",
+  "context": "cell",
+  "prompt": "$J_{ph} = 35$ mA/cm²; $N_A = 10^{17}$, $N_D = 10^{19}$ cm⁻³; $L_N = 500$ µm, $L_P = 10$ µm; $n_i = 1.5 \\times 10^{10}$ cm⁻³; $\\mu_n = 1000$, $\\mu_p = 100$ cm²V⁻¹s⁻¹. Ideal diode. Calculate $V_{bi}$, $V_{oc}$ and η.",
+  "steps": [
+   {
+    "title": "Diffusion coefficients",
+    "body": "$D_N = 0.0258 \\times 1000 = 25.8$ cm²/s, $D_P = 2.58$ cm²/s.",
+    "why": "Einstein relation, with the book's $k_BT/q = 0.0258$ V."
+   },
+   {
+    "title": "Built-in voltage",
+    "body": "$V_{bi} = 0.0258\\ln\\left(\\frac{10^{17} \\times 10^{19}}{(1.5 \\times 10^{10})^2}\\right) = 0.93$ V.",
+    "why": "Eq. 8.16. The book calls it $\\psi_0$."
+   },
+   {
+    "title": "Saturation current",
+    "body": "$J_0 = qn_i^2\\left(\\frac{D_N}{L_NN_A} + \\frac{D_P}{L_PN_D}\\right) = 1.95 \\times 10^{-13}$ A/cm² = $1.95 \\times 10^{-9}$ A/m².",
+    "why": "Both terms are similar in size here: the short $L_P$ compensates the high $N_D$."
+   },
+   {
+    "title": "Open-circuit voltage",
+    "body": "$V_{oc} = 0.0258\\ln\\left(\\frac{350}{1.95 \\times 10^{-9}} + 1\\right) = 0.67$ V.",
+    "why": "Same units for $J_{ph}$ and $J_0$: both A/m²."
+   },
+   {
+    "title": "Fill factor and efficiency",
+    "body": "$v_{oc} = 0.67/0.0258 = 26.0$; $\\mathit{FF} = \\frac{26.0 - \\ln 26.7}{27.0} = 0.84$. $\\eta = \\frac{350 \\times 0.67 \\times 0.84}{1000} = 19.7$ %.",
+    "why": "Eq. 9.3 is the ideal-diode FF; eq. 9.5 gives η."
+   }
+  ],
+  "answer": "$V_{bi} = 0.93$ V, $J_0 = 1.95 \\times 10^{-9}$ A/m², $V_{oc} = 0.67$ V, FF = 0.84, η = 19.7 %.",
+  "note": "Official numbers from the book. Two slips in the book: the substitution line shows $L_P = 100 \\times 10^{-6}$ m (the result belongs to 10 µm), and it prints $v_{oc} = 26.8$ instead of 25.97. Neither changes the rounded answers."
+ }
+]

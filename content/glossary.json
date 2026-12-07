@@ -70,7 +70,8 @@
       "category": "prerequisite",
       "topic": "energy & units",
       "weeks": [
-        1
+        1,
+        5
       ],
       "foundation": "units",
       "taughtIn": "week-01#energy-power"
@@ -696,7 +697,8 @@
       "category": "course",
       "topic": "solar radiation",
       "weeks": [
-        1
+        1,
+        5
       ],
       "foundation": "integrals",
       "taughtIn": "week-01#solar-spectrum"
@@ -748,7 +750,8 @@
       "category": "course",
       "topic": "solar radiation",
       "weeks": [
-        1
+        1,
+        5
       ],
       "taughtIn": "week-01#solar-spectrum"
     },
@@ -843,7 +846,8 @@
       "category": "course",
       "topic": "solar radiation",
       "weeks": [
-        1
+        1,
+        5
       ],
       "taughtIn": "week-01#solar-spectrum"
     },
@@ -864,7 +868,8 @@
       "category": "course",
       "topic": "solar radiation",
       "weeks": [
-        1
+        1,
+        5
       ],
       "taughtIn": "week-01#solar-spectrum"
     },
@@ -1417,7 +1422,8 @@
       "category": "course",
       "topic": "solar cells",
       "weeks": [
-        1
+        1,
+        5
       ],
       "taughtIn": "week-01#energy-power"
     },
@@ -1583,8 +1589,8 @@
       ],
       "symbol": "I_{sc}",
       "unit": "A",
-      "short": "The current of an illuminated solar cell when its terminals are connected directly (V = 0). The maximum current the cell can give.",
-      "long": "Previewed in lecture 1 (J–V curve, slides 41–42); treated in week 5.",
+      "short": "The current of an illuminated solar cell when its terminals are shorted (V = 0). For an ideal cell it equals the photocurrent.",
+      "long": "At short circuit the junction voltage is zero, so the diode carries no current and all photocurrent flows out: $J_{sc} = J_{ph}$ for an ideal cell (lecture sign convention: $J = -J_{ph}$). It scales linearly with the light intensity. A large series resistance can lower it.",
       "related": [
         "open-circuit-voltage",
         "fill-factor",
@@ -1595,7 +1601,8 @@
       "weeks": [
         1,
         5
-      ]
+      ],
+      "taughtIn": "week-05#illuminated-jv"
     },
     {
       "id": "open-circuit-voltage",
@@ -1607,7 +1614,7 @@
       "symbol": "V_{oc}",
       "unit": "V",
       "short": "The voltage of an illuminated solar cell with no current flowing. The maximum voltage the cell can give.",
-      "long": "Previewed in lecture 1 and in instruction 1 Q2 (where it is given but not needed). Treated in week 5.",
+      "long": "At open circuit no current flows, so the diode current exactly cancels the photocurrent: $V_{oc} = \\frac{k_BT}{q}\\ln(\\frac{J_{ph}}{J_0} + 1)$ (eq. 9.1). It grows logarithmically with the light intensity and is larger for a smaller saturation current $J_0$. On the band diagram it is the splitting of the quasi-Fermi levels; it is always smaller than $V_{bi}$.",
       "related": [
         "short-circuit-current",
         "fill-factor",
@@ -1618,7 +1625,9 @@
       "weeks": [
         1,
         5
-      ]
+      ],
+      "taughtIn": "week-05#illuminated-jv",
+      "example": "Instruction 5 Q2: $J_{ph} = 37$ mA/cm², $J_0 = 8.46 \\times 10^{-14}$ A/cm² → $V_{oc} = 0.693$ V."
     },
     {
       "id": "fill-factor",
@@ -1629,7 +1638,7 @@
       "symbol": "\\mathit{FF}",
       "unit": "–",
       "short": "How ‘square’ the J–V curve is: FF = P_max/(I_sc V_oc). Typical 0.75–0.85.",
-      "long": "Previewed in lecture 1 (slide 42); formula sheet eq. 9.2; treated in week 5.",
+      "long": "$\\mathit{FF} = J_{mpp}V_{mpp}/(J_{sc}V_{oc})$ (eq. 9.2): how much of the $J_{sc} \\times V_{oc}$ rectangle the maximum-power rectangle fills. About 0.8–0.85 for good c-Si cells. For an ideal diode it depends only on $V_{oc}$ (empirical eq. 9.3). Series resistance, low shunt resistance and a larger ideality factor lower it.",
       "related": [
         "short-circuit-current",
         "open-circuit-voltage",
@@ -1640,7 +1649,8 @@
       "weeks": [
         1,
         5
-      ]
+      ],
+      "taughtIn": "week-05#illuminated-jv"
     },
     {
       "id": "efficiency",
@@ -1653,7 +1663,7 @@
       "symbol": "\\eta = \\frac{P_{\\max}}{P_{\\mathrm{in}}}",
       "unit": "–",
       "short": "The fraction of incident light power converted into electrical power at the maximum power point.",
-      "long": "Previewed in lecture 1 (slide 42); formula sheet eq. 9.6; treated in week 5. Example: a 250 Wp module of 2 m² at STC: 250/2000 = 12.5 %.",
+      "long": "For a solar cell: $\\eta = P_{max}/P_{in} = J_{sc}V_{oc}\\mathit{FF}/I_{in}$ (eq. 9.5), measured at standard test conditions (1000 W/m², AM1.5, 25 °C). Week 1 used it for energy conversion in general; week 5 shows how it follows from the J-V curve.",
       "related": [
         "fill-factor",
         "watt-peak",
@@ -1664,7 +1674,8 @@
       "weeks": [
         1,
         5
-      ]
+      ],
+      "taughtIn": "week-05#illuminated-jv"
     },
     {
       "id": "exponential-function",
@@ -2410,7 +2421,7 @@
         "Boltzmann approximation",
         "Maxwell–Boltzmann"
       ],
-      "short": "For energies a few kT above E_F, f(E) ≈ e^{−(E−E_F)/kT}: the 1 in the denominator can be dropped.",
+      "short": "For energies a few kT above the Fermi level, the Fermi-Dirac function becomes a simple exponential, f(E) ≈ exp[−(E − EF)/kT]: the 1 in the denominator can be dropped.",
       "long": "Valid when $E - E_F \\geq 3k_BT \\approx 0.077$ eV (lecture 2 slide 48). It turns the integral for $n$ into the simple $n = N_C e^{(E_F-E_C)/k_BT}$.",
       "related": [
         "fermi-dirac",
@@ -2421,7 +2432,8 @@
       "weeks": [
         2,
         3,
-        4
+        4,
+        5
       ],
       "taughtIn": "week-02#carrier-statistics"
     },
@@ -2807,7 +2819,8 @@
       "weeks": [
         2,
         3,
-        4
+        4,
+        5
       ],
       "taughtIn": "week-02#doping"
     },
@@ -2859,7 +2872,8 @@
       "weeks": [
         2,
         3,
-        4
+        4,
+        5
       ],
       "symbol": "E_{Fn}, E_{Fp}",
       "unit": "eV",
@@ -2951,7 +2965,8 @@
       "category": "prerequisite",
       "topic": "background",
       "weeks": [
-        3
+        3,
+        5
       ],
       "foundation": "derivatives-odes"
     },
@@ -3042,7 +3057,8 @@
       "topic": "transport",
       "weeks": [
         3,
-        4
+        4,
+        5
       ],
       "taughtIn": "week-03#diffusion"
     },
@@ -3134,7 +3150,8 @@
       "category": "course",
       "topic": "transport",
       "weeks": [
-        3
+        3,
+        5
       ],
       "symbol": "G_L",
       "unit": "cm⁻³ s⁻¹",
@@ -3361,7 +3378,8 @@
       "topic": "transport",
       "weeks": [
         3,
-        4
+        4,
+        5
       ],
       "taughtIn": "week-03#lifetime"
     },
@@ -3437,7 +3455,8 @@
       "topic": "transport",
       "weeks": [
         3,
-        4
+        4,
+        5
       ],
       "taughtIn": "week-03#continuity"
     },
@@ -3567,7 +3586,8 @@
       "category": "course",
       "topic": "junction",
       "weeks": [
-        4
+        4,
+        5
       ],
       "taughtIn": "week-04#junction-formation"
     },
@@ -3590,7 +3610,8 @@
       "category": "course",
       "topic": "junction",
       "weeks": [
-        4
+        4,
+        5
       ],
       "symbol": "V_{bi}",
       "unit": "V",
@@ -3613,7 +3634,8 @@
       "category": "course",
       "topic": "junction",
       "weeks": [
-        4
+        4,
+        5
       ],
       "taughtIn": "week-04#depletion-region"
     },
@@ -3655,7 +3677,8 @@
       "category": "course",
       "topic": "junction",
       "weeks": [
-        4
+        4,
+        5
       ],
       "symbol": "W",
       "unit": "µm or cm",
@@ -3769,7 +3792,8 @@
       "category": "course",
       "topic": "junction",
       "weeks": [
-        4
+        4,
+        5
       ],
       "taughtIn": "week-04#biased-junction"
     },
@@ -3952,6 +3976,334 @@
         4
       ],
       "taughtIn": "week-04#other-junctions"
+    },
+    {
+      "id": "ohms-law",
+      "term": "Ohm's law",
+      "aliases": [
+        "Ohm's law",
+        "ohm law",
+        "V = IR"
+      ],
+      "short": "V = IR: the voltage across a resistor is proportional to the current through it.",
+      "long": "A resistor has a straight I-V line through the origin with slope 1/R. In a solar cell the series resistance, the shunt resistance and a resistive load all obey it; the power in a resistor is $VI = I^2R = V^2/R$.",
+      "related": [
+        "load-line",
+        "iv-curve",
+        "series-resistance"
+      ],
+      "category": "prerequisite",
+      "topic": "circuits",
+      "weeks": [
+        5
+      ],
+      "foundation": "circuits"
+    },
+    {
+      "id": "current-source",
+      "term": "Current source",
+      "aliases": [
+        "current sources",
+        "ideal current source"
+      ],
+      "short": "An ideal circuit element that delivers the same current whatever the voltage across it: a horizontal I-V line.",
+      "long": "In the equivalent circuit of a solar cell the photocurrent $I_{ph}$ is a current source: the light generates a fixed current, set by the number of absorbed photons, independent of the voltage.",
+      "related": [
+        "equivalent-circuit",
+        "iv-curve",
+        "photocurrent-density"
+      ],
+      "category": "prerequisite",
+      "topic": "circuits",
+      "weeks": [
+        5
+      ],
+      "foundation": "circuits"
+    },
+    {
+      "id": "iv-curve",
+      "term": "I-V curve",
+      "aliases": [
+        "IV curve",
+        "I–V curve",
+        "J-V curve",
+        "JV curve",
+        "I-V characteristic",
+        "J-V characteristic",
+        "current-voltage curve"
+      ],
+      "short": "A graph of the current through a component against the voltage across it: it shows every combination the component allows.",
+      "long": "Resistor: a straight line through the origin. Diode: nearly zero, then exponential. Current source: horizontal. A solar cell: the diode curve shifted down by the photocurrent. Normalised to area it is a J-V curve.",
+      "related": [
+        "ohms-law",
+        "current-source",
+        "operating-point"
+      ],
+      "category": "prerequisite",
+      "topic": "circuits",
+      "weeks": [
+        5
+      ],
+      "foundation": "circuits"
+    },
+    {
+      "id": "kirchhoff-current-law",
+      "term": "Kirchhoff's current law",
+      "aliases": [
+        "Kirchhoff's law",
+        "KCL",
+        "current law"
+      ],
+      "short": "At every node of a circuit the currents flowing in add up to the currents flowing out.",
+      "long": "Applied to the solar-cell equivalent circuit: the photocurrent splits into the diode current, the shunt current and the current to the load, $I_{ph} = I_d + I_{sh} + I_{load}$. Components in parallel share the voltage, components in series the current.",
+      "related": [
+        "equivalent-circuit",
+        "current-source"
+      ],
+      "category": "prerequisite",
+      "topic": "circuits",
+      "weeks": [
+        5
+      ],
+      "foundation": "circuits"
+    },
+    {
+      "id": "load-line",
+      "term": "Load line",
+      "aliases": [
+        "load lines",
+        "resistor line"
+      ],
+      "short": "The I-V line of the load, I = V/R for a resistor, drawn in the same graph as the I-V curve of the cell or module.",
+      "long": "Its crossing with the module curve is the operating point. A small resistance gives a steep line (near short circuit), a large resistance a flat one (near open circuit). Only one resistance, $R_{opt} = V_{mpp}/I_{mpp}$, passes through the maximum power point.",
+      "related": [
+        "operating-point",
+        "maximum-power-point",
+        "ohms-law"
+      ],
+      "category": "course",
+      "topic": "circuits",
+      "weeks": [
+        5
+      ],
+      "taughtIn": "week-05#operating-point",
+      "foundation": "circuits"
+    },
+    {
+      "id": "operating-point",
+      "term": "Operating point",
+      "aliases": [
+        "operating points",
+        "working point"
+      ],
+      "short": "The voltage and current at which a cell or module actually works with a given load: the crossing of the module I-V curve and the load line.",
+      "long": "Module and load are connected, so they share the same voltage and the same current. Which point that is depends on the load: the module delivers its rated power only if the operating point is the maximum power point (book Fig. 9.6, instruction 5 Q1).",
+      "related": [
+        "load-line",
+        "maximum-power-point",
+        "iv-curve"
+      ],
+      "category": "course",
+      "topic": "circuits",
+      "weeks": [
+        5
+      ],
+      "taughtIn": "week-05#operating-point",
+      "foundation": "circuits"
+    },
+    {
+      "id": "maximum-power-point",
+      "term": "Maximum power point",
+      "aliases": [
+        "MPP",
+        "maximum power",
+        "max power point",
+        "mpp",
+        "maximum-power point"
+      ],
+      "short": "MPP: the point on the J-V curve where the output power J·V is largest; there the cell gives P_max = J_mpp·V_mpp.",
+      "long": "It lies at the knee of the curve, a little below the open-circuit voltage (about 0.6 V for c-Si). The fill factor compares the MPP rectangle with $J_{sc}V_{oc}$. In a PV system an MPP tracker keeps the module at this point; a fixed resistor only gets there by luck.",
+      "related": [
+        "fill-factor",
+        "efficiency",
+        "operating-point"
+      ],
+      "category": "course",
+      "topic": "solar cells",
+      "weeks": [
+        5
+      ],
+      "symbol": "P_{\\max}",
+      "unit": "W (or W/m²)",
+      "example": "Instruction 5 Q2: $V_{mpp} = 0.610$ V, $J_{mpp} = 35.5$ mA/cm², $P_{max} = 21.7$ mW on 1 cm².",
+      "taughtIn": "week-05#illuminated-jv"
+    },
+    {
+      "id": "equivalent-circuit",
+      "term": "Equivalent circuit",
+      "aliases": [
+        "equivalent circuits",
+        "one-diode model",
+        "single-diode model",
+        "equivalent circuit model"
+      ],
+      "short": "A circuit of ideal elements that behaves like the solar cell: a current source (photocurrent) parallel to a diode and a shunt resistance, with a series resistance to the terminals.",
+      "long": "The one-diode model of lecture 5 (slide 78; book Fig. 9.4). The current source represents light generation, the diode the recombination current of the junction, $R_s$ the resistance of the layers and contacts, and $R_p$ leakage paths. The equation is implicit in J because of the $JR_s$ term.",
+      "related": [
+        "series-resistance",
+        "shunt-resistance",
+        "ideality-factor",
+        "two-diode-model",
+        "current-source"
+      ],
+      "category": "course",
+      "topic": "solar cells",
+      "weeks": [
+        5
+      ],
+      "taughtIn": "week-05#equivalent-circuit"
+    },
+    {
+      "id": "series-resistance",
+      "term": "Series resistance",
+      "aliases": [
+        "R_s",
+        "Rs",
+        "series resistances"
+      ],
+      "short": "R_s: the resistance between the junction and the terminals (bulk, emitter, contacts, fingers). It should be as small as possible.",
+      "long": "Current through $R_s$ drops a voltage $IR_s$, so the junction sees $V - IR_s$. It tilts the J-V curve near open circuit and lowers the fill factor; it does not change $V_{oc}$ (no current) and only lowers $J_{sc}$ when very large.",
+      "related": [
+        "shunt-resistance",
+        "equivalent-circuit",
+        "fill-factor"
+      ],
+      "category": "course",
+      "topic": "solar cells",
+      "weeks": [
+        5
+      ],
+      "symbol": "R_s",
+      "unit": "Ω (area-normalised Ω cm²)",
+      "example": "0.5 Ω cm² at 35 mA/cm² drops 17.5 mV.",
+      "taughtIn": "week-05#equivalent-circuit"
+    },
+    {
+      "id": "shunt-resistance",
+      "term": "Shunt resistance",
+      "aliases": [
+        "R_p",
+        "Rp",
+        "R_sh",
+        "Rsh",
+        "parallel resistance",
+        "shunt"
+      ],
+      "short": "R_p (R_sh): a leakage path parallel to the junction, e.g. through defects or the cell edges. It should be as large as possible.",
+      "long": "Part of the photocurrent leaks through it instead of flowing to the load: $I_{sh} = (V - IR_s)/R_p$. A small $R_p$ tilts the J-V curve near short circuit, lowering the fill factor and (when very small) the open-circuit voltage. The lecture calls it parallel resistance.",
+      "related": [
+        "series-resistance",
+        "equivalent-circuit",
+        "fill-factor"
+      ],
+      "category": "course",
+      "topic": "solar cells",
+      "weeks": [
+        5
+      ],
+      "symbol": "R_p",
+      "unit": "Ω (area-normalised Ω cm²)",
+      "taughtIn": "week-05#equivalent-circuit"
+    },
+    {
+      "id": "ideality-factor",
+      "term": "Ideality factor",
+      "aliases": [
+        "diode ideality factor",
+        "ideality",
+        "diode factor"
+      ],
+      "short": "n: the number in exp(qV/nk_BT) that describes how far a real diode deviates from the ideal Shockley diode (n = 1).",
+      "long": "n = 1 when recombination in the quasi-neutral regions dominates (the ideal diode); n ≈ 2 when recombination inside the depletion region dominates. A larger n gives a higher $V_{oc}$ for the same $J_0$ but a lower fill factor, and in practice comes with a much larger $J_0$.",
+      "related": [
+        "two-diode-model",
+        "shockley-equation",
+        "equivalent-circuit"
+      ],
+      "category": "course",
+      "topic": "solar cells",
+      "weeks": [
+        5
+      ],
+      "symbol": "n",
+      "unit": "–",
+      "taughtIn": "week-05#equivalent-circuit"
+    },
+    {
+      "id": "two-diode-model",
+      "term": "Two-diode model",
+      "aliases": [
+        "double-diode model",
+        "two diode model",
+        "two-diode equivalent circuit"
+      ],
+      "short": "Equivalent circuit with two diodes in parallel: one ideal (n₁ = 1, J₀₁) and one for recombination in the depletion region (n₂ = 2, J₀₂).",
+      "long": "Book eq. 9.11. The second diode matters at low voltage and low light; near $V_{oc}$ of a good c-Si cell the first one dominates. Not on the formula sheet.",
+      "related": [
+        "ideality-factor",
+        "equivalent-circuit"
+      ],
+      "category": "course",
+      "topic": "solar cells",
+      "weeks": [
+        5
+      ],
+      "taughtIn": "week-05#equivalent-circuit"
+    },
+    {
+      "id": "external-quantum-efficiency",
+      "term": "External quantum efficiency",
+      "aliases": [
+        "EQE",
+        "quantum efficiency",
+        "spectral response"
+      ],
+      "short": "EQE(λ): the fraction of incident photons of wavelength λ that give one electron in the external circuit at short circuit.",
+      "long": "EQE = $I_{ph}(\\lambda)/(q\\Psi_{ph,\\lambda})$ (book eq. 9.6, sheet 9.7). Below 1 because of reflection, parasitic absorption, incomplete absorption of long wavelengths and recombination. Integrating EQE times the AM1.5 photon flux gives $J_{sc}$. Book §9.2; not covered in lecture 5.",
+      "related": [
+        "short-circuit-current",
+        "photocurrent-density",
+        "photon-flux"
+      ],
+      "category": "course",
+      "topic": "solar cells",
+      "weeks": [
+        5
+      ],
+      "symbol": "\\mathrm{EQE}",
+      "unit": "– (0 to 1)",
+      "taughtIn": "week-05#eqe"
+    },
+    {
+      "id": "law-of-the-junction",
+      "term": "Law of the junction",
+      "aliases": [
+        "law of junction",
+        "junction law"
+      ],
+      "short": "The minority density at a depletion edge equals its equilibrium value times exp(qV_a/k_BT).",
+      "long": "Boundary condition of the ideal-diode derivation (lecture 5 slides 12–14, App. B eq. B.1): $n_{pa} = n_{p0}\\exp(qV_a/k_BT)$, $p_{na} = p_{n0}\\exp(qV_a/k_BT)$. It follows from the Boltzmann factor across the lowered barrier and holds in low injection. Under light the same edge values hold: the voltage, not the light, sets them.",
+      "related": [
+        "minority-carrier-injection",
+        "boltzmann-approximation",
+        "low-injection"
+      ],
+      "category": "course",
+      "topic": "junction",
+      "weeks": [
+        5
+      ],
+      "taughtIn": "week-05#ideal-diode-derivation"
     }
   ]
 }

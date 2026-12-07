@@ -1,0 +1,345 @@
+{
+  "week": 5,
+  "title": "The p-n junction under light: the solar cell",
+  "subtitle": "Light adds a photocurrent to the diode. From the carrier profiles to the J-V curve, the band diagram at every operating point, the solar-cell parameters (J_sc, V_oc, FF, η) and the equivalent circuit with its resistances.",
+  "lectureDate": "7 Dec 2026",
+  "chapters": "Ch. 9 + §8.1.4, App. B",
+  "status": "complete",
+  "files": {
+    "lecture": "Material/Week 5/2026_12_07_L5_Olindo_PN junction(2) & IV curve.pdf",
+    "instruction": "Material/Week 5/instructions 5.pdf"
+  },
+  "prerequisites": {
+    "terms": [
+      "p-n-junction",
+      "built-in-voltage",
+      "depletion-width",
+      "quasi-fermi-level",
+      "minority-carrier",
+      "law-of-mass-action",
+      "generation-rate",
+      "continuity-equation",
+      "diffusion-length",
+      "einstein-relation",
+      "shockley-equation",
+      "saturation-current-density",
+      "forward-bias",
+      "standard-test-conditions",
+      "irradiance",
+      "photocurrent-density"
+    ],
+    "foundations": [
+      "circuits",
+      "exp-log",
+      "derivatives-odes",
+      "units"
+    ],
+    "skills": [
+      "Minority densities and Fermi-level positions from the doping (week 2): $n_{p0} = n_i^2/N_A$, $E_C - E_F = k_BT\\ln(N_C/n)$",
+      "Einstein relation and diffusion length (week 3): $D = \\mu k_BT/q$, $L = \\sqrt{D\\tau}$",
+      "Built-in voltage, depletion width and the Shockley equation with $J_0$ (week 4)",
+      "Solve $\\exp(x) = y$ for $x$: $x = \\ln y$ (for $V_{oc}$)",
+      "Ohm's law, power $P = VI$, and reading the intersection of two I-V curves (Foundations: circuits)",
+      "Convert current densities: 1 mA/cm² = 10 A/m²; 1 A/cm² for a 1 cm² cell is 1 A"
+    ]
+  },
+  "concepts": [
+    {
+      "id": "ideal-diode-derivation",
+      "title": "From carrier profiles to the diode equation",
+      "summary": "Lecture 5 derives the Shockley equation step by step: the law of the junction fixes the minority density at the depletion edges, the steady-state diffusion equation gives an exponential profile into each quasi-neutral region, and the diffusion currents at the two edges, added up, are the diode current.",
+      "context": "junction",
+      "keywords": [
+        "ideal diode assumptions",
+        "law of the junction",
+        "excess minority carriers",
+        "diffusion equation",
+        "boundary conditions",
+        "diffusion current at the depletion edge",
+        "Appendix B"
+      ],
+      "sources": [
+        {
+          "kind": "lecture",
+          "ref": "L5 slides 6–24"
+        },
+        {
+          "kind": "book",
+          "ref": "Book App. B.1 (p. 407–411), eqs. B.1–B.12; §8.1.3 eqs. 8.23–8.25"
+        }
+      ]
+    },
+    {
+      "id": "illuminated-junction",
+      "title": "Light on the junction: generation, diffusion, drift",
+      "summary": "Uniform light generates ΔN = Gτ extra carriers everywhere. The minority density rises by many orders of magnitude, the majority density hardly changes. Minority carriers within about a diffusion length of the depletion region diffuse to it and are swept across by its field: the photocurrent Jph = qG(L_n + W + L_p).",
+      "context": "junction",
+      "keywords": [
+        "uniform generation",
+        "excess carriers Gτ",
+        "carrier collection",
+        "collection region",
+        "photo-generation current",
+        "superposition"
+      ],
+      "diagrams": [
+        "illuminated-profiles"
+      ],
+      "sources": [
+        {
+          "kind": "lecture",
+          "ref": "L5 slides 25–33, 35–41"
+        },
+        {
+          "kind": "book",
+          "ref": "Book §8.1.4 (p. 96–99), eq. 8.34; App. B.2"
+        }
+      ]
+    },
+    {
+      "id": "illuminated-jv",
+      "title": "The illuminated J-V curve and the solar-cell parameters",
+      "summary": "Superposition: the illuminated curve is the dark diode curve shifted down by Jph, J = J₀[exp(qV/k_BT) − 1] − Jph. It gives the external parameters: Jsc = Jph, Voc = (k_BT/q) ln(Jph/J₀ + 1), the maximum power point, FF = J_mppV_mpp/(JscVoc) and η = JscVocFF/I_in, all measured at standard test conditions.",
+      "context": "cell",
+      "keywords": [
+        "superposition",
+        "short-circuit current",
+        "open-circuit voltage",
+        "maximum power point",
+        "fill factor",
+        "efficiency",
+        "standard test conditions",
+        "watt-peak",
+        "ideality factor"
+      ],
+      "diagrams": [
+        "illuminated-jv"
+      ],
+      "sources": [
+        {
+          "kind": "lecture",
+          "ref": "L5 slides 34–44"
+        },
+        {
+          "kind": "instruction",
+          "ref": "Instruction 5, book ex. 9.5a; exam question 2(b) (self-derived, not official)"
+        },
+        {
+          "kind": "book",
+          "ref": "Book §8.1.4 eq. 8.33, Fig. 8.10; §9.1 (p. 113–117), eqs. 9.1–9.5, example p. 116–117"
+        }
+      ]
+    },
+    {
+      "id": "band-diagram-light",
+      "title": "Band diagrams of the illuminated junction",
+      "summary": "At short circuit the barrier is still qV_bi and the quasi-Fermi levels of the minority carriers split off in the quasi-neutral regions. A load voltage lowers the barrier to q(V_bi − V). At open circuit the quasi-Fermi levels are flat and split by exactly qVoc: that splitting is the cell voltage.",
+      "context": "junction",
+      "keywords": [
+        "short-circuit condition",
+        "open-circuit condition",
+        "operating point",
+        "quasi-Fermi level splitting",
+        "barrier q(V_bi − V)",
+        "qV_oc = E_Fn − E_Fp"
+      ],
+      "diagrams": [
+        "light-bands"
+      ],
+      "sources": [
+        {
+          "kind": "lecture",
+          "ref": "L5 slides 45–65 (simulations)"
+        },
+        {
+          "kind": "instruction",
+          "ref": "Instruction 5, exam question 2(a), (c)–(f) (self-derived, not official)"
+        },
+        {
+          "kind": "book",
+          "ref": "Book §8.1.4 (p. 97–99), eqs. 8.27–8.32, Fig. 8.9"
+        }
+      ]
+    },
+    {
+      "id": "equivalent-circuit",
+      "title": "Equivalent circuit: ideality factor, series and shunt resistance",
+      "summary": "A real cell behaves like a current source I_ph in parallel with a diode (ideality factor n) and a shunt resistance Rp, all in series with Rs. Rs (bulk, contact and metal resistance) tilts the curve near Voc; a small Rp (leakage paths) tilts it near I_sc. Both lower the fill factor.",
+      "context": "cell",
+      "keywords": [
+        "equivalent circuit",
+        "current source",
+        "series resistance",
+        "shunt resistance",
+        "parallel resistance",
+        "ideality factor",
+        "two-diode model",
+        "parasitic resistance"
+      ],
+      "diagrams": [
+        "equivalent-circuit"
+      ],
+      "sources": [
+        {
+          "kind": "lecture",
+          "ref": "L5 slides 66–69"
+        },
+        {
+          "kind": "book",
+          "ref": "Book §9.3 (p. 119–121), eqs. 9.10–9.11, Figs. 9.3–9.5; §9.1.4 (ideality factor)"
+        }
+      ]
+    },
+    {
+      "id": "operating-point",
+      "title": "Operating point: a solar module driving a load",
+      "summary": "Connect a resistor and the module settles where its I-V curve crosses the load line I = V/R. Only one resistance, R ≈ V_mpp/I_mpp, extracts the maximum power; too small and the voltage collapses, too large and the current does. That is why PV systems use maximum power point tracking.",
+      "context": "cell",
+      "keywords": [
+        "load line",
+        "operating point",
+        "resistive load",
+        "maximum power point tracking",
+        "module efficiency"
+      ],
+      "diagrams": [
+        "load-line"
+      ],
+      "sources": [
+        {
+          "kind": "instruction",
+          "ref": "Instruction 5, exam question 1 = book ex. 9.10 (self-derived, not official)"
+        },
+        {
+          "kind": "book",
+          "ref": "Book §9.3 ‘Operation of a solar cell’ (p. 122), Fig. 9.6"
+        },
+        {
+          "kind": "lecture",
+          "ref": "L5 slides 28, 42–43, 67 (load R_load in the circuit)"
+        }
+      ]
+    },
+    {
+      "id": "eqe",
+      "title": "External quantum efficiency (book §9.2)",
+      "summary": "Not in lecture 5, but on the formula sheet. EQE(λ) is the fraction of incident photons of wavelength λ that end up as collected electrons. Integrating EQE times the AM1.5 photon flux gives Jsc.",
+      "context": "cell",
+      "keywords": [
+        "external quantum efficiency",
+        "spectral response",
+        "parasitic absorption",
+        "photon flow",
+        "J_sc from EQE"
+      ],
+      "sources": [
+        {
+          "kind": "book",
+          "ref": "Book §9.2 (p. 117–119), eqs. 9.6–9.9, Fig. 9.2"
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "illuminated-profiles",
+      "title": "Minority carriers in an illuminated junction",
+      "concept": "illuminated-junction",
+      "tryThis": "Start at short circuit and see the dip at both depletion edges; then raise the voltage to Voc and watch the profiles flatten. Shorten the lifetime and see the collection region shrink."
+    },
+    {
+      "id": "illuminated-jv",
+      "title": "The illuminated J-V curve: Jsc, Voc, maximum power and fill factor",
+      "concept": "illuminated-jv",
+      "tryThis": "Halve the light (Jph) and see how little Voc drops; then make J₀ ten times larger and compare. Watch the maximum-power rectangle fill the Jsc × Voc box."
+    },
+    {
+      "id": "light-bands",
+      "title": "Band diagram from short circuit to open circuit",
+      "concept": "band-diagram-light",
+      "tryThis": "Step the load voltage from 0 to Voc and watch the barrier shrink while the quasi-Fermi levels flatten; at Voc read off qVoc = EFn − EFp. Then go beyond Voc."
+    },
+    {
+      "id": "equivalent-circuit",
+      "title": "Equivalent circuit: what Rs, Rp and the ideality factor do",
+      "concept": "equivalent-circuit",
+      "tryThis": "Raise Rs and see the curve tilt around Voc; then lower Rp and see it tilt around Jsc. Move the voltage marker and follow the currents through each branch."
+    },
+    {
+      "id": "load-line",
+      "title": "Load line: which resistor gets the most power?",
+      "concept": "operating-point",
+      "tryThis": "Try the four resistors of instruction 5 (1, 2, 5, 10 Ω), then hunt for the resistance that gives the maximum power."
+    }
+  ],
+  "notes": [
+    {
+      "type": "flag",
+      "text": "**Instruction 5 has no official answers yet** (the answer book stops at chapter 7). All solutions to book ex. 9.5a and exam questions 1 and 2 on this page are **self-derived, not official**. The only official chapter-9 numbers are in the book's worked example on p. 116–117 (V_bi = 0.93 V, J_0 = 1.95 × 10⁻⁹ A/m², V_oc = 0.67 V, FF = 0.84, η = 19.7 %); the site's physics is tested against them."
+    },
+    {
+      "type": "flag",
+      "text": "**Instruction 5 Q2 gives no n_i.** This page uses the value that follows from the sheet's $N_C$, $N_V$ and $E_G$: $n_i = 9.50 \\times 10^9$ cm⁻³; then both routes to $E_F - E_C$ agree exactly. Note: for the almost identically worded book ex. 8.6 (week 4), which also gives no n_i, the official answer book uses $n_i = 1.5 \\times 10^{10}$ cm⁻³, so the course may expect that value here too. With $1.5 \\times 10^{10}$ you get V_oc = 0.669 V, V_bi = 0.912 V, W = 0.141 µm; with $10^{10}$: V_oc = 0.690 V, V_bi = 0.933 V. Questions on this page always state the n_i they use."
+    },
+    {
+      "type": "erratum",
+      "text": "**Instruction 5 Q2** says the quality is expressed by ‘the lifetime and diffusion length of minority carriers’ but then gives lifetimes and **mobilities** (µ_n = 0.08, µ_p = 0.03 m²V⁻¹s⁻¹, as in book ex. 9.12). Get the diffusion lengths yourself: $D = \\mu k_BT/q$, $L = \\sqrt{D\\tau}$."
+    },
+    {
+      "type": "flag",
+      "text": "**Instruction 5 Q2: long-base assumption.** With the given data $L_n = 593$ µm, more than the 220 µm wafer. The ideal Shockley diode (which the question tells you to assume) uses infinitely long quasi-neutral regions, so the numbers follow that model; in a real cell of this thickness $J_0$ depends on the rear surface. The same holds for book ex. 8.6 and 9.12."
+    },
+    {
+      "type": "flag",
+      "text": "**Instruction 5 Q2 mixes light and equilibrium.** The cell is illuminated, but the question also says ‘assume thermal equilibrium’. Parts (a), (c) and (e) are therefore answered for the dark junction in equilibrium (W = 0.143 µm). At open circuit the junction voltage is only $V_{bi} - V_{oc}$ and W shrinks to 0.073 µm."
+    },
+    {
+      "type": "flag",
+      "text": "**Lecture 5 slide 31 is not low injection.** It uses $G = 10^{20}$ cm⁻³s⁻¹ and τ = 10⁻⁴ s, so Δn = Δp = $10^{16}$ cm⁻³, equal to the p-side doping $N_A = 10^{16}$ cm⁻³. The derivation (slides 7, 36) assumes Δn ≪ $p_{p0}$. Read the slide as a qualitative picture; the lecture's own simulation (slide 47) uses thin 1 µm regions."
+    },
+    {
+      "type": "flag",
+      "text": "**Lecture 5 slide 72:** in the open-circuit band diagram, the arrow labelled $qV_{bi}$ marks the barrier that is *left* at open circuit, $q(V_{bi} - V_{oc})$, not the equilibrium built-in voltage. Read the slide's equation as $qV_{oc} = E_g - q(V_{bi} - V_{oc}) - \\Delta E_{FN\\text{-}n} - \\Delta E_{FP\\text{-}p}$; the second line, $qV_{oc} = E_{FN\\text{-}n} - E_{FP\\text{-}p}$, is the important one. The potential plot on slide 71 shows the same: 0.88 V at equilibrium, 0.31 V ≈ 0.88 − 0.57 at open circuit."
+    },
+    {
+      "type": "erratum",
+      "text": "**Lecture 5 slides 79–80 and book Fig. 9.4** label $R_s$ and $R_p$ in Ω while the curves are current densities in A/m². A simulation of the one-diode model reproduces the curves only with area-normalised resistances: $R_s$ in **Ω·cm²** (0–10 Ω cm²) and $R_p$ in **Ω·m²** (0.001–0.03 Ω m² = 10–300 Ω cm²). The trends are what matter; the equivalent-circuit diagram on this page uses Ω·cm²."
+    },
+    {
+      "type": "difference",
+      "text": "**Equivalent-circuit equation.** Lecture slide 78 writes currents with an ideality factor: $I = I_0[\\exp(q(V - IR_s)/(nk_BT)) - 1] + (V - IR_s)/R_p - I_{ph}$. The book (eq. 9.10) and the sheet (eq. 9.11) write current densities without $n$: $J = J_0\\{\\exp[q(V - AJR_s)/k_BT] - 1\\} + (V - AJR_s)/R_p - J_{ph}$, with A the cell area so that $AJ = I$. Same physics; $n = 1$ is the ideal diode."
+    },
+    {
+      "type": "difference",
+      "text": "**Sheet versus book equation numbers (Ch. 9).** The sheet numbers $\\eta$ as (9.6), EQE as (9.7), the $J_{sc}$ integral as (9.10) and the $R_s$/$R_p$ equation as (9.11). In the book these are eqs. 9.5, 9.6, 9.9 and 9.10. This page uses the book numbers and mentions the sheet number where they differ."
+    },
+    {
+      "type": "difference",
+      "text": "**Sign convention.** The lecture and the book write $J = J_0[\\exp(qV/k_BT) - 1] - J_{ph}$, so the current of a working cell is *negative* (fourth quadrant, slides 42–44, book Fig. 8.10). For a module on a resistor (book Fig. 9.6, instruction Q1) the current is plotted positive. $J_{sc}$, $I_{mpp}$ and $P_{\\max}$ are always quoted as positive numbers."
+    },
+    {
+      "type": "difference",
+      "text": "**Slide 48 versus slide 49.** Slide 48 labels the deep-bulk minority level ‘Gτ’ and writes Δp_n = Gτ_p − p_n0; the profile formula on slide 49 gives a bulk level of $p_{n0} + G\\tau_p$, i.e. an excess of $G\\tau_p$. Since $G\\tau \\gg p_{n0}$ these are the same in practice."
+    },
+    {
+      "type": "erratum",
+      "text": "**Book example p. 116–117:** the data give $L_P = 10 \\times 10^{-6}$ m but the substituted line shows $100 \\times 10^{-6}$ m; the printed result $J_0 = 1.95 \\times 10^{-9}$ A/m² belongs to 10 µm (100 µm would give 1.87 × 10⁻⁹). It also writes $v_{oc} = 0.67/0.0258 = 26.8$; the quotient is 25.97. FF = 0.84 either way."
+    },
+    {
+      "type": "erratum",
+      "text": "**Book ex. 9.5(a)** lists ‘iv. The efficiency of the ideal J-V curve’ twice; (iv) means the non-ideal curve. Instruction 5 rephrases it correctly."
+    },
+    {
+      "type": "flag",
+      "text": "**Ex. 9.5a is a graph-reading exercise.** The values on this page were read off the figure (checked against the pixel positions): J_sc ≈ 350 A/m², V_oc ≈ 0.52 V for both cells; MPP at ≈ (0.45 V, 333 A/m²) for the ideal and ≈ (0.37 V, 313 A/m²) for the non-ideal cell. Expect answers within a few per cent of FF ≈ 0.82 / 0.64 and η ≈ 15.0 % / 11.6 %."
+    },
+    {
+      "type": "flag",
+      "text": "**Not in lecture 5, but in the book or on the sheet:** the external quantum efficiency (book §9.2, sheet eqs. 9.7 and 9.10) and the empirical fill-factor formula FF = (v_oc − ln(v_oc + 0.72))/(v_oc + 1) (eq. 9.3, *not* on the sheet). Both are summarised on this page; check with the course whether they are examinable."
+    },
+    {
+      "type": "difference",
+      "text": "**Notation.** The lecture writes $V_a$ (applied) or $V_{load}$, $I_{ph}$ or $I_{ill}$, kT or $k_BT$, $R_p$ ‘shunt’ or ‘parallel’ resistance; the book writes $J_{ph}$, $J_{mpp}$/$J_{MPP}$, $I_{in}$ for the irradiance and $\\psi_0$ for $V_{bi}$ in Appendix B. Lecture 5 numbers its parts 6.4–6.7 after the online course videos."
+    }
+  ]
+}

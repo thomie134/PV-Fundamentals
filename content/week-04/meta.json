@@ -203,7 +203,7 @@
       "sources": [
         {
           "kind": "instruction",
-          "ref": "Instruction 4, book ex. 8.7 (self-derived, not official)"
+          "ref": "Instruction 4, book ex. 8.7 (official: answer book ch. 8)"
         },
         {
           "kind": "answers",
@@ -277,7 +277,7 @@
   "notes": [
     {
       "type": "flag",
-      "text": "**Instruction 4 has no official answers yet.** Solutions to book ex. 8.7 on this page are **self-derived, not official**. Book ex. 8.1 *does* have official numbers: it is the worked example on lecture 4 slide 43 and on book p. 93–94 (V_bi = 0.81 V, W = 0.325 µm, ξ_max ≈ 5 × 10⁴ V/cm). Parts (c) and (d) of ex. 8.7 use the same data as book ex. 6.14/6.15, whose official answers (749 A/cm², 3468 V/cm) are in the answer book."
+      "text": "**Official answers (answer book ch. 8, added 7 Dec 2026).** The answers to book ex. 8.5, 8.6, 8.7 and 8.9 on this page have been checked against the answer book and match. Ex. 8.1 also matches lecture 4 slide 43 and book p. 93–94 (V_bi = 0.81 V, W = 0.325 µm). Extra parts the answer book does not ask for (the saturation current in ex. 8.6, the local-balance reading of ex. 8.7(d)) stay **self-derived, not official**."
     },
     {
       "type": "difference",
@@ -289,19 +289,23 @@
     },
     {
       "type": "flag",
-      "text": "**Book ex. 8.7(d) is ambiguous.** ‘What voltage over the gradient zone would compensate the diffusion flux?’ The official answer to the identical ex. 6.15 computes one field (3468 V/cm) from the *lowest* density, n = 10¹⁵ cm⁻³; times 2 µm that gives **0.69 V**. But n varies across the zone, so the field that balances diffusion at *every* point varies too, and integrating it gives $V = (D/\\mu)\\ln(n_1/n_2) =$ **0.088 V**. The second is the physically consistent answer (it is the same relation that gives V_bi). This page shows both; questions say which reading they use."
+      "text": "**Book ex. 8.7(d) is ambiguous; the official answer is 0.69 V.** ‘What voltage over the gradient zone would compensate the diffusion flux?’ The answer book (as for the identical ex. 6.15) computes one field, 3470 V/cm, from the *lowest* density n = 10¹⁵ cm⁻³; times 2 µm that gives **0.69 V**. Use this in the exam. Physically, n varies across the zone, so the field that balances diffusion at *every* point varies too; integrating it gives $V = (D/\\mu)\\ln(n_1/n_2) =$ 0.088 V (self-derived, not official; the same relation that gives V_bi)."
     },
     {
       "type": "flag",
-      "text": "**Book ex. 8.7(a)** asks for $E_F$ relative to $E_C$ but gives no $N_C$ (and $n_i = 1.1 \\times 10^{10}$ does not match the sheet's $N_C$, $N_V$, $E_G$). Using the sheet's $N_C = 3.22 \\times 10^{19}$: $E_F - E_C = -0.947$ eV; via $E_G - (E_F - E_V)$ with the sheet's $N_V$: −0.954 eV. Both are accepted."
+      "text": "**Book ex. 8.7(a)** asks for $E_F$ relative to $E_C$ but gives no $N_C$ (and $n_i = 1.1 \\times 10^{10}$ does not match the sheet's $N_C$, $N_V$, $E_G$). The answer book uses the sheet's $N_C = 3.22 \\times 10^{19}$: $E_F - E_C = -0.946$ eV. Via $E_G - (E_F - E_V)$ with the sheet's $N_V$ you would get −0.954 eV; both are accepted here."
     },
     {
       "type": "flag",
-      "text": "**Which n_i?** Ex. 8.1 and the lecture example use $n_i = 1.5 \\times 10^{10}$ cm⁻³ (older value), ex. 8.7 uses $1.1 \\times 10^{10}$, and the sheet's $N_C$, $N_V$, $E_G$ give $9.5 \\times 10^9$. Always use the value the question gives. The interactive diagrams use the sheet constants, so they show V_bi = 0.836 V for the lecture doping instead of 0.81 V; the depletion-region explorer lets you switch to $n_i = 1.5 \\times 10^{10}$."
+      "text": "**Which n_i?** Ex. 8.1 and the lecture example use $n_i = 1.5 \\times 10^{10}$ cm⁻³ (older value), ex. 8.7 uses $1.1 \\times 10^{10}$, and the sheet's $N_C$, $N_V$, $E_G$ give $9.5 \\times 10^9$. Always use the value the question gives. When a question gives none (ex. 8.6), the answer book uses $1.5 \\times 10^{10}$. The interactive diagrams use the sheet constants, so they show V_bi = 0.836 V for the lecture doping instead of 0.81 V; the depletion-region explorer lets you switch to $n_i = 1.5 \\times 10^{10}$."
     },
     {
       "type": "erratum",
       "text": "**Book example p. 93–94:** writes $N_C = 3.32 \\times 10^{19}$ cm⁻³ (the sheet and lecture give 3.22 × 10¹⁹), $n = n_{n0} \\approx N_A = 10^{18}$ (should be $N_D$), and uses $n = 2.24 \\times 10^4$ instead of 2.25 × 10⁴. The results (−0.09 eV and −0.90 eV) are unaffected at two decimals."
+    },
+    {
+      "type": "erratum",
+      "text": "**Answer book ex. 8.6:** prints $V_{bi} = 0.909$ V, but its own numbers ($n_i = 1.5 \\times 10^{10}$) give 0.911 V; and $E_F - E_C = -0.034$ eV on the n side, where the calculation gives −0.033 eV. Both differences are inside the answer tolerance. The answer book also draws the n side on the left (book convention)."
     },
     {
       "type": "erratum",

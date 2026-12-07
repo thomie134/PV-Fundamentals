@@ -1,0 +1,13 @@
+Week 4 built a one-way street in the dark: the <Term id="p-n-junction" /> with its <Term id="built-in-voltage" /> and the <Term id="shockley-equation" />. This week we switch on the light, and the diode becomes a solar cell.
+
+Light creates electron–hole pairs everywhere in the silicon. For the *majority* carriers this changes almost nothing: there were already $10^{16}$ holes per cm³ on the p side. But the *minority* carriers go from about $10^4$ to $10^{16}$ per cm³. These extra minority carriers wander around by <Term id="diffusion" />. The ones that reach the depletion region within roughly a <Term id="diffusion-length" /> are grabbed by its field and pushed across: electrons to the n side, holes to the p side. That one-way flow is the <Term id="photocurrent-density">photocurrent</Term>.
+
+Now connect the cell to something. With a plain wire (<Term id="short-circuit-current">short circuit</Term>) all of the photocurrent flows, but there is no voltage, so no power. With nothing connected (<Term id="open-circuit-voltage">open circuit</Term>) the separated charges pile up: the n side charges negatively, the p side positively. That works like a forward bias: the barrier drops, and the ordinary diode current flows back until it cancels the photocurrent. The voltage at which that happens is $V_{oc}$, about 0.7 V for silicon. On the band diagram you see it as the split between the two <Term id="quasi-fermi-level">quasi-Fermi levels</Term>.
+
+In between, with a load, the cell delivers both current and voltage. The lecture's key equation says it all: the illuminated curve is just the dark diode curve shifted down by the photocurrent,
+
+$$
+J = J_0\left[\exp\left(\frac{qV}{k_BT}\right) - 1\right] - J_{ph}
+$$
+
+From this curve come the four numbers on every solar-cell datasheet: $J_{sc}$, $V_{oc}$, the <Term id="fill-factor" /> and the <Term id="efficiency" />. Real cells add an <Term id="equivalent-circuit" /> with a <Term id="series-resistance" /> and a <Term id="shunt-resistance" /> that eat into the fill factor. And a module only gives its peak power if the load sits exactly at the <Term id="maximum-power-point" />: the reason why every PV system has a tracker.

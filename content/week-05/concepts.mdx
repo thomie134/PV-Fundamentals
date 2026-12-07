@@ -1,0 +1,359 @@
+<Concept id="ideal-diode-derivation">
+
+Lecture 5 (Olindo Isabella) starts by deriving the diode equation that lecture 4 stated. The full derivation is in Appendix B of the book; the lecture gives the steps. Knowing them makes the illuminated case below a small extension.
+
+### The assumptions of the ideal diode (slide 7)
+
+1. The <Term id="boltzmann-approximation" /> holds (non-degenerate doping).
+2. An abrupt depletion region (the <Term id="depletion-approximation" />).
+3. <Term id="low-injection" />: the excess minority density stays far below the majority density, $\Delta n_p \ll p_{p0}$ and $\Delta p_n \ll n_{n0}$.
+4. No electric field and no generation in the <Term id="quasi-neutral-region">quasi-neutral regions</Term>: carriers move there by **diffusion only**.
+5. No recombination or generation inside the depletion region: the electron and hole currents are **constant across it**.
+
+### Step 1: minority densities at the depletion edges
+
+In equilibrium the minority density on each side follows from the majority density on the other side and a Boltzmann factor of the barrier (slides 9–10):
+
+$$
+n_{p0} = n_{n0}\exp\left(-\frac{qV_{bi}}{k_BT}\right), \qquad p_{n0} = p_{p0}\exp\left(-\frac{qV_{bi}}{k_BT}\right)
+$$
+
+With $n_{n0} = N_D$ and $p_{p0} = N_A$ this is just the familiar $V_{bi} = \frac{k_BT}{q}\ln\frac{N_AN_D}{n_i^2}$ written the other way round. Under an applied voltage the barrier becomes $q(V_{bi} - V_a)$, so at the edges (slide 12, the “law of the junction”, book eq. B.1):
+
+$$
+n_{pa} = n_{p0}\exp\left(\frac{qV_a}{k_BT}\right), \qquad p_{na} = p_{n0}\exp\left(\frac{qV_a}{k_BT}\right)
+$$
+
+### Step 2: diffusion into the quasi-neutral regions
+
+With $\xi = 0$, $G = 0$, SRH recombination and steady state, the <Term id="continuity-equation" /> for the excess minority carriers becomes a second-order ODE (slides 14–16):
+
+$$
+D_p\frac{\mathrm{d}^2(\Delta p_n)}{\mathrm{d}x^2} - \frac{\Delta p_n}{\tau_p} = 0, \qquad D_n\frac{\mathrm{d}^2(\Delta n_p)}{\mathrm{d}x'^2} - \frac{\Delta n_p}{\tau_n} = 0
+$$
+
+Here $x$ runs from the n-side depletion edge into the n region and $x'$ from the p-side edge into the p region (slide 13). The <Term id="boundary-condition">boundary conditions</Term> (slide 17): at the edge the excess is set by step 1, $\Delta p_n(0) = p_{n0}[\exp(qV_a/k_BT) - 1]$; far away the excess must vanish, $\Delta p_n(\infty) = 0$. The solution that satisfies both (slide 18, eq. B.8) decays over the <Term id="diffusion-length" /> $L_p = \sqrt{D_p\tau_p}$:
+
+$$
+\Delta p_n(x) = p_{n0}\left[\exp\left(\frac{qV_a}{k_BT}\right) - 1\right]\exp\left(-\frac{x}{L_p}\right), \qquad \Delta n_p(x') = n_{p0}\left[\exp\left(\frac{qV_a}{k_BT}\right) - 1\right]\exp\left(-\frac{x'}{L_n}\right)
+$$
+
+### Step 3: the current is the diffusion current at the two edges
+
+Across the depletion region the total current is constant (assumption 5), so it can be evaluated anywhere. At $x = 0$ the drift parts of the minority currents vanish and the majority parts add up to the same total (slides 19–22). The result: the total current equals the **sum of the two minority diffusion currents at the depletion edges** (slide 23):
+
+$$
+J = qD_n\left.\frac{\mathrm{d}n_p}{\mathrm{d}x'}\right|_{x'=0} - qD_p\left.\frac{\mathrm{d}p_n}{\mathrm{d}x}\right|_{x=0} = \left[\frac{qD_nn_{p0}}{L_n} + \frac{qD_pp_{n0}}{L_p}\right]\left[\exp\left(\frac{qV_a}{k_BT}\right) - 1\right]
+$$
+
+(Signs: each derivative of an $e^{-x/L}$ profile brings down $-1/L$; the expressions on slide 23 take the magnitudes.) The first bracket is the <Term id="saturation-current-density" /> $J_0$, the <Term id="shockley-equation" /> of week 4 (slide 24, eqs. 8.23 and 8.25):
+
+$$
+J = J_0\left[\exp\left(\frac{qV_a}{k_BT}\right) - 1\right], \qquad J_0 = \frac{qD_nn_{p0}}{L_n} + \frac{qD_pp_{n0}}{L_p} = qn_i^2\left(\frac{D_n}{L_nN_A} + \frac{D_p}{L_pN_D}\right)
+$$
+
+<KeyIdea>
+$J_0$ measures **recombination**: carriers injected over the barrier diffuse a distance $L$ and recombine. More recombination (shorter $\tau$, so shorter $L$) means a larger $J_0$ (slide 24: “a diode with a larger recombination will have a larger $J_0$”). The current is *limited* by minority carriers, although it is *carried* far from the junction by majority carriers.
+</KeyIdea>
+
+<Hint title="Units of J₀">
+Slide 24 writes the unit of $J$ as A/m² or mA/cm² and of $J_0$ as fA/cm²: these are the usual *units*, not an equality. Converting: 1 A/m² = 0.1 mA/cm². A good c-Si cell has $J_0$ around $10^{-13}$ A/cm² = 100 fA/cm².
+</Hint>
+
+<GoDeeper title="Why the derivative picks up the drift-free part only" kind="book">
+At the p-side edge the electrons are minority carriers in a field-free region, so their current is pure diffusion. The holes there are majority carriers and carry both drift and diffusion, but you do not need them: the hole current at the p-side edge equals the hole current at the n-side edge (nothing recombines inside the depletion region), where holes are minorities and diffuse. Slides 19–22 make this bookkeeping explicit: $J(0) = J^{\mathrm{diff}}_{np}(0) + J^{\mathrm{diff}}_{pn}(0)$. Book App. B.1 does the same with eqs. B.9–B.12.
+</GoDeeper>
+
+</Concept>
+
+<Concept id="illuminated-junction">
+
+### What light does to the carrier densities (slides 29–32)
+
+The lecture's example junction has $N_A = 10^{16}$ cm⁻³ and $N_D = 10^{18}$ cm⁻³: on the p side $p = 10^{16}$, $n \approx 10^4$ cm⁻³; on the n side $n = 10^{18}$, $p \approx 10^2$ cm⁻³. Now shine light that generates electron–hole pairs uniformly with <Term id="generation-rate" /> $G = 10^{20}$ cm⁻³s⁻¹, and let them live $\tau = 10^{-4}$ s. In steady state the excess is
+
+$$
+\Delta n = \Delta p = G\tau = 10^{20} \times 10^{-4} = 10^{16}\ \mathrm{cm^{-3}}
+$$
+
+The electron density on the p side jumps by a factor $10^{12}$. The photogenerated carriers convert light energy into **chemical energy**: the electrochemical potentials of electrons and holes separate (slide 32).
+
+<Flag title="Slide 31 is not in low injection">
+With these numbers $\Delta n = 10^{16}$ cm⁻³ equals $N_A$, so the majority density on the p side doubles. The derivation assumes $\Delta n \ll p_{p0}$. Take the slide as a picture of *what* happens; in a real cell under one sun the excess is well below the doping.
+</Flag>
+
+### Diffusion to the junction, drift across (slide 33)
+
+The extra minority carriers diffuse. Those generated within about a <Term id="diffusion-length" /> of the depletion region reach it, and the built-in field sweeps them across: electrons from the p side to the n side, holes from the n side to the p side. Carriers generated inside the depletion region are separated directly. The **drift current across the junction increases**. This is the photovoltaic effect at work: separation by the junction, transport by diffusion.
+
+### Profiles under light (slides 37–40, App. B.2)
+
+Add $G$ to the diffusion equation of the first concept (slide 37):
+
+$$
+D_p\frac{\mathrm{d}^2(\Delta p_n)}{\mathrm{d}x^2} - \frac{\Delta p_n}{\tau_p} + G = 0
+$$
+
+Far from the junction the profile settles at the uniform value $\Delta p_n = G\tau_p$; at the depletion edge it is still fixed by the voltage. The solution (slide 49):
+
+$$
+p_n(x) = p_{n0} + G\tau_p + \left[p_{n0}\left(\exp\left(\frac{qV_a}{k_BT}\right) - 1\right) - G\tau_p\right]\exp\left(-\frac{x}{L_p}\right)
+$$
+
+At **short circuit** ($V_a = 0$) the minority density drops to its equilibrium value at the depletion edge: the junction drains the carriers away (slide 39). That dip is what drives the diffusion towards the junction.
+
+<Diagram id="illuminated-profiles" />
+
+### The photocurrent (slide 50, eq. 8.34)
+
+Taking the derivatives at the edges, as before, adds one term to the diode current (slide 50):
+
+$$
+J = \left[\frac{qD_nn_{p0}}{L_n} + \frac{qD_pp_{n0}}{L_p}\right]\left[\exp\left(\frac{qV_a}{k_BT}\right) - 1\right] - qG\left(L_p + W + L_n\right)
+$$
+
+$$
+J_{ph} = qG\left(L_n + W + L_p\right)
+$$
+
+<KeyIdea>
+Only carriers generated in the depletion region **or within one diffusion length of it** contribute to the photocurrent. That is the collection region of width $L_n + W + L_p$. For a good wafer $L_n$ is longer than the wafer is thick, so nearly every carrier is collected; the book (p. 99) concludes that an absorber should not be thicker than this region.
+</KeyIdea>
+
+<GoDeeper title="Superposition (book §8.1.4)" kind="book">
+The book describes the illuminated current as a sum of three parts: the recombination current $J_{rec}(V)$, the thermal generation current $J_{gen}$ and the photogeneration current $J_{ph}$, which flows the same way as $J_{gen}$: $J = J_{rec} - J_{gen} - J_{ph}$ (eq. 8.33). Because the diffusion equation is linear, the light-generated and voltage-injected excess carriers simply add. This **superposition** is why the illuminated J-V curve is the dark curve shifted down by $J_{ph}$. It breaks down at high injection or when the field in the quasi-neutral regions is no longer negligible.
+</GoDeeper>
+
+</Concept>
+
+<Concept id="illuminated-jv">
+
+### The J-V curve of a solar cell (slide 42, eq. 8.33)
+
+$$
+J = J_0\left[\exp\left(\frac{qV}{k_BT}\right) - 1\right] - J_{ph}, \qquad I = A \cdot J
+$$
+
+The current of a working cell is negative in this convention: the photocurrent flows against the forward diode current. Between $V = 0$ and $V_{oc}$ the cell is in the fourth quadrant, where $P = IV$ is negative: the cell **delivers** power. The <Term id="maximum-power-point" /> (MPP) is where $|P|$ is largest, at $V_{mpp}$ and $I_{mpp}$.
+
+### The external parameters (slides 43–44, book §9.1)
+
+All measured at <Term id="standard-test-conditions" />: AM1.5 spectrum, irradiance 1000 W/m² (100 mW/cm²), cell temperature 25 °C.
+
+- **<Term id="short-circuit-current" />** $I_{sc}$ ($V = 0$): $J_{sc} = J_{ph}$ for an ideal cell. Depends on the light and on collection. c-Si: up to 46 mA/cm² in theory, above 42 mA/cm² in the lab (book §9.1.2).
+- **<Term id="open-circuit-voltage" />** $V_{oc}$ ($J = 0$). Set $J = 0$ in eq. 8.33 (eq. 9.1, on the sheet):
+
+$$
+V_{oc} = \frac{k_BT}{q}\ln\left(\frac{J_{ph}}{J_0} + 1\right) \approx \frac{k_BT}{q}\ln\left(\frac{J_{ph}}{J_0}\right)
+$$
+
+- **Maximum power** $P_{\max} = V_{mpp}I_{mpp}$, in watt-peak (Wp) at STC.
+- **<Term id="fill-factor" />** (eq. 9.2, on the sheet): how much of the $J_{sc} \times V_{oc}$ rectangle the MPP rectangle fills.
+
+$$
+\mathit{FF} = \frac{J_{mpp}V_{mpp}}{J_{sc}V_{oc}}
+$$
+
+- **<Term id="efficiency" />** (eq. 9.5; sheet eq. 9.6), with $I_{in}$ the irradiance:
+
+$$
+\eta = \frac{P_{\max}}{I_{in}} = \frac{J_{mpp}V_{mpp}}{I_{in}} = \frac{J_{sc}V_{oc}\mathit{FF}}{I_{in}}
+$$
+
+Typical c-Si cell (book p. 116): $J_{sc} \approx 35$ mA/cm², $V_{oc}$ up to 0.65 V, FF 0.75–0.80; with FF = 0.78: $\eta = 35 \times 0.65 \times 0.78/100 = 17.7$ %.
+
+<KeyIdea>
+$V_{oc}$ depends **logarithmically** on $J_{ph}/J_0$. Half the light costs only $k_BT\ln 2/q = 18$ mV; ten times more light gains 60 mV. But $J_0$ can vary over orders of magnitude between good and bad material, so **$V_{oc}$ is a measure of recombination** in the cell (book §9.1.3). Lower $J_0$ → higher $V_{oc}$.
+</KeyIdea>
+
+<Diagram id="illuminated-jv" />
+
+### Book example (p. 116–117, official)
+
+A c-Si cell: $J_{ph} = 35$ mA/cm², $N_A = 10^{17}$, $N_D = 10^{19}$ cm⁻³, $L_N = 500$ µm, $L_P = 10$ µm, $n_i = 1.5 \times 10^{10}$ cm⁻³, $\mu_n = 1000$, $\mu_p = 100$ cm²V⁻¹s⁻¹, $k_BT/q = 0.0258$ V. Then $D_N = 25.8$ cm²/s, $D_P = 2.58$ cm²/s, $V_{bi} = 0.93$ V, $J_0 = 1.95 \times 10^{-9}$ A/m², $V_{oc} = 0.0258\ln(350/1.95 \times 10^{-9} + 1) = 0.67$ V, FF = 0.84 and $\eta = 350 \times 0.67 \times 0.84/1000 = 19.7$ %.
+
+<Flag title="Two typos in the book example">
+The substitution line shows $L_P = 100 \times 10^{-6}$ m, but the result 1.95 × 10⁻⁹ A/m² belongs to the given 10 µm. And $v_{oc} = 0.67/0.0258$ is 25.97, not 26.8. FF = 0.84 in both cases.
+</Flag>
+
+### The fill factor of an ideal cell (book eq. 9.3, not on the sheet)
+
+For an ideal diode the FF depends only on the normalised voltage $v_{oc} = V_{oc}/(k_BT/q)$:
+
+$$
+\mathit{FF} = \frac{v_{oc} - \ln\left(v_{oc} + 0.72\right)}{v_{oc} + 1}
+$$
+
+At 300 K: $V_{oc} = 0.6$ V gives FF = 0.828, 0.7 V gives 0.846. Real diodes are not ideal: an **<Term id="ideality-factor" />** $n$ in the exponent, $\exp(qV/nk_BT)$, describes extra recombination (for example in the depletion region, $n \to 2$). Replace $k_BT/q$ by $nk_BT/q$ in $v_{oc}$: with $n = 2$ the FF at 0.6 V drops to 0.721.
+
+### Book ex. 9.5a (instruction 5, self-derived)
+
+Read off the figure (ideal cell: blue, non-ideal: green). Both: $J_{sc} \approx 350$ A/m², $V_{oc} \approx 0.52$ V. The dashed lines mark the MPPs.
+
+- Ideal: $V_{mpp} \approx 0.45$ V, $J_{mpp} \approx 333$ A/m², so $P_{\max} \approx 150$ W/m², $\mathit{FF} = \frac{0.45 \times 333}{350 \times 0.52} = 0.82$ and $\eta = 150/1000 = 15.0$ %.
+- Non-ideal: $V_{mpp} \approx 0.37$ V, $J_{mpp} \approx 313$ A/m², so $P_{\max} \approx 116$ W/m², FF = 0.64 and η = 11.6 %.
+
+The non-ideal cell has the same $J_{sc}$ and $V_{oc}$; only the shape (FF) is worse, which points to resistive losses (equivalent circuit, below).
+
+</Concept>
+
+<Concept id="band-diagram-light">
+
+The lecture's simulation (slides 47–65): a 2 µm thin junction, 1 µm p-type ($N_A = 10^{16}$ cm⁻³) and 1 µm n-type ($N_D = 10^{18}$ cm⁻³), uniform generation $G_{opt} = 2 \times 10^{20}$ cm⁻³s⁻¹, connected to a variable load. Each slide shows one operating point on the I-V curve and the band diagram that belongs to it.
+
+### Equilibrium, in the dark (slide 58)
+
+One flat Fermi level, $E_F = E_{Fn} = E_{Fp}$, and a band step $qV_{bi}$ (0.88 eV in the simulation, read from the potential plot).
+
+### Short circuit, $V_{load} = 0$ (slides 57, 59)
+
+The contacts are connected, so the majority quasi-Fermi levels at the two contacts are at the same height: the electrostatic barrier is still $qV_{bi}$. But light has raised the minority densities: on the p side $E_{Fn}$ splits off far above $E_{Fp}$, on the n side $E_{Fp}$ far below $E_{Fn}$. Near and in the depletion region the minority quasi-Fermi levels drop to the other side's majority level. A slope in a quasi-Fermi level means current (book eq. 8.30, $J_n = \mu_nn\,\mathrm{d}E_{Fn}/\mathrm{d}x$): the full photocurrent flows, $I = -I_{ph}$, but $P = 0$.
+
+### Under a load, $0 \lt V_{load} \lt V_{oc}$ (slides 60–69)
+
+The load voltage acts like a forward bias: the barrier drops to $q(V_{bi} - V_{load})$ and the majority quasi-Fermi levels separate by $qV_{load}$. More of the injected carriers recombine, so less current reaches the load. At $V_{load} = 0.49$ V the simulated cell is at its MPP.
+
+### Open circuit, $V_{load} = V_{oc}$ (slides 61–63)
+
+No current flows, so the quasi-Fermi levels must be **flat** everywhere (book eqs. 8.31–8.32). They are split by exactly the open-circuit voltage:
+
+$$
+qV_{oc} = E_{FN\text{-}n} - E_{FP\text{-}p}
+$$
+
+and the barrier is left at $q(V_{bi} - V_{oc})$ (0.88 − 0.57 = 0.31 V in the simulation, slide 71). Seen from the band edges (slide 72): $E_g$ = (remaining barrier) + $(E_C - E_{Fn})_n$ + $qV_{oc}$ + $(E_{Fp} - E_V)_p$.
+
+<Flag title="Slide 72: which barrier is labelled qV_bi?">
+The arrow labelled $qV_{bi}$ on slide 72 is the barrier that is *left* at open circuit, $q(V_{bi} - V_{oc})$. With the equilibrium $V_{bi}$ the first equation on the slide would give $V_{oc} = 0$. The second line, $qV_{oc} = E_{FN\text{-}n} - E_{FP\text{-}p}$, is the one to remember.
+</Flag>
+
+### Beyond $V_{oc}$ (slides 64–65)
+
+Apply 0.7 V with a power supply: the barrier shrinks further, the quasi-Fermi levels are split by 0.7 eV, and the diode current exceeds the photocurrent. The cell now **consumes** power (first quadrant), like an LED.
+
+<KeyIdea>
+The voltage of a solar cell **is** the splitting of the quasi-Fermi levels at the contacts. Light creates the splitting; current drawn by the load uses part of it up. At short circuit the barrier is untouched and all carriers flow out; at open circuit the barrier is lowered just enough that recombination cancels generation.
+</KeyIdea>
+
+<Diagram id="light-bands" />
+
+### Instruction 5, exam question 2 (self-derived, not official)
+
+A c-Si cell, 1 × 1 cm², 220 µm thick; $N_A = 6.0 \times 10^{16}$, $N_D = 8.0 \times 10^{18}$ cm⁻³; p side $\tau_n = 170$ µs, $\mu_n = 0.08$ m²V⁻¹s⁻¹; n side $\tau_p = 80$ µs, $\mu_p = 0.03$ m²V⁻¹s⁻¹; $I_{ph} = 0.037$ A; 300 K. No $n_i$ is given: with the sheet constants $n_i = 9.50 \times 10^9$ cm⁻³ (see the notes).
+
+- **(a)** $n_{p0} = n_i^2/N_A = 1.50 \times 10^3$ cm⁻³, $p_{n0} = n_i^2/N_D = 11.3$ cm⁻³. $E_F - E_C = -k_BT\ln(N_C/n)$: **−0.972 eV** on the p side, **−0.036 eV** on the n side.
+- **(b)** $D_n = \mu_nk_BT/q = 20.7$ cm²/s, $D_p = 7.76$ cm²/s; $L_n = 593$ µm, $L_p = 249$ µm. $J_0 = 8.46 \times 10^{-14}$ A/cm² (99.3 % from the p side). $V_{oc} = 0.02585\ln(0.037/8.46 \times 10^{-14} + 1) =$ **0.693 V**.
+- **(c)** $V_{bi} = 0.02585\ln(6 \times 10^{16} \times 8 \times 10^{18}/(9.50 \times 10^9)^2) =$ **0.936 V**.
+- **(d)** See the junction formation in [week 4](/week/4#junction-formation): diffusion of majority carriers across the interface, recombination, uncovered ions, a field that grows until drift balances diffusion.
+- **(e)** $W = \sqrt{\frac{2\epsilon_r\epsilon_0}{q}V_{bi}(\frac{1}{N_A} + \frac{1}{N_D})} =$ **0.143 µm**, almost all in the p side.
+- **(f)** Short circuit: barrier $qV_{bi} = 0.936$ eV, minority quasi-Fermi levels split off in the quasi-neutral regions. Open circuit: flat quasi-Fermi levels split by $qV_{oc} = 0.693$ eV, barrier $q(V_{bi} - V_{oc}) = 0.243$ eV. On the p side $E_F - E_V = 0.148$ eV, on the n side $E_C - E_F = 0.036$ eV.
+
+The step-by-step version is in the worked examples below.
+
+</Concept>
+
+<Concept id="equivalent-circuit">
+
+### The ideal cell as a circuit (book Fig. 9.3a)
+
+Eq. 8.33 has two terms: a current source $I_{ph}$ (the light) and a diode (the dark junction), **in parallel**. The diode takes part of the photocurrent back; what is left flows through the load. If current sources, parallel branches or Ohm's law feel rusty, the Foundations lesson [Circuits: Ohm's law, power and I-V curves](/foundations/circuits) covers what this concept needs.
+
+### The real cell (slide 78, book eqs. 9.10–9.11)
+
+Real cells add parasitic elements:
+
+- **<Term id="series-resistance" />** $R_s$ (slide 79): the bulk resistance of the semiconductor, the contact resistance between semiconductor and metal, and the resistance of the metal electrodes. All of the current passes through it.
+- **<Term id="shunt-resistance" />** (parallel resistance) $R_p$ (slide 80): leakage paths across the junction, around the cell edges, and through crystal defects, pinholes and impurity precipitates. It should be as **large** as possible.
+- An **<Term id="ideality-factor" />** $n$ in the diode.
+
+The current-voltage relation becomes implicit in $I$ (slide 78):
+
+$$
+I = I_0\left[\exp\left(\frac{q\left(V - IR_s\right)}{nk_BT}\right) - 1\right] + \frac{V - IR_s}{R_p} - I_{ph}
+$$
+
+The book and the sheet write it with current densities and $n = 1$ (eq. 9.10; sheet eq. 9.11), where A is the cell area so that $AJ = I$:
+
+$$
+J = J_0\left\{\exp\left[\frac{q\left(V - AJR_s\right)}{k_BT}\right] - 1\right\} + \frac{V - AJR_s}{R_p} - J_{ph}
+$$
+
+<Diagram id="equivalent-circuit" />
+
+### What the resistances do to the curve (slides 79–80, book Fig. 9.4)
+
+- Increasing $R_s$ does **not** change $V_{oc}$ (no current, no voltage drop) but tilts the curve near $V_{oc}$; at large $R_s$ even $I_{sc}$ drops. Near $V_{oc}$ the inverse slope $\mathrm{d}V/\mathrm{d}I \approx R_s$.
+- Decreasing $R_p$ does **not** change $I_{sc}$ (no voltage across it) but tilts the curve near $I_{sc}$; at very small $R_p$ $V_{oc}$ drops too. Near $I_{sc}$ the inverse slope $\approx R_p$.
+- Both lower the fill factor, and therefore the efficiency.
+
+<Flag title="Units on slides 79–80">
+The slides (and book Fig. 9.4) give $R_s$ and $R_p$ in Ω, but plot current *density* in A/m². The curves are reproduced only by area-normalised resistances: $R_s$ in Ω·cm² and $R_p$ in Ω·m². The diagram above uses Ω·cm² for both.
+</Flag>
+
+<GoDeeper title="The two-diode model (book eq. 9.11)" kind="book">
+Recombination in the depletion region gives a current that grows as $\exp(qV/2k_BT)$. The book models a real cell with two diodes in parallel: an ideal one ($n_1 = 1$, $J_{01}$, recombination in the quasi-neutral regions) and a non-ideal one ($n_2 \approx 2$, $J_{02}$):
+
+$$
+J = J_{01}\left\{\exp\left[\frac{q\left(V - AJR_s\right)}{n_1k_BT}\right] - 1\right\} + J_{02}\left\{\exp\left[\frac{q\left(V - AJR_s\right)}{n_2k_BT}\right] - 1\right\} + \frac{V - AJR_s}{R_p} - J_{ph}
+$$
+
+The second diode matters most at low voltage and lowers both FF and $V_{oc}$. Switch it on in the diagram.
+</GoDeeper>
+
+<Hint title="Book ex. 9.5(b): which slope is which?">
+At $V_{oc}$ the current is zero, so the shunt hardly matters and the curve is steepest: its inverse slope is roughly $R_s$. At $V = 0$ the diode is off and only the shunt can tilt the curve: the inverse slope there is roughly $R_p$. A larger shunt resistance *increases* the FF; a large shunt current *lowers* the efficiency.
+</Hint>
+
+</Concept>
+
+<Concept id="operating-point">
+
+### Cell plus resistor (book Fig. 9.6)
+
+Connect a resistor $R$ to an illuminated cell or module. The same current flows through both and they share the same voltage. The resistor obeys Ohm's law, $I = V/R$: a straight <Term id="load-line" /> through the origin. The <Term id="operating-point" /> is where the two I-V curves cross; there the module delivers $P = IV = V^2/R$, which the resistor turns into heat.
+
+- Small $R$ (steep line): the operating point is near short circuit. Large current, tiny voltage, little power.
+- Large $R$ (flat line): near open circuit. Large voltage, tiny current, little power.
+- $R_{opt} = V_{mpp}/I_{mpp}$: the line goes through the MPP, the maximum power.
+
+<KeyIdea>
+A module only delivers $P_{\max}$ if the load matches it, and the MPP moves with irradiance and temperature. That is why inverters perform **maximum power point tracking** (book §9.1.4, Ch. 19): they keep adjusting the effective load.
+</KeyIdea>
+
+<Diagram id="load-line" />
+
+### Instruction 5, exam question 1 = book ex. 9.10 (self-derived, not official)
+
+Module 40 × 80 cm² at STC; I-V table: (0 V, 4.2 A), (5, 4.1), (10, 4.0), (15, 3.8), (20, 2.1), (22, 0.0). Resistors 1, 2, 5 and 10 Ω.
+
+- **(a)** Plot the table and the four lines $I = V/R$ in one graph (the diagram above does exactly this).
+- **(b)** Reading the intersections (straight lines between the table points): 1 Ω: 4.12 V, 4.12 A, **≈ 17 W**; 2 Ω: 8.08 V, 4.04 A, **≈ 33 W**; 5 Ω: 16.5 V, 3.30 A, **≈ 54 W**; 10 Ω: 20.1 V, 2.01 A, **≈ 40 W**. The 5 Ω resistor gives the most heat.
+- **(c)** The maximum power of the table is at 15 V, 3.8 A: 57 W. Incident power $0.4 \times 0.8 \times 1000 = 320$ W, so $\eta \approx 57/320 =$ **17.8 %**. (A sketch with a rounder knee gives a little more; anything around 18 % is the intended answer.)
+
+The best resistor is the one closest to $R_{opt} = 15/3.8 = 3.9$ Ω.
+
+</Concept>
+
+<Concept id="eqe">
+
+<Flag title="Not in lecture 5, but on the formula sheet">
+Book §9.2 was not discussed in the lecture, but its equations are on the sheet (sheet eqs. 9.7 and 9.10 = book eqs. 9.6 and 9.9). A short summary so the symbols are not new.
+</Flag>
+
+The **<Term id="external-quantum-efficiency" />** is the fraction of incident photons of one wavelength that produce a collected electron (book eq. 9.6):
+
+$$
+\mathrm{EQE}(\lambda) = \frac{I_{ph}(\lambda)}{q\Psi_{\mathrm{ph},\lambda}}
+$$
+
+with $\Psi_{\mathrm{ph},\lambda}$ the photon flow (photons per second) on the cell. It is measured with monochromatic light, by comparing with a calibrated reference cell (eqs. 9.7–9.8). For a good c-Si cell EQE is close to 1 over a broad band; it drops at **short wavelengths** (parasitic absorption in the front layers, surface recombination) and at **long wavelengths** (the penetration depth exceeds the absorber thickness, week 1; photons below the bandgap are not absorbed at all).
+
+Multiplying by the AM1.5 photon flux and integrating gives the short-circuit current density (eq. 9.9; sheet eq. 9.10):
+
+$$
+J_{sc} = -q\int_{\lambda_1}^{\lambda_2}\mathrm{EQE}(\lambda)\,\Phi^{\mathrm{AM1.5}}_{\mathrm{ph},\lambda}\,\mathrm{d}\lambda
+$$
+
+(The minus sign follows the convention that the cell's current is negative.) Example, book ex. 9.11 (self-derived): 700 nm light, 20 mW/cm² on 100 cm², EQE = 0.8. Photon flow $\Psi = P\lambda/(hc) = 2\ \mathrm{W} \times 700\ \mathrm{nm}/(hc) = 7.05 \times 10^{18}$ s⁻¹, so $I_{ph} = q \times 0.8 \times \Psi = 0.90$ A.
+
+</Concept>
