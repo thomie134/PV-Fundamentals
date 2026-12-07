@@ -5,7 +5,7 @@
  * dictionary + the current SymbolContext (see lib/latexSymbols.ts).
  */
 import { FloatingPortal, autoUpdate, flip, offset, shift, useFloating } from '@floating-ui/react';
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { glossaryById, symbolById, symbolIndex } from '@/lib/content';
 import { annotate } from '@/lib/latexSymbols';
@@ -163,6 +163,17 @@ export function Formula({ tex, display = false, ctx, className, label }: Formula
   );
 }
 
+/** Symbol names from symbols.json are plain text with ASCII subscripts ("n_i²/N_A"): show those as real subscripts. */
+function prettyName(name: string) {
+  const parts = name.split(/([A-Za-z])_\{?([A-Za-z0-9]+)\}?/);
+  const out: ReactNode[] = [];
+  for (let i = 0; i < parts.length; i += 3) {
+    out.push(parts[i]);
+    if (i + 2 < parts.length) out.push(parts[i + 1], <sub key={i}>{parts[i + 2]}</sub>);
+  }
+  return out;
+}
+
 /** Beginner mode: what every letter in a displayed formula means, from the symbol dictionary. */
 function LetterKey({ found }: { found: { entry: SymbolEntry }[] }) {
   const seen = new Set<string>();
@@ -173,7 +184,7 @@ function LetterKey({ found }: { found: { entry: SymbolEntry }[] }) {
       <span className="letter-key__label">Letters:</span>
       {items.map(({ entry }) => (
         <span key={entry.id} className="letter-key__item">
-          <Tex tex={entry.latex} /> {entry.name}
+          <Tex tex={entry.latex} /> {prettyName(entry.name)}
           {entry.unit && entry.unit !== '–' && !entry.unit.startsWith('–') && <span className="letter-key__unit"> ({entry.unit})</span>}
         </span>
       ))}

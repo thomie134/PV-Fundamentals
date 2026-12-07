@@ -210,7 +210,7 @@ export default function IlluminatedProfiles({ meta }: { meta: DiagramMeta }) {
       }
       formulas={[
         {
-          tex: 'p_n(x) = p_{n0} + G\\tau_p + \\left[p_{na} - p_{n0} - G\\tau_p\\right]e^{-x/L_p}',
+          tex: '\\begin{aligned} p_n(x) &= p_{n0} + G\\tau_p \\\\ &\\quad + \\left[p_{na} - p_{n0} - G\\tau_p\\right] \\\\ &\\qquad \\times e^{-x/L_p} \\end{aligned}',
           label: 'Minority profile under light (slide 49, App. B.2)',
         },
         {

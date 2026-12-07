@@ -87,3 +87,14 @@ describe('unbraced script arguments', () => {
     expect(annotate('\\int_a^b', idx, 'math').tex).toBe('\\int_{\\htmlData{sym=a}{a}}^{\\htmlData{sym=b}{b}}');
   });
 });
+
+describe('environments', () => {
+  it('does not read \\begin{aligned} as symbols and still renders', () => {
+    const idx = buildSymbolIndex(file);
+    const tex = '\\begin{aligned} V &= qT \\\\ &\\quad + k_BT \\end{aligned}';
+    const r = annotate(tex, idx, 'semiconductor');
+    expect(r.unresolved).toEqual([]);
+    expect(r.found.map((f) => f.entry.id)).toEqual(['V', 'q', 'T', 'kB', 'T']);
+    expect(() => katex.renderToString(r.tex, { trust: true, strict: false })).not.toThrow();
+  });
+});

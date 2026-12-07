@@ -229,7 +229,7 @@ export default function EquivalentCircuit({ meta }: { meta: DiagramMeta }) {
       }
       formulas={[
         {
-          tex: 'I = I_0\\left[\\exp\\left(\\frac{qV_j}{nk_BT}\\right) - 1\\right] + \\frac{V_j}{R_p} - I_{ph}, \\qquad V_j = V - IR_s',
+          tex: '\\begin{aligned} I &= I_0\\left[\\exp\\left(\\frac{qV_j}{nk_BT}\\right) - 1\\right] \\\\ &\\quad + \\frac{V_j}{R_p} - I_{ph} \\\\ V_j &= V - IR_s \\end{aligned}',
           label: 'One-diode model (slide 78; book eq. 9.10, sheet 9.11)',
         },
       ]}

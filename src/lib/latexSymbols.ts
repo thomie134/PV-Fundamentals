@@ -25,7 +25,7 @@ const GREEK = new Set([
 const BASE_WRAPPERS = new Set(['tilde', 'hat', 'bar', 'vec', 'dot', 'overline', 'widetilde', 'mathbf', 'boldsymbol', 'mathit', 'mathcal']);
 /** Commands whose brace groups are never scanned (text, units, existing annotations). */
 const SKIP_GROUPS: Record<string, number> = {
-  text: 1, mathrm: 1, textrm: 1, operatorname: 1, mbox: 1, textbf: 1, textit: 1, mathsf: 1, htmlData: 2, href: 2, color: 1, textcolor: 1,
+  text: 1, mathrm: 1, textrm: 1, operatorname: 1, mbox: 1, textbf: 1, textit: 1, mathsf: 1, htmlData: 2, href: 2, color: 1, textcolor: 1, begin: 1, end: 1,
 };
 
 export interface Atom {

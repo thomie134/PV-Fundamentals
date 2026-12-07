@@ -86,8 +86,12 @@
 .diagram__readouts .readout--wide {
   grid-column: 1 / -1;
 }
+.diagram__panel > * {
+  min-width: 0; /* let wide formulas scroll instead of stretching the column past the frame */
+}
 .diagram__formulas {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-2);
   padding-top: var(--space-4);
   border-top: 1px solid var(--border);

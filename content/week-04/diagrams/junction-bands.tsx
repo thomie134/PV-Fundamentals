@@ -217,7 +217,7 @@ export default function JunctionBands({ meta }: { meta: DiagramMeta }) {
       }
       formulas={[
         {
-          tex: 'qV_{bi} = E_G - (E_C - E_F)_n - (E_F - E_V)_p',
+          tex: '\\begin{aligned} qV_{bi} &= E_G - (E_C - E_F)_n \\\\ &\\quad - (E_F - E_V)_p \\end{aligned}',
           label: 'From the band diagram (eq. 8.14, slide 38)',
         },
         {
@@ -225,7 +225,7 @@ export default function JunctionBands({ meta }: { meta: DiagramMeta }) {
           label: 'Eq. 8.16 (on the sheet)',
         },
         {
-          tex: 'W = \\sqrt{\\frac{2\\epsilon_r\\epsilon_0}{q}\\left(V_{bi} - V_a\\right)\\left(\\frac{1}{N_A} + \\frac{1}{N_D}\\right)}',
+          tex: '\\begin{aligned} W &= \\sqrt{\\frac{2\\epsilon_r\\epsilon_0}{q}V_d\\left(\\frac{1}{N_A} + \\frac{1}{N_D}\\right)} \\\\ V_d &= V_{bi} - V_a \\end{aligned}',
           label: (
             <>
               Eq. 8.18 with V<sub>d</sub> = V<sub>bi</sub> − V<sub>a</sub> (slide 73)
